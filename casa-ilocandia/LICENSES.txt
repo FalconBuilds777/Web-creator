@@ -1,0 +1,4 @@
+Fonts: Calistoga and Mulish, both from Google Fonts under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Calistoga: Copyright 2019 The Calistoga Project Authors (https://github.com/SorkinType/Calistoga)
+Mulish: Copyright 2016 The Mulish Project Authors (https://github.com/googlefonts/mulish)
+Picture: the rice cakes were drawn by computer by Falcon Builds for this concept. They are not a photo of the restaurant's food.
