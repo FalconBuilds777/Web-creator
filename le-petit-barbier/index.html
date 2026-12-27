@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Le Petit Barbier concept</title>
+<meta name="description" content="Barber shop and beauty salon at B-130 Regent Avenue West in Transcona, Winnipeg.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16246e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232644c4'/%3E%3Crect x='22' y='8' width='20' height='48' rx='6' fill='%23fff'/%3E%3Cpath d='M22 24l20-12v10L22 34zM22 44l20-12v10L22 54z' fill='%23d2321f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag" data-fr="Concept de Falcon Builds, pas le site officiel">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <canvas id="hair" aria-hidden="true"></canvas>
+  <header>
+    <a class="name" href="#top">Le Petit Barbier</a>
+    <nav>
+      <a class="wide" href="#cut" data-fr="Votre coupe">Your cut</a>
+      <a class="wide" href="#chair" data-fr="L’équipe">Stylists</a>
+      <a class="wide" href="#visit" data-fr="Nous trouver">Find us</a>
+      <button class="btn line" id="lang" type="button" lang="fr" aria-label="Voir la page en français">FR</button>
+      <a class="btn white" href="tel:+12048070056" data-fr="Appeler">Call</a>
+    </nav>
+  </header>
+  <h1 id="word"><span>Bonjour</span></h1>
+  <div class="foot">
+    <div aria-live="polite">
+      <p class="lead" id="lead"></p>
+      <p id="sub" data-fr="Barbier et salon de beauté sur l’avenue Regent, à Transcona.">Barber shop and beauty salon on Regent Avenue in Transcona.</p>
+    </div>
+    <div class="acts" id="before"><button class="btn white" id="auto" type="button" data-fr="Coupez pour moi">Trim it for me</button></div>
+    <div class="acts" id="after" hidden>
+      <a class="btn white" href="#cut" data-fr="À votre tour">Now do yours</a>
+      <span class="regrow"><span id="growlabel" data-fr="Faire repousser">Grow it back</span><span class="dots" id="dots" role="group" aria-labelledby="growlabel"></span></span>
+    </div>
+  </div>
+  <svg class="clipper" id="clipper" viewBox="0 0 80 190" aria-hidden="true">
+    <path d="M12 22h56l-4 22H16z" fill="#c9d2ea"/><path d="M12 22V6l5 9 5-9 5 9 5-9 5 9 5-9 5 9 5-9 5 9 6-9v16z" fill="#eef1fb"/>
+    <path d="M15 42h50l5 34c2 20-3 34-5 52l-3 44c-1 11-9 16-22 16s-21-5-22-16l-3-44c-2-18-7-32-5-52z" fill="#fff"/>
+    <path d="M52 42h13l5 34c2 20-3 34-5 52l-3 44c-1 11-9 16-22 16 12-6 14-60 14-90 0-22-1-40-2-56z" fill="#d5dcf2"/>
+    <path d="M12 86l57-24 1 14-1 14-55 24-2-14z" fill="#d2321f"/><rect x="31" y="118" width="17" height="34" rx="8.500" fill="#16246e"/><rect x="34" y="121" width="11" height="14" rx="5.500" fill="#fff"/>
+  </svg>
+</section>
+
+<section class="cut" id="cut">
+  <div class="in">
+    <div class="bust" id="bust">
+      <svg viewBox="0 0 420 500" aria-hidden="true">
+        <defs><clipPath id="hc"><path id="headpath" d="M118 500C124 440 118 398 106 350C74 300 55 236 62 175C72 88 130 40 205 40C265 40 300 72 307 126C310 150 309 164 309 178C316 202 338 228 347 244C351 254 340 262 325 264C324 273 335 279 335 286C335 293 328 296 320 297C329 301 332 307 329 313C325 320 319 323 321 331C327 346 322 363 305 371C284 380 256 377 234 372C226 402 234 446 268 500Z"/></clipPath></defs>
+        <use href="#headpath" fill="#2f50d8"/>
+        <g clip-path="url(#hc)"><path d="M234 372C200 368 178 340 172 300C168 380 196 440 236 500H300V372Z" fill="#2039ab"/><path d="M309 178C300 205 312 236 300 256C316 258 330 262 345 252L350 230Z" fill="#4a6bf0" opacity=".7"/></g>
+        <path d="M268 198q14 11 29 2" fill="none" stroke="#16246e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M264 168q18-12 36-4" fill="none" stroke="#16246e" stroke-width="8" stroke-linecap="round" id="brow"/>
+        <path d="M322 297q-16 1-25-8" fill="none" stroke="#16246e" stroke-width="4.500" stroke-linecap="round"/>
+      </svg>
+      <canvas id="bustHair" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 420 500" aria-hidden="true">
+        <path d="M158 206C160 180 196 176 202 200C207 222 194 232 190 250C186 268 166 268 162 250C160 238 157 224 158 206Z" fill="#3b5ce6"/>
+        <path d="M170 208c4-14 20-14 21-2 0 12-12 12-12 26" fill="none" stroke="#2039ab" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="pick">
+      <h2 data-fr="Demandez-le par numéro.">Ask for it by number.</h2>
+      <p class="say" data-fr="Le numéro, c’est le sabot de la tondeuse. Plus il est petit, plus c’est court.">The number is the guard on the clippers. Smaller means shorter.</p>
+      <fieldset id="fs-side"><legend><span data-fr="Côtés">Sides</span> <b id="mm"></b></legend><div class="seg"></div></fieldset>
+      <fieldset id="fs-top"><legend data-fr="Dessus">Top</legend><div class="seg"></div></fieldset>
+      <fieldset id="fs-beard"><legend data-fr="Barbe">Beard</legend><div class="seg"></div></fieldset>
+    </div>
+  </div>
+</section>
+
+<section class="chair" id="chair">
+  <div class="in">
+    <h2 data-fr="Quel fauteuil ?">Whose chair?</h2>
+    <p class="say" data-fr="Chaque membre de l’équipe a son propre numéro. À vous de choisir.">Each hairstylist has their own number. Pick yours.</p>
+    <div class="chairs" id="chairs" role="group" aria-label="Hairstylists"></div>
+    <div class="note" aria-live="polite">
+      <div class="seg" id="want"></div>
+      <p id="msg"></p>
+      <div class="acts"><a class="btn red" id="sms"></a><a class="btn redline" id="tel"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="in">
+    <h2>B-130 Regent<br><span data-fr="Avenue Ouest">Avenue West</span></h2>
+    <div class="info">
+      <p><span data-fr="Transcona, Winnipeg, R2C 1P9">Transcona, Winnipeg, R2C 1P9</span></p>
+      <p data-fr="Coupes, barbes et soins de beauté. Appelez pour connaître les heures d’ouverture.">Haircuts, beards and beauty. Call for today’s hours.</p>
+      <p data-fr="4,8 sur Google, 17 avis (octobre 2026).">Rated 4.8 on Google from 17 reviews (October 2026).</p>
+      <div class="acts"><a class="btn white" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Petit+Barbier+130+Regent+Ave+W+Winnipeg" target="_blank" rel="noopener" data-fr="Itinéraire">Directions</a><a class="btn line" href="tel:+12048070056">204-807-0056</a></div>
+      <p class="links"><a href="mailto:lepetitbarbier@shaw.ca">lepetitbarbier@shaw.ca</a><a href="https://www.facebook.com/LePetitBarbier/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+  <p class="fine" data-fr="Site proposé par Falcon Builds à partir d’annuaires publics. Le salon n’a pas encore confirmé ces renseignements.">Website idea by Falcon Builds, made from public listings. The shop hasn’t confirmed these details yet.</p>
+</section>
+</main>
+<script src="hair.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
