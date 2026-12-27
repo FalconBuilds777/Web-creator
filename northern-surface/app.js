@@ -7,32 +7,44 @@ const $ = id => document.getElementById(id);
 const press = (box, on) => [...box.children].forEach(b => b.setAttribute('aria-pressed', on(b)));
 const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 
-// The room
+// The showroom
+const KINDS = {
+  plank: ['Vinyl plank', 'The look of wood. Suits living rooms, kitchens, basements and shops.'],
+  tile: ['Vinyl tile', 'The look of stone, softer underfoot. Suits kitchens, bathrooms and entries.'],
+  rubber: ['Rubber', 'Takes heavy use. Suits gyms and workshops, and there is rubber for outside too.'],
+};
+const buttons = (id, o, on) => { $(id).innerHTML = Object.entries(o).map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === on}">${n}</button>`).join(''); };
+buttons('kinds', Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, v[0]])), 'plank');
+let hero, kind = 'plank';
+const about = () => { $('about').textContent = KINDS[kind][1]; };
+try { hero = room($('show'), {}, { showroom: true }); } catch (e) { console.error(e); }
+$('kinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; press($('kinds'), x => x === b); about(); hero?.floor(kind); };
+about();
+$('this').onclick = () => { O.floor = kind; order(); };
+
+// Noise through the floor
 const FLOORS = { bare: 'No floor', plank: 'Vinyl plank', tile: 'Vinyl tile', rubber: 'Rubber' };
 const ITEMS = {
-  ball: ['Bowling ball', '<circle cx="12" cy="12" r="8.5"/><path d="M10 7.500v.01M13.5 7.500v.01M12 11v.01" stroke-width="2.4"/>'],
-  dumbbell: ['Dumbbell', '<path d="M8 12h8M3.5 8.500h4v7h-4zM16.5 8.500h4v7h-4z"/>'],
-  pan: ['Frying pan', '<path d="M2.5 11h12l-1.5 5h-9zM14.5 11.500L22 10"/>'],
-  blocks: ['Toy blocks', '<path d="M3.5 12.500h8v8h-8zM12.5 12.500h8v8h-8zM8 3.500h8v8H8z"/>'],
+  ball: ['Bowling ball', '<circle cx="12" cy="12" r="8.5"/><path d="M10 7.5v.01M13.500 7.500v.01M12 11v.01" stroke-width="2.400"/>'],
+  dumbbell: ['Dumbbell', '<path d="M8 12h8M3.500 8.500h4v7h-4zM16.500 8.500h4v7h-4z"/>'],
+  blocks: ['Toy blocks', '<path d="M3.500 12.500h8v8h-8zM12.500 12.500h8v8h-8zM8 3.500h8v8H8z"/>'],
 };
-const END = { up: 'They found the broom.', peek: 'One eye open.', sleep: 'Still asleep.' };
-$('floors').innerHTML = Object.entries(FLOORS).map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'plank'}">${n}</button>`).join('');
-$('items').innerHTML = Object.entries(ITEMS).map(([k, [n, d]]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'ball'}">${ico(d)}${n}</button>`).join('');
-let R, touched = false;
-const hush = () => { $('say').textContent = ''; };
-const started = () => { touched = true; snd.wake(); };
+const END = { up: 'Loud enough to wake them.', peek: 'Quieter, but they may hear it.', sleep: 'They sleep through it.' };
+buttons('floors', FLOORS, 'plank');
+$('items').innerHTML = Object.entries(ITEMS).map(([k, [n, d]]) => `<button type="button" data-k="${k}">${ico(d)}${n}</button>`).join('');
+$('say').textContent = 'Pick something to drop.';
+let R;
 function say(m) {
-  const { item, floor, mat } = R.st, what = ITEMS[item][0], on = floor === 'bare' ? 'the bare subfloor' : FLOORS[floor].toLowerCase();
-  const hint = m === 'up' && !mat ? ' Try it with soundproofing.' : '';
-  $('say').textContent = `${what} on ${on}${mat ? ' with soundproofing' : ''}. ${END[m]}${hint}`;
+  const { item, floor, mat } = R.st, on = floor === 'bare' ? 'bare subfloor' : FLOORS[floor].toLowerCase();
+  $('say').textContent = `${ITEMS[item][0]} on ${on}${mat ? ' with soundproofing' : ''}. ${END[m]}`;
 }
-try {
-  R = room($('room'), { hit: snd.hit, click: snd.click, knock: snd.knock, mood: say, tap: started, go: hush });
-  $('floors').onclick = e => { const b = e.target.closest('button'); if (!b) return; started(); press($('floors'), x => x === b); hush(); R.floor(b.dataset.k); };
-  $('items').onclick = e => { const b = e.target.closest('button'); if (!b) return; started(); press($('items'), x => x === b); hush(); R.drop(b.dataset.k); };
-  $('mat').onclick = () => { started(); const v = $('mat').getAttribute('aria-pressed') !== 'true'; $('mat').setAttribute('aria-pressed', v); hush(); R.mat(v); };
-  setTimeout(() => { if (!touched) R.drop(); }, 1300);
-} catch (e) { console.error(e); $('say').textContent = 'The room needs a browser with 3D graphics turned on.'; }
+const go = f => { snd.wake(); $('say').textContent = ''; if (R) { f(); press($('items'), x => x.dataset.k === R.st.item); } };
+const house = () => { try { R = room($('room'), { hit: snd.hit, click: snd.click, mood: say }, { wall: '#93c9ff' }); } catch (e) { console.error(e); $('say').textContent = 'This comparison needs a browser with 3D graphics turned on.'; } return R; };
+$('floors').onclick = e => { const b = e.target.closest('button'); if (b) { press($('floors'), x => x === b); go(() => R.floor(b.dataset.k)); } };
+$('items').onclick = e => { const b = e.target.closest('button'); if (b) go(() => R.drop(b.dataset.k)); };
+$('mat').onclick = () => { const v = $('mat').getAttribute('aria-pressed') !== 'true'; $('mat').setAttribute('aria-pressed', v); go(() => R.mat(v)); };
+$('quiet').onclick = () => { if (!R) return; O.where = 'Condo'; O.floor = R.st.floor === 'bare' ? 'help' : R.st.floor; R.st.mat ? O.also.add('sound') : O.also.delete('sound'); order(); };
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); house(); } }, { rootMargin: '700px' }).observe($('noise'));
 $('mute').onclick = () => { const v = $('mute').getAttribute('aria-pressed') !== 'true'; $('mute').setAttribute('aria-pressed', v); snd.mute(v); };
 
 // The layers
@@ -52,7 +64,7 @@ new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconn
 // The room plan and the message
 const WHERE = {
   Basement: ['plank', ['prep'], 'Basement slabs are often uneven or damp. Tell BJ what the concrete is like before you choose.'],
-  'Kitchen or bath': ['tile', ['prep'], 'Vinyl tile gives the look of stone and is softer underfoot. Mention what is on the floor now.'],
+  'Kitchen or bath': ['tile', ['prep'], 'Mention what is on the floor now.'],
   Condo: ['plank', ['sound'], 'Many condo boards set a sound rating for new floors. Ask yours for the number and add it to the message.'],
   Gym: ['rubber', ['sound'], 'Rubber takes dropped weights well. Say how heavy they are, so BJ can suggest a thickness.'],
   'Shop or office': ['plank', ['glue', 'prep'], 'Mention how many people walk through, and any hours when the work can’t happen.'],
@@ -94,4 +106,4 @@ for (const k of ['len', 'wid']) { const n = $(k), r = $(k + 'r'); n.value = r.va
 $('who').oninput = order; $('form').onsubmit = e => e.preventDefault();
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('msg')); $('copy').textContent = 'Selected, now copy it'; } setTimeout(() => { $('copy').textContent = 'Copy the message'; }, 2200); };
 new ResizeObserver(plan).observe($('plan')); document.fonts.ready.then(order); order();
-export { R };
+export const views = () => ({ hero, R });

@@ -1,9 +1,10 @@
-// A house cut in half. Upstairs, things land on the chosen floor. Downstairs, a neighbour reacts.
+// One room, two views. The showroom shows each floor in a furnished room.
+// The house view cuts through to the bedroom below, to compare how much noise each floor lets through.
 import * as T from './lib/three.min.js';
 import * as S from './surfaces.js';
 
 export const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PITCH = .25, C = Math.cos(PITCH), N = Math.sin(PITCH), DEEP = 4, CEIL = -.95, LOW = -4.15, MAT = .2, HELD = 2.15, ZD = -1.55;
+const DEEP = 4, CEIL = -.95, LOW = -4.15, MAT = .2, HELD = 2.15, ZD = -1.55;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => 1 - (1 - t) ** 3;
 
 export function tex(c, rx = 1, ry = 1) { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; }
@@ -18,7 +19,8 @@ function soft(w, h, d, r = .08) {                       // box with rounded edge
 }
 function put(parent, geo, mat, x = 0, y = 0, z = 0, cast = true) { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; }
 
-export function room(canvas, on) {
+export function room(canvas, on, { showroom = false, wall = '#c94b40' } = {}) {
+  const PITCH = showroom ? .44 : .25, C = Math.cos(PITCH), N = Math.sin(PITCH), box_ = canvas.closest('section');
   const gl = new T.WebGLRenderer({ canvas, antialias: true });
   gl.toneMapping = T.NeutralToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.autoClear = false; gl.localClippingEnabled = true; gl.setClearColor('#1b1a40');
   const cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 80); cam.position.set(0, N * 30, C * 30); cam.lookAt(0, 0, 0);
@@ -34,7 +36,7 @@ export function room(canvas, on) {
   sun(down, '#dfe4ff', 1.15, [-5, 5, 12], -3); const dim = new T.HemisphereLight('#c9c8ff', '#9a8fc4', 1.25); down.add(dim);
 
   // Upstairs shell
-  put(up, new T.PlaneGeometry(76, 30), std('#c94b40', .95), 0, 14.900, -DEEP, false);
+  put(up, new T.PlaneGeometry(76, 30), std(wall, .95), 0, 14.900, -DEEP, false);
   put(up, box(76, .62, .1), std('#fff3e2', .6), 0, .28, -DEEP + .05);
   const ply = tex(S.plywood(), 15, 1), plyM = std('#fff', .85, { map: ply }), edge = std('#fff', .9, { map: tex(S.plyEdge(), 50, 1) });
   const sub = new T.Mesh(box(76, .24, DEEP), [edge, edge, plyM, plyM, edge, edge]); sub.position.set(0, -.12, -DEEP / 2); sub.receiveShadow = true; up.add(sub);
@@ -70,19 +72,24 @@ export function room(canvas, on) {
   };
 
   // Furniture upstairs
-  const shaky = [], lift = new T.Group(); up.add(lift);
-  const thing = (x, z, amp) => { const g = new T.Group(); g.position.set(x, 0, z); lift.add(g); shaky.push({ g, amp }); return g; };
+  const lift = new T.Group(); up.add(lift);
+  const thing = (x, z) => { const g = new T.Group(); g.position.set(x, 0, z); lift.add(g); return g; };
   const brass = std('#e3a953', .3, { metalness: .85 }), cream = std('#fff3e2', .8), navy = std('#2a2963', .85), jade = std('#2fb893', .8), pot = std('#fff3e2', .5);
-  { const g = thing(2.750, -3.200, 1); put(g, new T.CylinderGeometry(.34, .36, .06, 40), brass, 0, .03); put(g, new T.CylinderGeometry(.025, .025, 2.050, 12), brass, 0, 1.050); put(g, new T.CylinderGeometry(.27, .44, .52, 40), std('#ffe6b8', .9, { emissive: '#ffbf66', emissiveIntensity: .45 }), 0, 2.150); }
-  { const g = thing(-2.750, -3.150, .8); put(g, new T.LatheGeometry([[0, 0], [.24, 0], [.36, .55], [.33, .58], [.29, .5], [0, .5]].map(p => new T.Vector2(...p)), 40), pot);
+  const lamp = thing(2.75, -3.2); { const g = lamp; put(g, new T.CylinderGeometry(.34, .36, .06, 40), brass, 0, .03); put(g, new T.CylinderGeometry(.025, .025, 2.050, 12), brass, 0, 1.050); put(g, new T.CylinderGeometry(.27, .44, .52, 40), std('#ffe6b8', .9, { emissive: '#ffbf66', emissiveIntensity: .45 }), 0, 2.150); }
+  const plant = thing(-2.750, -3.150); { const g = plant; put(g, new T.LatheGeometry([[0, 0], [.24, 0], [.36, .55], [.33, .58], [.29, .5], [0, .5]].map(p => new T.Vector2(...p)), 40), pot);
     const leaf = new T.Shape(); leaf.moveTo(0, 0); leaf.quadraticCurveTo(.24, .45, 0, 1.150); leaf.quadraticCurveTo(-.24, .45, 0, 0);
     const lg = new T.ExtrudeGeometry(leaf, { depth: .012, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2, curveSegments: 14 });
     for (let i = 0; i < 11; i++) { const l = put(g, lg, std(i % 3 ? '#1f7f63' : '#3fae83', .55), Math.sin(i * 2.4) * .1, .46, Math.cos(i * 2.4) * .1); l.rotation.set(Math.cos(i * 2.4) * .34, i * 2.4, -Math.sin(i * 2.4) * .5); l.scale.setScalar(.75 + (i * 7 % 5) * .1); } }
-  { const g = thing(5.300, -2.900, .15); for (const [w, h, d, x, y, z] of [[3.300, .5, 1.450, 0, .47, 0], [3.300, 1, .42, 0, .95, -.6], [.42, .85, 1.450, -1.600, .67, 0], [.42, .85, 1.450, 1.600, .67, 0]]) put(g, soft(w, h, d, .16), navy, x, y, z); for (const x of [-.7, .7]) put(g, soft(1.350, .28, 1.100, .12), std('#33327a', .85), x, .82, .16); const c = put(g, soft(.66, .62, .22, .12), std('#f2c98c', .9), -.95, 1.180, -.05); c.rotation.set(-.2, .2, .12); for (const x of [-1.450, 1.450]) for (const z of [-.5, .5]) put(g, new T.CylinderGeometry(.04, .03, .24, 12), brass, x, .12, z); }
-  { const g = thing(-6.200, -3.350, .2), wood = std('#8a4b2c', .6); put(g, soft(3.700, .86, 1, .05), wood, 0, .65); for (const x of [-1.180, 0, 1.180]) { put(g, soft(1.080, .68, .05, .02), std('#9c5733', .6), x, .65, .5); put(g, new T.SphereGeometry(.045, 16, 12), brass, x, .65, .56); } for (const x of [-1.650, 1.650]) put(g, new T.CylinderGeometry(.04, .03, .26, 12), brass, x, .12, .3);
+  { const g = thing(5.300, -2.900); for (const [w, h, d, x, y, z] of [[3.300, .5, 1.450, 0, .47, 0], [3.300, 1, .42, 0, .95, -.6], [.42, .85, 1.450, -1.600, .67, 0], [.42, .85, 1.450, 1.600, .67, 0]]) put(g, soft(w, h, d, .16), navy, x, y, z); for (const x of [-.7, .7]) put(g, soft(1.350, .28, 1.100, .12), std('#33327a', .85), x, .82, .16); const c = put(g, soft(.66, .62, .22, .12), std('#f2c98c', .9), -.95, 1.180, -.05); c.rotation.set(-.2, .2, .12); for (const x of [-1.450, 1.450]) for (const z of [-.5, .5]) put(g, new T.CylinderGeometry(.04, .03, .24, 12), brass, x, .12, z); }
+  const board = thing(-6.200, -3.350); { const g = board, wood = std('#8a4b2c', .6); put(g, soft(3.700, .86, 1, .05), wood, 0, .65); for (const x of [-1.180, 0, 1.180]) { put(g, soft(1.080, .68, .05, .02), std('#9c5733', .6), x, .65, .5); put(g, new T.SphereGeometry(.045, 16, 12), brass, x, .65, .56); } for (const x of [-1.650, 1.650]) put(g, new T.CylinderGeometry(.04, .03, .26, 12), brass, x, .12, .3);
     [['#f2c98c', .9], ['#2a2963', .8], ['#fff3e2', .7]].forEach(([c, w], i) => put(g, soft(w, .11, .56, .02), std(c, .8), 1.1, 1.140 + i * .115, 0)); }
-  { const g = thing(-10.6, -2.3, .15); put(g, soft(1.35, .5, 1.1, .2), std('#f2c98c', .9), 0, .36); for (const x of [-.45, .45]) put(g, new T.CylinderGeometry(.035, .03, .14, 12), brass, x, .07, .3); }
-  { const g = thing(9.200, -3.100, .8); g.scale.setScalar(1.300); put(g, new T.CylinderGeometry(.3, .24, .5, 40), pot, 0, .25); for (let i = 0; i < 7; i++) put(g, new T.SphereGeometry(.26, 20, 16), std(i % 2 ? '#1f7f63' : '#3fae83', .8), Math.sin(i * 2.4) * .26, .75 + (i * 3 % 4) * .17, Math.cos(i * 2.4) * .2); }
+  const pouf = thing(-10.6, -2.3); { const g = pouf; put(g, soft(1.35, .5, 1.1, .2), std('#f2c98c', .9), 0, .36); for (const x of [-.45, .45]) put(g, new T.CylinderGeometry(.035, .03, .14, 12), brass, x, .07, .3); }
+  { const g = thing(9.200, -3.100); g.scale.setScalar(1.300); put(g, new T.CylinderGeometry(.3, .24, .5, 40), pot, 0, .25); for (let i = 0; i < 7; i++) put(g, new T.SphereGeometry(.26, 20, 16), std(i % 2 ? '#1f7f63' : '#3fae83', .8), Math.sin(i * 2.4) * .26, .75 + (i * 3 % 4) * .17, Math.cos(i * 2.4) * .2); }
+
+  // A window for tall phone screens
+  const pane = new T.Group(); pane.position.set(0, 2.3, -DEEP); up.add(pane);
+  if (showroom) { const c = document.createElement('canvas'); c.width = 360; c.height = 360; const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 300); q.addColorStop(0, '#8fc3ea'); q.addColorStop(1, '#f6e3cf'); g.fillStyle = q; g.fillRect(0, 0, 360, 360); g.fillStyle = '#5d8a86'; for (let i = 0; i < 9; i++) { const x = i * 46 - 8, h = 60 + (i * 7 % 4) * 18; g.beginPath(); g.moveTo(x, 290); g.lineTo(x + 28, 290 - h); g.lineTo(x + 56, 290); g.fill(); } g.fillStyle = '#fbfdff'; g.beginPath(); g.ellipse(90, 350, 260, 74, 0, 0, 7); g.ellipse(330, 356, 200, 64, 0, 0, 7); g.fill();
+    put(pane, new T.PlaneGeometry(1.7, 1.7), new T.MeshBasicMaterial({ map: tex(c), toneMapped: false }), 0, 0, .02, false); for (const [w, h, x, y] of [[1.95, .13, 0, .9], [2.1, .13, 0, -.9], [.13, 1.8, -.9, 0], [.13, 1.8, .9, 0], [.06, 1.7, 0, 0]]) put(pane, box(w, h, .14), cream, x, y, .07); }
 
   // Things to drop
   
@@ -93,7 +100,6 @@ export function room(canvas, on) {
     ball: (() => { const b = body('ball', .36, 0), c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#23236b'; g.fillRect(0, 0, 512, 256); for (let i = 0; i < 26; i++) { g.strokeStyle = ['#4a55c9', '#2fb893', '#171748', '#6a74e6'][i % 4] + '88'; g.lineWidth = 3 + i % 5 * 5; g.beginPath(); for (let x = 0; x <= 512; x += 16) g.lineTo(x, i * 11 + Math.sin(x / 512 * Math.PI * 4 + i) * 22); g.stroke(); }
       const m = put(b.o, new T.SphereGeometry(.46, 48, 32), std('#fff', .12, { map: tex(c) })); m.rotation.y = -.6; const hole = std('#08081f', .9); for (const [x, y] of [[-.1, .2], [.08, .24], [.02, .04]]) { const h = put(b.o, new T.CircleGeometry(.048, 20), hole, 0, 0, 0, false), v = new T.Vector3(x, y, .4).normalize().multiplyScalar(.462); h.position.copy(v); h.lookAt(v.clone().multiplyScalar(2)); } b.r = .46; return [b]; })(),
     dumbbell: (() => { const b = body('dumbbell', .16, 90), iron = std('#2b2c3a', .55, { metalness: .35 }); for (const s of [-1, 1]) { const h = put(b.o, new T.CylinderGeometry(.36, .36, .42, 6), iron, s * .52); h.rotation.set(0, 0, Math.PI / 2); h.rotation.x = Math.PI / 6; const q = put(b.o, new T.CylinderGeometry(.2, .2, .02, 32), std('#f2c98c', .5), s * .735); q.rotation.z = Math.PI / 2; } const bar = put(b.o, new T.CylinderGeometry(.09, .09, .8, 20), std('#c9ccd8', .25, { metalness: .9 })); bar.rotation.z = Math.PI / 2; b.r = .312; return [b]; })(),
-    pan: (() => { const b = body('pan', .3, 60), iron = std('#2f3038', .42, { metalness: .4, side: T.DoubleSide }); put(b.o, new T.LatheGeometry([[0, 0], [.46, 0], [.6, .2], [.63, .2], [.5, -.035], [0, -.035]].map(p => new T.Vector2(...p)), 56), iron); const h = put(b.o, soft(.85, .07, .15, .03), std('#a5522f', .6), 1, .19); h.rotation.z = .1; b.r = .036; b.o.rotation.y = -.35; return [b]; })(),
     blocks: [...'NORTH'].map((ch, i) => { const b = body('blocks', .34, 70), cs = [['#fff3e2', '#c73a2e'], ['#2fb893', '#fff3e2'], ['#f2c98c', '#1b1a40'], ['#34326f', '#fff3e2'], ['#fff3e2', '#1b1a40']][i]; put(b.o, cube, [0, 0, 1, 1, 0, 0].map(t => t ? std(cs[0], .6) : std('#fff', .6, { map: face(ch, ...cs) }))); b.r = .28; b.i = i; return b; }),
   };
   document.fonts?.load('700 80px RCB').then(() => items.blocks.forEach((b, i) => { const cs = [['#fff3e2', '#c73a2e'], ['#2fb893', '#fff3e2'], ['#f2c98c', '#1b1a40'], ['#34326f', '#fff3e2'], ['#fff3e2', '#1b1a40']][i]; for (const m of b.o.children[0].material) if (m.map) m.map = face('NORTH'[i], ...cs); dirty = true; })).catch(() => {});
@@ -123,7 +129,6 @@ export function room(canvas, on) {
   const shut = new T.Group(), open = new T.Group(); head.add(shut, open); const lids = [], brows = [];
   for (const s of [-1, 1]) { const a = put(shut, new T.TorusGeometry(.06, .013, 8, 20, Math.PI), dark, s * .13, .03, .318, false); a.rotation.z = Math.PI; const e = new T.Group(); e.position.set(s * .13, .03, .29); open.add(e); put(e, new T.SphereGeometry(.078, 20, 16), std('#fff', .3), 0, 0, 0, false); put(e, new T.SphereGeometry(.036, 14, 10), dark, 0, .012, .057, false); lids.push(e); brows.push(put(head, soft(.15, .032, .03, .012), dark, s * .13, .125, .335, false)); }
   const mouth = put(head, new T.SphereGeometry(.05, 18, 14), std('#7a2433', .8), 0, -.17, .29, false);
-  const stick = new T.Group(); bed.add(stick); put(stick, new T.CylinderGeometry(.032, .032, 1.250, 12), wood, 0, .5); put(stick, soft(.5, .1, .16, .04), std('#c73a2e', .6), 0, 1.160); put(stick, soft(.46, .2, .14, .03), std('#f2c98c', 1), 0, 1.290);
   const arms = [0, 1].map(() => { const g = new T.Group(); bed.add(g); g.a = put(g, new T.CylinderGeometry(.085, .075, 1, 16), pj, 0, .5); g.h = put(g, new T.SphereGeometry(.095, 18, 14), skin); return g; });
   // Bedside lamp
   const side = dn(-2.780, -2.700); put(side, soft(.75, .78, .8, .05), wood, 0, .4); put(side, new T.SphereGeometry(.15, 24, 18), jade, 0, .92); const shade = std('#fff3e2', .9, { emissive: '#ffb14d', emissiveIntensity: 0 }); put(side, new T.CylinderGeometry(.17, .3, .34, 32), shade, 0, 1.240); const glow = new T.PointLight('#ffb765', 0, 11, 1.300); glow.position.set(-2.500, LOW + 1.700, -1.500); down.add(glow);
@@ -133,14 +138,14 @@ export function room(canvas, on) {
   const waves = [0, 1, 2, 3].map(() => { const m = put(down, new T.TorusGeometry(1, .014, 6, 64, Math.PI), new T.MeshBasicMaterial({ color: '#fff3e2', transparent: true, depthTest: false }), 0, CEIL, -.1, false); m.rotation.z = Math.PI; m.visible = false; m.renderOrder = 5; return m; });
 
   // State
-  const st = { floor: 'plank', mat: false, item: 'ball', m: 0, x: 0 }; let show = { bare: 0, plank: 1, tile: 0, rubber: 0 }, dirty = true, time = 0, shake = 0, wave = null, nb = { mood: 'sleep', at: -9, sit: 0, lift: 0, anger: 0, light: 0, knocks: 0 }, pending = null, queued = -1;
-  const loud = () => ({ ball: 1, dumbbell: .96, pan: .76, blocks: .5 })[st.item] * ({ bare: 1, plank: .85, tile: .9, rubber: .48 })[st.floor] * (st.mat ? .5 : 1);
+  const st = { floor: 'plank', mat: false, item: 'ball', m: 0, x: 0 }; let show = { bare: 0, plank: 1, tile: 0, rubber: 0 }, dirty = true, time = 0, wave = null, nb = { mood: 'sleep', at: -9, sit: 0, lift: 0, light: 0 }, pending = null, queued = -1;
+  const loud = () => ({ ball: 1, dumbbell: .96, blocks: .5 })[st.item] * ({ bare: 1, plank: .85, tile: .9, rubber: .48 })[st.floor] * (st.mat ? .5 : 1);
   const mood = () => { const l = loud(); return l > .6 ? 'up' : l > .34 ? 'peek' : 'sleep'; };
   const ground = () => { let h = st.m * MAT; for (const k in floors) h += floors[k].h * (k === st.floor ? ease(show[k]) : 0); return h; };
-  function hold() { pending = null; for (const k in items) for (const b of items[k]) { b.o.visible = k === st.item; b.live = false; b.hit = false; b.vx = b.vy = 0; b.fresh = true; b.x = st.x + (k === 'blocks' ? (b.i - 2) * .52 : 0); b.y = HELD + (k === 'blocks' ? (b.i * 3 % 5) * .1 : 0); b.rz = { ball: 0, dumbbell: .22, pan: -.3, blocks: .5 - b.i * .33 }[k]; } }
+  function hold() { pending = null; for (const k in items) for (const b of items[k]) { b.o.visible = k === st.item && !showroom; b.live = false; b.hit = false; b.vx = b.vy = 0; b.fresh = true; b.x = st.x + (k === 'blocks' ? (b.i - 2) * .52 : 0); b.y = HELD + (k === 'blocks' ? (b.i * 3 % 5) * .1 : 0); b.rz = { ball: 0, dumbbell: .22, blocks: .5 - b.i * .33 }[k]; } }
   function drop() { hold(); for (const b of items[st.item]) { b.live = true; b.vy = -.5; if (st.item === 'blocks') { b.vx = (b.i - 2) * .5; b.wz = (b.i % 2 ? 1 : -1) * (3 + b.i); } if (st.item === 'ball') b.vx = 0; } dirty = true; }
   function first(b) {
-    const l = loud(); pending = { at: time + .22, mood: mood() }; wave = { t: 0, x: clamp(b.x, -2.500, 2.500), l }; shake = Math.max(shake, l); on.hit(st.item, st.floor, st.mat, l);
+    const l = loud(); pending = { at: time + .22, mood: mood() }; wave = { t: 0, x: clamp(b.x, -2.500, 2.500), l }; on.hit(st.item, st.floor, st.mat, l);
   }
   function step(dt) {
     time += dt;
@@ -157,42 +162,41 @@ export function room(canvas, on) {
         if (b.kind === 'ball') { if (b.hit) b.vx *= 1 - .9 * dt; b.rz -= b.vx * dt / b.r; }
         else if (b.hit) { b.vx *= 1 - 5 * dt; b.wz += (-b.rz * b.spring - b.wz * 7) * dt; b.rz += b.wz * dt; } else b.rz += b.wz * dt;
       } else { b.y = HELD + (b.kind === 'blocks' ? (b.i * 3 % 5) * .1 : 0) + (still ? 0 : Math.sin(time * 1.800 + (b.i || 0)) * .05); }
-      const tilt = b.kind === 'dumbbell' ? Math.abs(Math.sin(b.rz)) * .7 : b.kind === 'pan' ? Math.abs(Math.sin(b.rz)) * .55 : b.kind === 'blocks' ? Math.abs(Math.sin(b.rz * 2)) * .08 : 0;
+      const tilt = b.kind === 'dumbbell' ? Math.abs(Math.sin(b.rz)) * .7 : b.kind === 'blocks' ? Math.abs(Math.sin(b.rz * 2)) * .08 : 0;
       b.o.position.set(b.x, b.y + tilt, ZD); b.o.rotation.z = b.rz;
     }
     // Sound going down through the floor
     if (wave) { wave.t += dt; waves.forEach((m, i) => { const t = wave.t * 1.900 - i * .2, reach = .5 + wave.l * 2.300; m.visible = t > 0 && t < 1 && i < 1 + wave.l * 3.300; m.position.x = wave.x; m.scale.set(lerp(.2, reach, ease(clamp(t))), lerp(.2, Math.min(reach, 2.700), ease(clamp(t))), 1); m.material.opacity = (1 - t) * clamp(.35 + wave.l * .7); }); if (wave.t > 1) wave = null; }
-    if (pending && time > pending.at) { nb.mood = pending.mood; nb.at = time; nb.knocks = 0; pending = null; on.mood(nb.mood); }
-    const since = time - nb.at; if (nb.mood === 'up' && since > 6.500 || nb.mood === 'peek' && since > 4) nb.mood = 'sleep';
-    const k = 1 - Math.exp(-dt * 9), isUp = nb.mood === 'up'; nb.sit = lerp(nb.sit, isUp ? 1 : 0, isUp ? k : k * .4); nb.lift = lerp(nb.lift, nb.mood === 'peek' ? 1 : 0, k); nb.light = lerp(nb.light, isUp ? 1 : 0, k * .8); nb.anger = lerp(nb.anger, isUp && since > .35 ? 1 : 0, k * .8);
-    let bang = 0; if (isUp && since > .95 && since < 2.700) { const p = (since - .95) / .5; bang = Math.max(0, Math.sin(p * Math.PI * 2 - Math.PI / 2)); const n = Math.floor(p + .5); if (n > nb.knocks && n < 4) { nb.knocks = n; on.knock(); shake = Math.max(shake, .35); for (const b of items[st.item]) if (b.hit && b.vy === 0) { b.vy = 1.100; } } }
+    if (pending && time > pending.at) { nb.mood = pending.mood; nb.at = time; pending = null; on.mood(nb.mood); }
+    const since = time - nb.at; if (nb.mood === 'up' && since > 5 || nb.mood === 'peek' && since > 4) nb.mood = 'sleep';
+    const k = 1 - Math.exp(-dt * 9), isUp = nb.mood === 'up'; nb.sit = lerp(nb.sit, isUp ? 1 : 0, isUp ? k : k * .4); nb.lift = lerp(nb.lift, nb.mood === 'peek' ? 1 : 0, k); nb.light = lerp(nb.light, isUp ? 1 : 0, k * .8);
     const breath = still ? 0 : Math.sin(time * 1.900) * .02 * (1 - nb.sit); hill.scale.set(1 + breath * 2, 1, 1 + breath * 2); blanket.position.y = .78 + breath * .4;
-    me.rotation.z = lerp(Math.PI / 2 - .06, .04, nb.sit) - nb.lift * .22; me.position.y = 1 + breath * .5; me.position.x = lerp(-.35, -.2, nb.sit); head.rotation.z = -.12 * (1 - nb.sit); head.rotation.x = -nb.anger * .28;
-    const awake = nb.sit > .25 || nb.lift > .3; shut.visible = !awake; open.visible = awake; lids[0].scale.y = nb.sit > .25 ? 1 : .28; lids[1].scale.y = 1; brows.forEach((b, i) => { b.visible = awake; b.rotation.z = (i ? 1 : -1) * lerp(-.1, .42, nb.sit); b.position.y = lerp(.145, .125, nb.sit); }); mouth.scale.set(.5 + nb.anger * .9, .25 + nb.anger * (.7 + bang * .5), .6);
-    const a = nb.anger; stick.position.set(lerp(2.250, .5, a), lerp(.15, 1.330 + bang * .17, a), lerp(-2.900, -1.150, a)); stick.rotation.z = lerp(-.09, .03, a); 
-    arms.forEach((g, i) => { g.visible = nb.sit > .4; const sx = me.position.x + (i ? .27 : -.27), sy = 1.500, sz = -1.560, hx = lerp(sx + .1, stick.position.x, a), hy = lerp(1.050, stick.position.y + (i ? .3 : -.02), a), hz = lerp(-1.250, -1.120, a), d = new T.Vector3(hx - sx, hy - sy, hz - sz), L = d.length(); g.position.set(sx, sy, sz); g.a.scale.y = L; g.a.position.y = L / 2; g.h.position.y = L; g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); });
+    me.rotation.z = lerp(Math.PI / 2 - .06, .04, nb.sit) - nb.lift * .22; me.position.y = 1 + breath * .5; me.position.x = lerp(-.35, -.2, nb.sit); head.rotation.z = -.12 * (1 - nb.sit);
+    const awake = nb.sit > .25 || nb.lift > .3; shut.visible = !awake; open.visible = awake; lids[0].scale.y = nb.sit > .25 ? 1 : .28; lids[1].scale.y = 1; brows.forEach((b, i) => { b.visible = awake; b.rotation.z = (i ? 1 : -1) * -.1; b.position.y = .145; }); mouth.scale.set(.55 + nb.sit * .1, .25 + nb.sit * .35, .6);
+    arms.forEach((g, i) => { g.visible = nb.sit > .4; const sx = me.position.x + (i ? .27 : -.27), sy = 1.500, sz = -1.560, hx = sx + .12, hy = 1.05, hz = -1.25, d = new T.Vector3(hx - sx, hy - sy, hz - sz), L = d.length(); g.position.set(sx, sy, sz); g.a.scale.y = L; g.a.position.y = L / 2; g.h.position.y = L; g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); });
     shade.emissiveIntensity = nb.light * 1.500; glow.intensity = nb.light * 17; dim.intensity = 1.25 + nb.light * .5;
     zs.forEach((m, i) => { const t = still ? .25 + i * .25 : (time * .28 + i / 3) % 1; m.visible = !awake && nb.mood === 'sleep'; m.position.set(-1.150 + t * .75 + Math.sin(t * 7) * .06, LOW + 1.450 + t * 1.050, -.6); m.scale.setScalar(.45 + t * .8); m.material.opacity = Math.sin(t * Math.PI); });
-    shake *= Math.exp(-dt * 4.500); if (shake < .004) shake = 0; for (const s of shaky) s.g.rotation.z = Math.sin(time * 34 + s.g.position.x) * .035 * s.amp * shake;
   }
 
-  // Framing: the downstairs floor sits just above the result line, the drop sits just under the title.
+  // Framing. Text sits on the wall, so the furniture has to stay below it.
   function size() {
-    const hero = canvas.parentElement.parentElement, q = s => hero.querySelector(s).getBoundingClientRect(), W = hero.clientWidth, H = Math.round(hero.clientHeight - q('.panel').height), t0 = hero.getBoundingClientRect().top, wide = W > 860;
-    const top = (wide ? q('header').bottom : q('.intro').bottom) - t0 + 4, bottom = q('.say').top - t0 + (wide ? 34 : -4), u = Math.max(7.6 / (bottom - top), 6.5 / W, wide ? 6.15 / (bottom - (q('.intro').bottom - t0)) : 0), mid = wide ? .66 : .5;
+    const q = c => box_.querySelector(c).getBoundingClientRect(), W = box_.clientWidth, t0 = box_.getBoundingClientRect().top, H = Math.round(q('.panel').top - t0), wide = W > 860, text = q('.intro').bottom - t0;
+    let u, mid = wide ? (showroom ? .52 : .66) : .5, low;
+    if (showroom) { u = Math.max((wide ? 11.5 : 6.3) / W, (wide ? 2.6 : 4.35) / (H - text)); low = -.3; plant.position.x = wide ? -1.1 : -2.3; lamp.position.x = wide ? 2.75 : 2.35; pouf.position.set(-4.5, 0, -1.7); board.visible = false; pane.visible = !wide && (H - text) * u > 5; }
+    else { const bottom = q('.say').top - t0 + (wide ? 34 : -4); u = Math.max(7.6 / (bottom - (wide ? 40 : text + 4)), 6.5 / W, wide ? 6.15 / (bottom - text) : 0); low = LOW * C - .03 - (H - bottom) * u; board.visible = !wide; }
     gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(W, H, false); canvas.style.height = H + 'px';   // stop at the controls: Chrome can blank part of a canvas that is covered
-    cam.left = -W * mid * u; cam.right = W * (1 - mid) * u; const yb = LOW * C - .03; cam.bottom = yb - (H - bottom) * u; cam.top = cam.bottom + H * u; cam.updateProjectionMatrix(); cam.u = u; chair.visible = W >= 1400; dirty = true;
+    cam.left = -W * mid * u; cam.right = W * (1 - mid) * u; cam.bottom = low; cam.top = low + H * u; cam.updateProjectionMatrix(); chair.visible = W >= 1400; dirty = true;
   }
-  function draw() { gl.clear(); gl.render(up, cam); gl.render(down, cam); }
-  for (const k in floors) floors[k].set(show[k]); matLayer.set(0); hold(); step(0); size(); new ResizeObserver(size).observe(canvas.parentElement.parentElement); new ResizeObserver(size).observe(canvas.parentElement.parentElement.querySelector('.panel'));
+  function draw() { gl.clear(); gl.render(up, cam); if (!showroom) gl.render(down, cam); }
+  for (const k in floors) floors[k].set(show[k]); matLayer.set(0); hold(); step(0); size(); const ro = new ResizeObserver(size); for (const e of [box_, box_.querySelector('.panel'), box_.querySelector('.intro')]) ro.observe(e);
 
   let seen = true, last = 0; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(canvas);
-  function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!seen || api.paused) return; if (still) { if (dirty) { dirty = false; draw(); } return; } for (let i = 0, n = Math.max(1, Math.round(dt * 120)); i < n; i++) step(dt / n); draw(); }
+  const moving = () => Object.keys(show).some(k => show[k] !== (k === st.floor ? 1 : 0));
+  function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!seen || api.paused) return; if (still || (showroom && !moving())) { if (dirty) { dirty = false; draw(); } return; } for (let i = 0, n = Math.max(1, Math.round(dt * 120)); i < n; i++) step(dt / n); dirty = true; draw(); }
   const settle = () => { if (still) { for (let i = 0; i < 330; i++) step(1 / 120); nb.sit = nb.light = nb.mood === 'up' ? 1 : 0; dirty = true; } };
-  canvas.addEventListener('click', e => { const r = canvas.getBoundingClientRect(), lim = Math.min(2, cam.right - .8); st.x = clamp(cam.left + (e.clientX - r.left) * cam.u, Math.max(-2, cam.left + .8), lim); on.tap(); on.go(); drop(); settle(); });
   const api = { st, mood, step, draw, paused: false,
     drop(item) { if (item) { if (item !== st.item) st.x = 0; st.item = item; } queued = -1; drop(); settle(); },
-    floor(f) { if (f !== st.floor) { st.floor = f; if (!still) show[f] = Math.min(show[f], .02); } hold(); queued = f === 'bare' ? .45 : 1; settle(); },
+    floor(f) { if (f !== st.floor) { st.floor = f; if (!still) show[f] = Math.min(show[f], .02); } hold(); queued = showroom ? -1 : f === 'bare' ? .45 : 1; settle(); },
     mat(v) { st.mat = v; hold(); queued = .8; settle(); } };
   requestAnimationFrame(loop);
   return api;
