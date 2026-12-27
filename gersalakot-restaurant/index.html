@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GerSalakot Restaurant concept</title>
+<meta name="description" content="Filipino restaurant at 737 Keewatin Street, Winnipeg. See the menu, build a pickup order, ask about party trays, or call 204-414-4541.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd1f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%238fd1f3'/%3E%3Cpath d='M6 44Q14 24 32 18 50 24 58 44 32 54 6 44Z' fill='%23e3a03a'/%3E%3Cpath d='M15 39Q32 47 49 39' fill='none' stroke='%23d4321a' stroke-width='4'/%3E%3Ccircle cx='32' cy='16' r='4' fill='%232a1409'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bakbak.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">GerSalakot</a>
+    <nav><a class="wide" href="#menu">Menu</a><a class="wide" href="#party">Party trays</a><a class="wide" href="#visit">Hours</a><a class="btn ink" href="tel:+12044144541"><span class="wide">204-414-4541</span><span class="slim">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Filipino comfort food on Keewatin Street</h1>
+    <p class="lead">Kare kare, sinigang, sisig and bopis, to eat here or take home.</p>
+    <div class="row"><a class="btn red" href="#menu">See the menu</a><a class="btn clear" href="#visit" id="status">Hours and directions</a></div>
+  </div>
+  <img class="hat" src="salakot.webp" srcset="salakot-small.webp 1000w, salakot.webp 1800w" sizes="(max-width:800px) 130vw, 1000px" alt="A salakot, the woven Filipino hat the restaurant is named after">
+</section>
+
+<section class="menu" id="menu">
+  <div class="in">
+    <div>
+      <h2>The menu</h2>
+      <p class="say">Add what you want, then call it in for pickup.</p>
+      <div id="dishes"></div>
+      <p class="say also">Ask the counter about palabok, pancit bihon, laing and chicken adobo too. They were on an earlier menu.</p>
+      <p class="small">Prices are from the restaurant’s Uber Eats page on December 27, 2026, before tax. Prices at the counter may differ. If you have an allergy, ask before you order. Kare kare is normally made with peanuts.</p>
+    </div>
+    <aside class="slip" id="slip" aria-live="polite">
+      <h3>Your order</h3>
+      <p id="empty">Nothing here yet. Tap the plus beside a dish.</p>
+      <div id="full" hidden>
+        <ul id="lines"></ul>
+        <p class="total"><span>About</span><b id="sum"></b></p>
+        <p class="small">Before tax, at Uber Eats prices.</p>
+        <a class="btn red" href="tel:+12044144541">Call 204-414-4541</a>
+        <button class="btn line" type="button" id="copy">Copy the list</button>
+        <p class="small">Read the list out when you call. They’ll tell you the price and when it’s ready.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="party" id="party">
+  <form class="in" id="form">
+    <div>
+      <h2>Feeding a crowd?</h2>
+      <p class="say">Tell the kitchen about your party and ask for a price on trays.</p>
+      <a class="btn pale" href="tel:+12044144541">Or call 204-414-4541</a>
+    </div>
+    <div class="fields">
+      <label>How many people?<input id="people" type="number" min="1" inputmode="numeric"></label>
+      <label>What date?<input id="date" type="date"></label>
+      <label class="all">Which dishes?<input id="food" type="text" placeholder="Kare kare, bihon, fish fillet" autocomplete="off"></label>
+      <label>Your name<input id="who" type="text" autocomplete="name"></label>
+      <label>Your phone number<input id="phone" type="tel" autocomplete="tel"></label>
+      <a class="btn ink all" id="mail">Email this request</a>
+      <p class="small all">This opens an email with your answers filled in. For a party this week, call instead.</p>
+    </div>
+  </form>
+</section>
+
+<section class="visit" id="visit">
+  <div class="in">
+    <div>
+      <h2>737 Keewatin Street</h2>
+      <p class="say">Winnipeg, Manitoba R2X 3B9</p>
+      <div class="row"><a class="btn red" href="https://www.google.com/maps/search/?api=1&amp;query=GerSalakot+Restaurant+737+Keewatin+St+Winnipeg" target="_blank" rel="noopener">Directions</a><a class="btn clear" href="https://www.facebook.com/profile.php?id=100057468998304" target="_blank" rel="noopener">Facebook</a></div>
+      <p class="rate"><b>4.8 out of 5</b> from more than 330 ratings on <a href="https://www.ubereats.com/ca/store/gersalakot-restaurant/yn4a-GSjVM-4eN0DErkrtg" target="_blank" rel="noopener">Uber Eats</a>, December 2026</p>
+    </div>
+    <div>
+      <table><caption>Opening hours</caption><tbody id="hours"></tbody></table>
+      <p class="small">Holidays may be different, so call first.</p>
+    </div>
+  </div>
+  <p class="fine">Website idea by Falcon Builds, made from public listings. The restaurant hasn’t confirmed the menu, prices or hours yet. The hat is drawn by computer.</p>
+</section>
+</main>
+<a class="bar" id="bar" href="#slip" hidden><span id="count"></span><b>Review order</b></a>
+<script src="app.js"></script>
+</body>
+</html>
