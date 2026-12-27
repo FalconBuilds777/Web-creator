@@ -3,66 +3,66 @@
 <head>
 <meta charset="utf-8">
 <title>J.D. Cutting concept</title>
-<meta name="description" content="J.D. Cutting in Winnipeg: grass, seed, flowers, shrubs, trees, mowers, chain saws and tractors. Call Rob Sutherland at 204-995-0400.">
+<meta name="description" content="J.D. Cutting in Winnipeg: grass, seed, flowers, shrubs, trees, mowers, chain saws and tractors. Call Rob Sutherland at 204-995-0400 for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d3a1c">
+<meta name="theme-color" content="#0a2c15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2357a821'/%3E%3Cpath d='M12 64V30l6 6 6-16 7 14 6-20 7 18 7-8v40z' fill='%230d3a1c'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/sansita.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
 <main>
-<section class="lawn" id="top">
-  <canvas id="yard" tabindex="0" role="img" aria-label="A lawn you can mow. Drag, or use the arrow keys to drive."></canvas>
-  <header>
+<section class="hero" id="top">
+  <picture><source media="(min-width:900px)" srcset="img/lawn-wide.webp"><img src="img/lawn-tall.webp" alt="" width="780" height="860" fetchpriority="high"></picture>
+  <div class="in">
     <a class="name" href="#top">J.D. Cutting</a>
-    <a class="btn" href="tel:+12049950400">Call Rob</a>
-  </header>
-  <h1>Take the mower.</h1>
-  <div class="dock">
-    <div class="hint"><p id="hint" aria-live="polite">Drag on the grass to drive.</p><button type="button" id="grow">Grow it back</button></div>
-    <div class="tools" id="tools" role="group" aria-label="Pick a tool"></div>
+    <h1>Grass, shrubs and trees in Winnipeg</h1>
+    <p>Also seed, flowers, mowers, chain saws and tractors. Ask Rob Sutherland for a price.</p>
+    <p class="acts"><a class="btn" href="tel:+12049950400">Call 204-995-0400</a><a class="btn pale" href="#price">Email for a price</a></p>
   </div>
 </section>
 
-<section class="tall" id="height">
-  <div class="in">
-    <div class="words">
-      <h2>How long did yours get?</h2>
-      <p>Take off more than a third at once and the lawn suffers. Set the height and see how many cuts it needs.</p>
+<section class="price" id="price">
+  <form class="in" id="form">
+    <div class="pick">
+      <h2>What do you need?</h2>
+      <p class="lead">Tick all that apply. Rob gets a clear list, so it’s easier to give you a price.</p>
+      <fieldset><legend class="sr">What you need</legend><div id="jobs"></div></fieldset>
     </div>
-    <div class="patch">
-      <canvas id="blades" aria-hidden="true"></canvas>
-      <label for="inch">Grass height <output id="inches" for="inch"></output></label>
-      <input id="inch" type="range" min="2" max="12" step="0.5" value="9">
-      <p class="plan" id="plan" aria-live="polite"></p>
-      <p class="acts"><button class="btn" type="button" id="cut">Cut it</button><a class="lnk" href="#ask" id="tell">Tell Rob the height</a></p>
-      <p class="src">Heights follow the one-third rule from <a href="https://www.ag.ndsu.edu/bqa/lawns-gardens-trees/lawns-2/documents/how-to-mow-your-lawn" target="_blank" rel="noopener">North Dakota State University</a>, aiming for 3 inches.</p>
+    <div class="see"><canvas id="yard" aria-hidden="true"></canvas></div>
+    <div class="rest">
+      <div class="tall" id="tall" hidden>
+        <label for="inch">How tall is the grass? <output id="inches" for="inch"></output></label>
+        <input id="inch" type="range" min="2" max="12" step="0.5" value="6">
+        <p id="plan" aria-live="polite"></p>
+        <p class="src">Based on the <a href="https://www.ag.ndsu.edu/bqa/lawns-gardens-trees/lawns-2/documents/how-to-mow-your-lawn" target="_blank" rel="noopener">one-third rule</a>, down to 3 inches.</p>
+      </div>
+      <label for="where">Street or neighbourhood</label>
+      <input id="where" type="text" autocomplete="street-address" maxlength="90">
+      <label for="more">Anything else? <span>Yard size, best day to call</span></label>
+      <textarea id="more" rows="3"></textarea>
     </div>
-  </div>
-</section>
-
-<section class="ask" id="ask">
-  <div class="in">
-    <div class="reach">
-      <h2>Ask for Rob.</h2>
-      <a class="big" href="tel:+12049950400">204-995-0400</a>
-      <a class="mail" href="mailto:jdcutting1957@gmail.com">jdcutting1957@gmail.com</a>
-      <p>Rob Sutherland, J.D. Cutting, Winnipeg</p>
-    </div>
-    <form id="form">
-      <fieldset><legend>What’s it about?</legend><div class="chips" id="chips"></div></fieldset>
-      <label for="msg">Your message</label>
-      <textarea id="msg" rows="7"></textarea>
-      <p class="acts"><button class="btn" type="submit">Open my email</button><button class="lnk" type="button" id="copy">Copy the message</button></p>
+    <div class="send">
+      <h3>Your email to Rob</h3>
+      <p id="msg"></p>
+      <p class="acts"><button class="btn" type="submit">Open it in my email</button><button class="lnk" type="button" id="copy">Copy it</button></p>
       <p id="note" role="status"></p>
-    </form>
+    </div>
+  </form>
+</section>
+
+<section class="reach" id="reach">
+  <div class="in">
+    <h2>Rather just talk?</h2>
+    <a class="big" href="tel:+12049950400">204-995-0400</a>
+    <a class="mail" href="mailto:jdcutting1957@gmail.com">jdcutting1957@gmail.com</a>
+    <p>Rob Sutherland, J.D. Cutting, Winnipeg</p>
+    <footer>Website concept by Falcon Builds. Business details come from the Manitoba government’s Indigenous Business Directory, March 2025. The yard is drawn in code, not a photo of the company’s work or equipment.</footer>
   </div>
-  <footer>Website concept by Falcon Builds. Business details come from the Manitoba government’s Indigenous Business Directory, March 2025. The yard is drawn in code, not a photo of the company’s work or equipment.</footer>
 </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
