@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leather Patch concept</title>
+<meta name="description" content="Shoe and leather repair at 415 Academy Road, Winnipeg. Rated 4.8 from 174 Google reviews.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b110a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a34d1c'/%3E%3Cpath d='M8 32h48' stroke='%232b110a' stroke-width='5'/%3E%3Cpath d='M15 20l6 24M29 20l6 24M43 20l6 24' stroke='%23d5eef8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <canvas id="hide" aria-hidden="true"></canvas>
+  <canvas id="thread" aria-hidden="true"></canvas>
+  <header>
+    <a class="name" href="#top">Leather Patch</a>
+    <nav><a class="wide" href="#parts">What broke?</a><a class="wide" href="#visit">Hours</a><a class="btn pale" href="tel:+12044892203">Call</a></nav>
+  </header>
+  <h1 id="h1">Worth fixing.</h1>
+  <div class="foot">
+    <div class="say" aria-live="polite">
+      <p class="lead" id="lead">Drag the needle across to sew it up.</p>
+      <p id="sub">Shoe and leather repair at 415 Academy Road.</p>
+    </div>
+    <div class="acts" id="sewing"><button class="btn pale" id="one" type="button">Add a stitch</button><button class="btn line" id="all" type="button">Sew it for me</button></div>
+    <div class="acts" id="sewn" hidden>
+      <div class="swatches" role="group" aria-label="Leather colour" id="swatches"></div>
+      <button class="btn line" id="again" type="button">Tear it again</button>
+    </div>
+  </div>
+</section>
+
+<section class="parts" id="parts">
+  <div class="in">
+    <div class="top">
+      <h2>What broke?</h2>
+      <div class="pick" role="group" aria-label="What are you bringing in?"><button type="button" data-k="boot" aria-pressed="true">Boot</button><button type="button" data-k="bag" aria-pressed="false">Bag</button></div>
+      <p>Tap the part that’s worn out. You’ll know what to call it when you phone.</p>
+    </div>
+    <div class="bench"><svg id="piece" viewBox="0 0 640 600" role="group" aria-label="Tap a part"></svg><button class="btn dark" id="apart" type="button" aria-pressed="false">Pull it apart</button></div>
+    <div class="card" aria-live="polite">
+      <h3 id="pn"></h3>
+      <p id="pd"></p>
+      <p class="q" id="ps"></p>
+      <a class="btn dark" href="tel:+12044892203">Call (204) 489-2203</a>
+      <p class="note">Example parts for this concept. The shop confirms what it can fix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="patch">
+    <div>
+      <h2 id="open">Hours</h2>
+      <p class="where">415 Academy Road, Winnipeg</p>
+      <p class="rate">4.8 on Google from 174 reviews</p>
+      <div class="acts"><a class="btn dark" href="tel:+12044892203">Call (204) 489-2203</a><a class="btn edge" href="https://www.google.com/maps/search/?api=1&amp;query=Leather+Patch+415+Academy+Rd+Winnipeg" target="_blank" rel="noopener">Directions</a></div>
+    </div>
+    <div>
+      <table id="hours"><caption class="sr">Opening hours</caption><tbody></tbody></table>
+      <p class="note">Listed hours. Holidays can change them, so call first.</p>
+    </div>
+  </div>
+  <footer>Website concept by Falcon Builds. Rating seen on Google December 24, 2026. The leather and drawings are made in code, not photos of the shop’s work.</footer>
+</section>
+</main>
+<script src="hide.js"></script>
+<script src="pieces.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
