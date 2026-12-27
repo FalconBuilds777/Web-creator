@@ -3,91 +3,101 @@
 <head>
 <meta charset="utf-8">
 <title>Chris Tait Tattoos and Art concept</title>
-<meta name="description" content="Animal portraits and tattoos by Chris Tait in Winnipeg. Turn your pet's photo into ink, try it on paper or skin, then write to Chris.">
+<meta name="description" content="Animal portraits and tattoos by Chris Tait in Winnipeg. Pick a size, send a photo of your pet and ask for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a1258">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9e27a'/%3E%3Cg fill='%232a1258'%3E%3Cellipse cx='32' cy='42' rx='13' ry='11'/%3E%3Cellipse cx='14' cy='30' rx='5' ry='7'/%3E%3Cellipse cx='26' cy='19' rx='5' ry='8'/%3E%3Cellipse cx='39' cy='19' rx='5' ry='8'/%3E%3Cellipse cx='50' cy='30' rx='5' ry='7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="pets/dog.webp" as="image">
+<link rel="preload" href="pets/dog-ink.webp" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-pet="dog">
+<body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
 <main>
+<header>
+  <a class="name" href="#top">Chris Tait <span>Tattoos and Art</span></a>
+  <nav><a class="wide" href="#photo">Your photo</a><a class="wide" href="#contact">Contact</a><a class="btn dark" href="#price">Get a price</a></nav>
+</header>
 <section class="hero" id="top">
-  <header>
-    <a class="name" href="#top">Chris Tait <span>Tattoos and Art</span></a>
-    <nav><a class="wide" href="#size">Paper or skin</a><a class="wide" href="#photo">Your photo</a><a class="btn dark" href="#write">Write to Chris</a></nav>
-  </header>
-  <h1 id="h1"><span>Good</span> <span>dog.</span></h1>
-  <div class="stage" id="stage"><canvas id="sil" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas><canvas id="pic" role="img" aria-label="A pet's photo that turns into an ink drawing as you rub it"></canvas></div>
-  <div class="panel">
-    <p class="lead" id="lead" aria-live="polite">Rub the photo to turn it into ink.</p>
-    <p>Animal portraits and tattoos in Winnipeg.</p>
-    <div class="acts"><button class="btn dark" id="auto" type="button">Ink it for me</button><button class="btn edge" data-open type="button">Use my pet</button></div>
-    <div class="pets" role="group" aria-label="Try another animal">
-      <button type="button" data-k="dog" aria-pressed="true">Dog</button><button type="button" data-k="cat" aria-pressed="false">Cat</button><button type="button" data-k="bird" aria-pressed="false">Bird</button><button type="button" data-k="mine" aria-pressed="false" hidden id="mine">Mine</button>
-    </div>
+  <div class="intro">
+    <h1>Animal tattoos and portraits.</h1>
+    <p class="lead">Chris Tait is an animal portrait and tattoo artist in Winnipeg. Send a photo of your pet and ask for a price.</p>
+    <div class="acts"><a class="btn dark" href="#price">Get a price</a><a class="btn edge" href="tel:+12044810224">Call 204-481-0224</a></div>
+    <p class="insta"><a href="https://www.instagram.com/jinxi.ink/" rel="noopener">See Chris’s work on Instagram</a></p>
   </div>
+  <img src="pets/dog-ink.webp" width="860" height="669" alt="A beagle, half photo and half ink drawing" fetchpriority="high">
 </section>
 
-<section class="size" id="size">
-  <div class="in">
-    <canvas id="scene" role="img" aria-label="Your drawing shown at size"></canvas>
-    <div class="ctl">
-      <h2>Paper or skin?</h2>
-      <div class="pick" role="group" aria-label="Where will it go?"><button type="button" data-w="skin" aria-pressed="true">On skin</button><button type="button" data-w="paper" aria-pressed="false">On paper</button></div>
+<section class="size" id="price">
+  <form class="in" id="form" autocomplete="off">
+    <div class="a">
+      <h2>Get a price</h2>
+      <p>Pick a size and fill in what you know. It becomes one message to Chris.</p>
+      <div class="pick" role="group" aria-label="What would you like?"><button type="button" data-w="skin" aria-pressed="true">Tattoo</button><button type="button" data-w="paper" aria-pressed="false">Portrait</button></div>
+    </div>
+    <div class="b">
+      <canvas id="scene" role="img" aria-label="A sketch shown at the size you picked"></canvas>
+      <p class="note" id="snote">A quick sketch made from a photo, to show the size. It isn’t Chris’s work.</p>
+    </div>
+    <div class="c">
       <p class="big" id="sz" aria-live="polite"></p>
       <input type="range" id="range" aria-label="Size">
-      <p id="szn"></p>
-      <div class="tones" id="tones" role="group" aria-label="Skin tone"></div>
-      <div class="acts"><a class="btn lime" href="#write">Ask Chris about this</a><button class="btn line" id="save" type="button">Save the sketch</button></div>
-      <p class="note">This page makes a quick sketch from a photo. Chris makes the real thing.</p>
+      <div class="tones" id="tones" role="group" aria-label="Skin tone in the picture"></div>
+      <div class="row"><button class="btn line" data-open type="button" id="add">Add my pet’s photo</button><p id="added">See your own pet at this size and check that the photo is clear enough.</p></div>
+      <div class="two">
+        <label>Pet’s name<input id="pn" maxlength="24"></label>
+        <label>Kind of animal<input id="pk" maxlength="40" placeholder="Beagle, tabby, horse…"></label>
+        <label id="placeL">Where on your body?<input id="pp" maxlength="40" placeholder="Forearm, calf, shoulder…"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="mem"> This is in memory of them</label>
+      <label>Details to keep<textarea id="pt" rows="2" maxlength="400" placeholder="One ear up, a white sock on the left paw"></textarea></label>
     </div>
-  </div>
+    <div class="letter">
+      <h3>Your message</h3>
+      <pre id="msg"></pre>
+      <div class="acts"><a class="btn dark" id="mail" href="mailto:ctait.art@outlook.com">Email it to Chris</a><button class="btn edge" id="copy" type="button">Copy</button></div>
+      <p class="note">Your email app opens with this filled in. Attach your photo before you send it.</p>
+    </div>
+  </form>
 </section>
 
 <section class="photo" id="photo">
   <div class="in">
-    <div class="ctl">
-      <h2>Which photo should you send?</h2>
-      <div class="pick wrap" role="group" aria-label="Kinds of photo"><button type="button" data-q="good" aria-pressed="true">Good light</button><button type="button" data-q="dark" aria-pressed="false">Too dark</button><button type="button" data-q="soft" aria-pressed="false">Blurry</button><button type="button" data-q="far" aria-pressed="false">Too far away</button></div>
-      <p class="big" id="qh" aria-live="polite"></p>
-      <p id="qt"></p>
-      <button class="btn dark" data-open type="button">Check my photo</button>
+    <h2>Pick a photo that works</h2>
+    <p class="sub">The drawing can only be as good as the photo behind it.</p>
+    <ul class="tips" id="tips">
+      <li><canvas data-q="good" role="img" aria-label="A clear photo of a dog and its drawing"></canvas><h3>Clear and close</h3><p>Soft light, eyes in focus, face filling the picture.</p></li>
+      <li><canvas data-q="dark" role="img" aria-label="A dark photo and its drawing"></canvas><h3>Too dark</h3><p>The fur disappears. Move near a window, flash off.</p></li>
+      <li><canvas data-q="soft" role="img" aria-label="A blurry photo and its drawing"></canvas><h3>Blurry</h3><p>The likeness goes with the eyes. Take ten, keep the sharpest.</p></li>
+      <li><canvas data-q="far" role="img" aria-label="A photo taken from far away and its drawing"></canvas><h3>Too far away</h3><p>Zooming in later can’t bring detail back. Get close.</p></li>
+    </ul>
+    <div class="try">
+      <div class="stage" id="stage"><canvas id="sil" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas><canvas id="pic" role="img" aria-label="A photo that turns into an ink sketch"></canvas></div>
+      <div>
+        <h3>Test your own photo</h3>
+        <p>Add it to check the light, sharpness and size. Rub the picture to see which details hold up in ink.</p>
+        <p class="note">Your photo stays on your device.</p>
+        <div class="acts"><button class="btn dark" data-open type="button">Test my photo</button><button class="btn edge" id="auto" type="button">Show it all in ink</button></div>
+      </div>
     </div>
-    <div class="pair"><canvas id="qa" role="img" aria-label="The photo"></canvas><canvas id="qb" role="img" aria-label="What ink can make of it"></canvas></div>
   </div>
 </section>
 
-<section class="write" id="write">
+<section class="write" id="contact">
   <div class="in">
-    <form id="form" autocomplete="off">
-      <h2>Tell Chris about <span id="who">your pet</span></h2>
-      <div class="pick" role="group" aria-label="What would you like?"><button type="button" data-w="skin" aria-pressed="true">A tattoo</button><button type="button" data-w="paper" aria-pressed="false">A portrait</button></div>
-      <label>Pet’s name<input id="pn" maxlength="24"></label>
-      <label>What kind of animal?<input id="pk" maxlength="40" placeholder="Beagle, tabby, horse…"></label>
-      <label id="placeL">Where on your body?<input id="pp" maxlength="40" placeholder="Forearm, calf, shoulder…"></label>
-      <label class="chk"><input type="checkbox" id="mem"> This is in memory of them</label>
-      <label class="full">Anything that makes them, them?<textarea id="pt" rows="3" maxlength="400" placeholder="One ear up, always. A white sock on the left paw."></textarea></label>
-    </form>
-    <div class="letter">
-      <pre id="msg" aria-live="off"></pre>
-      <div class="acts"><a class="btn dark" id="mail" href="mailto:ctait.art@outlook.com">Email it to Chris</a><button class="btn edge" id="copy" type="button">Copy</button></div>
-      <p class="note">Your email app opens with this filled in. Attach your photo before you send it.</p>
-    </div>
+    <h2>Talk to Chris</h2>
+    <p class="links"><a href="tel:+12044810224">204-481-0224</a><a href="mailto:ctait.art@outlook.com">ctait.art@outlook.com</a><a href="https://www.instagram.com/jinxi.ink/" rel="noopener">@jinxi.ink on Instagram</a></p>
   </div>
   <footer>
-    <p class="links"><a href="tel:+12044810224">204-481-0224</a><a href="mailto:ctait.art@outlook.com">ctait.art@outlook.com</a><a href="https://www.instagram.com/jinxi.ink/" rel="noopener">@jinxi.ink on Instagram</a></p>
-    <p>Website concept by Falcon Builds. The sketches are made by code from photos and are not Chris Tait’s work. Photos, cut out and cropped, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/miche11/14768856990" rel="noopener">dog by Michael (Miche) Spring</a>, <a href="https://www.flickr.com/photos/26469640@N03/14837586462" rel="noopener">cat by wagwagwoolly</a>, <a href="https://www.flickr.com/photos/andrewfysh/11794672695" rel="noopener">cockatiel by Andrew Fysh</a>.</p>
+    <p>Website concept by Falcon Builds. The sketches are made by code from photos and are not Chris Tait’s work. Dog photo by <a href="https://www.flickr.com/photos/miche11/14768856990" rel="noopener">Michael (Miche) Spring</a>, cut out and cropped, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>.</p>
   </footer>
 </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dh">
   <form method="dialog" id="dform">
-    <h2 id="dh">Use your pet</h2>
+    <h2 id="dh">Your pet’s photo</h2>
     <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><span>Choose a photo</span></label>
     <div id="fit" hidden>
       <canvas id="crop" width="860" height="860" tabindex="0" role="img" aria-label="Drag to move the photo. Arrow keys work too."></canvas>
@@ -96,7 +106,7 @@
       <label>Their name<input id="dn" maxlength="14"></label>
     </div>
     <p class="note" id="priv">Your photo stays on your device. Nothing is uploaded.</p>
-    <div class="acts"><button class="btn dark" id="use" type="button" hidden>Turn into ink</button><button class="btn edge" value="x">Cancel</button></div>
+    <div class="acts"><button class="btn dark" id="use" type="button" hidden>Use this photo</button><button class="btn edge" value="x">Cancel</button></div>
   </form>
 </dialog>
 <script src="ink.js"></script>
