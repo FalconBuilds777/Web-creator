@@ -2,7 +2,5 @@ Fonts, SIL Open Font License 1.1 (https://openfontlicense.org)
   Grenze Gotisch, The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
   Familjen Grotesk, The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
 
-Photos, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). Changes: background removed, cropped, resized.
-  dog.webp   Michael (Miche) Spring, https://www.flickr.com/photos/miche11/14768856990
-  cat.webp   wagwagwoolly, "Shimmer", https://www.flickr.com/photos/26469640@N03/14837586462
-  bird.webp  Andrew Fysh, "Red Cheeked Cockatiel", https://www.flickr.com/photos/andrewfysh/11794672695
+Photo, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). Changes: background removed, cropped, resized, half redrawn as ink strokes.
+  dog.webp and dog-ink.webp   Michael (Miche) Spring, https://www.flickr.com/photos/miche11/14768856990
