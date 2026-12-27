@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Northern Surface concept</title>
-<meta name="description" content="Vinyl plank, vinyl tile, rubber flooring and soundproofing for homes and businesses in Winnipeg. Drop something on each floor and see who it wakes up.">
+<meta name="description" content="Vinyl plank, vinyl tile, rubber flooring and soundproofing for homes and businesses in Winnipeg. Measure your room and ask for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1a40">
@@ -15,28 +15,27 @@
 <p class="tag">Concept by Falcon Builds, not the official site</p>
 <main>
 <section class="hero" id="top">
-  <div class="stage" id="stage"><canvas id="room" role="img" aria-label="A house cut in half. Things drop on the floor upstairs while a neighbour sleeps downstairs."></canvas></div>
+  <div class="stage"><canvas id="show" role="img" aria-label="The chosen floor in a furnished room"></canvas></div>
   <header>
     <a class="name" href="#top">Northern Surface</a>
-    <nav><a class="hide" href="#layers">What goes under</a><a class="hide" href="#order">Measure a room</a><a class="btn light" href="tel:+12042931660">Call</a></nav>
+    <nav><a class="hide" href="#layers">What we supply</a><a class="hide" href="#noise">Quieter floors</a><a class="btn light" href="tel:+12042931660">Call</a></nav>
   </header>
   <div class="intro">
-    <h1>Drop something.</h1>
-    <p>Someone is asleep downstairs. Find the floor that lets them stay that way.</p>
+    <h1>Floors for Winnipeg homes and&nbsp;businesses.</h1>
+    <p>Vinyl plank, vinyl tile and rubber, plus the soundproofing, adhesive and prep that go underneath.</p>
+    <div class="acts"><a class="btn light" href="#order">Get a price</a><a class="btn ghost" href="tel:+12042931660">204-293-1660</a></div>
   </div>
-  <p class="say" id="say" aria-live="polite"></p>
   <div class="panel">
-    <div class="group"><span id="l1">Floor</span><div class="seg" id="floors" role="group" aria-labelledby="l1"></div></div>
-    <button type="button" class="switch" id="mat" aria-pressed="false"><i></i>Soundproofing</button>
-    <div class="group"><span id="l2">Drop</span><div class="seg items" id="items" role="group" aria-labelledby="l2"></div></div>
-    <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+    <div class="seg" id="kinds" role="group" aria-label="See a floor in the room"></div>
+    <p id="about" aria-live="polite"></p>
+    <a class="btn" id="this" href="#order">Price this floor</a>
   </div>
 </section>
 
 <section class="layers" id="layers">
   <div class="lead">
-    <h2>The floor is only the top part.</h2>
-    <p>Northern Surface supplies what you walk on and what goes underneath, for homes and businesses. Tap a layer to pull it out.</p>
+    <h2>Everything from the subfloor up.</h2>
+    <p>Northern Surface supplies what you walk on and what goes underneath, so you can order it all in one place.</p>
   </div>
   <div class="stack">
     <div class="cake"><canvas id="cake" aria-hidden="true"></canvas></div>
@@ -46,8 +45,8 @@
 
 <section class="order" id="order">
   <div class="lead">
-    <h2>Measure your room.</h2>
-    <p>Put in the size, pick a floor, and send BJ a request that already has the numbers in it.</p>
+    <h2>Get a price.</h2>
+    <p>Put in your room size and pick a floor. We’ll write the request, and you email it to BJ.</p>
   </div>
   <div class="work">
     <form id="form">
@@ -68,6 +67,22 @@
     </div>
   </div>
 </section>
+<section class="noise" id="noise">
+  <div class="stage"><canvas id="room" role="img" aria-label="A house cut through to show the floor and the bedroom below it"></canvas></div>
+  <div class="intro">
+    <h2>Someone living below you?</h2>
+    <p>Compare how much noise gets through each floor, with and without soundproofing.</p>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="panel">
+    <div class="group"><span id="l1">Floor</span><div class="seg" id="floors" role="group" aria-labelledby="l1"></div></div>
+    <button type="button" class="switch" id="mat" aria-pressed="false"><i></i>Soundproofing</button>
+    <div class="group"><span id="l2">Drop</span><div class="seg items" id="items" role="group" aria-labelledby="l2"></div></div>
+    <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+    <a class="btn" id="quiet" href="#order">Price this floor</a>
+  </div>
+  <p class="note">This is an illustration, not a sound test. Ask for the sound rating of any product before you buy.</p>
+</section>
 </main>
 <footer>
   <h2>Ask BJ about your floor.</h2>
@@ -77,7 +92,7 @@
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=496+Ferry+Road+Winnipeg+MB+R3J+1W6">496 Ferry Road, Winnipeg</a><br>Call before you come by.</p>
     <p>Listed in Manitoba’s Indigenous Business Directory.</p>
   </div>
-  <p class="fine">This page is a website concept made by Falcon Builds. It is not the official site of Northern Surface. The dropping game is an illustration, not a sound test. Ask for the sound rating of any product before you buy.</p>
+  <p class="fine">This page is a website concept made by Falcon Builds. It is not the official site of Northern Surface.</p>
 </footer>
 <script type="module" src="app.js"></script>
 </body>
