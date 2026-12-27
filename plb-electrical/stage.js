@@ -1,7 +1,7 @@
 import * as T from './lib/three.min.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
 const KEYS=['light','heat','cool'],XS=[-1.72,0,1.72],SY=-.98,FACE=.95,FLOOR=-2.08;
-const WALL={off:'#5e1027',light:'#ffb62a',heat:'#ff5a2e',cool:'#74c4de'},INK={off:'#ffdcc0',light:'#3a0d1a',heat:'#3a0d1a',cool:'#3a0d1a'};
+const WALL={light:'#ffb62a',heat:'#ff5a2e',cool:'#74c4de'};
 
 export function makeStage({canvas,grab,socks,onChange}){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -13,20 +13,11 @@ export function makeStage({canvas,grab,socks,onChange}){
   const mesh=(g,m,p,parent=S,shadow=true)=>{const o=new T.Mesh(g,m);if(p)o.position.set(...p);o.castShadow=shadow;o.receiveShadow=true;parent.add(o);return o};
 
   // the room: one colour for wall, cabinet and floor
-  const wallM=std(WALL.off,{roughness:.95}),cabM=std(WALL.off,{roughness:.6}),floorM=std(WALL.off,{roughness:.9});
+  const wallM=std(WALL.light,{roughness:.95}),cabM=std(WALL.light,{roughness:.6}),floorM=std(WALL.light,{roughness:.9});
   mesh(new T.PlaneGeometry(60,40),wallM,[0,6,-1.15],S,false);
   const fl=mesh(new T.PlaneGeometry(60,30),floorM,[0,FLOOR,10],S,false);fl.rotation.x=-PI/2;
   const cab=mesh(new T.RoundedBoxGeometry(5.9,1.8,1.9,5,.12),cabM,[0,-.9,0]);
   [-2.5,2.5].forEach(x=>mesh(new T.CylinderGeometry(.09,.06,.3,20),std('#fff1dc'),[x,-1.94,.6]));
-
-  // lettering on the wall
-  const tc=document.createElement('canvas'),tt=new T.CanvasTexture(tc);tt.colorSpace=T.SRGBColorSpace;tt.anisotropy=8;
-  const inkM=new T.MeshStandardMaterial({color:INK.off,alphaMap:null,map:tt,transparent:true,roughness:1,emissive:'#ffffff',emissiveMap:tt,emissiveIntensity:.05,depthWrite:false});
-  const sign=new T.Mesh(new T.PlaneGeometry(1,1),inkM);sign.position.z=-1.13;sign.receiveShadow=true;S.add(sign);
-  let lines=['','',''],signW=1,signH=1;
-  function words(l){lines=l;const c=tc.getContext('2d'),f=300,lh=276;c.font=`700 ${f}px Familjen`;c.letterSpacing='-14px';
-    const w=Math.max(...l.map(s=>c.measureText(s).width))+30;tc.width=w;tc.height=lh*3+70;c.font=`700 ${f}px Familjen`;c.letterSpacing='-14px';c.fillStyle='#fff';c.textBaseline='alphabetic';
-    l.forEach((s,i)=>c.fillText(s,6,230+i*lh));tt.dispose();tt.needsUpdate=true;signW=w/f;signH=tc.height/f;layout()}
 
   // sockets
   const cream=std('#fff3e0',{roughness:.35}),hole=std('#1c050c',{roughness:1});
@@ -94,7 +85,7 @@ export function makeStage({canvas,grab,socks,onChange}){
   [.5,.57,.64].forEach((z,i)=>mesh(new T.TorusGeometry(.16-i*.025,.022,8,32),pb,[0,0,z],plug));
   mesh(new T.BoxGeometry(.05,.18,.24),brass,[-.12,.07,-.04],plug);mesh(new T.BoxGeometry(.05,.14,.24),brass,[.12,.07,-.04],plug);
   const gp=mesh(new T.CylinderGeometry(.045,.045,.28,16),brass,[0,-.15,-.05],plug);gp.rotation.x=PI/2;
-  const pos=V(1.6,FLOOR+.27,3),rot=V(0,0,0);let anchor=V(4,FLOOR+.1,3.2),rest=.2,cordMesh=null;
+  const pos=V(1.6,FLOOR+.27,3);let anchor=V(4,FLOOR+.1,3.2),rest=.2,cordMesh=null;
   function lay(){for(let i=0;i<N;i++){const a=i/(N-1);P[i]=V(pos.x+(anchor.x-pos.x)*a+Math.sin(a*PI*3)*.5*(1-a),FLOOR+.08,pos.z+.6+(anchor.z-pos.z-.6)*a+Math.sin(a*PI*2)*.4);Q[i]=P[i].clone()}}
   const d=V(0,0,0),tail=V(0,0,0);
   function sim(dt){
@@ -109,52 +100,47 @@ export function makeStage({canvas,grab,socks,onChange}){
   // framing: a straight-on camera with a shifted lens, so nothing leans
   let rect={cx:0,cy:0,w:1,h:1},cw=1,ch=1,wide=false;
   function layout(){
+    // on phones the room grows until the words and all three sockets fit
+    const it=document.querySelector('.intro'),sy=document.querySelector('.say'),wd=matchMedia('(min-width:820px) and (min-aspect-ratio:11/10)').matches;
+    canvas.parentElement.style.minHeight=wd?'':`${Math.ceil(it.offsetTop+it.offsetHeight+sy.offsetHeight+38+Math.min(canvas.clientWidth,560)*.8)}px`;
     const b=canvas.getBoundingClientRect();cw=b.width;ch=b.height;if(!cw)return;const asp=cw/ch;wide=matchMedia('(min-width:820px) and (min-aspect-ratio:11/10)').matches;
     let h,cx,cy;
     if(wide){h=Math.max(6.3,10.5/asp);cx=-2.05;cy=.42+(h-6.3)*.12}
-    else{const say=document.querySelector('.say').offsetHeight+34,u=Math.min(cw/5.6,(ch-84-say)/7.1);h=ch/u;cx=0;cy=-2.42-say/u+h/2}
+    else{const say=document.querySelector('.say').offsetHeight+24,u=Math.min(cw/5.6,(ch-it.offsetTop-it.offsetHeight-14-say)/4.72);h=ch/u;cx=0;cy=-2.42-say/u+h/2}
     rect={cx,cy,w:h*asp,h};
     const D=h/(2*Math.tan(cam.fov*PI/360)),ey=1.5;cam.aspect=asp;cam.position.set(cx,ey,FACE+D);cam.rotation.set(0,0,0);cam.updateProjectionMatrix();
     const e=cam.projectionMatrix.elements;e[9]=e[5]*(cy-ey)/D;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();
     R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(cw,ch,false);
-    // lettering is placed by its screen position, then pushed back to the wall
-    const k=(D+FACE+1.13)/D,left=cx-rect.w/2+(wide?40:20)/ch*h,top=cy+h/2-(wide?120:82)/ch*h;
-    const head=wide?0:2.35,maxH=wide?h*.5:top-head,maxW=wide?Math.min(rect.w*.46,-3.0+2.55-(left-0)+.2):rect.w-40/ch*h;
-    const s=Math.min(maxH/signH,maxW/signW);sign.scale.set(signW*s*k,signH*s*k,1);
-    sign.position.x=cx+(left+signW*s/2-cx)*k;sign.position.y=ey+(top-signH*s/2-ey)*k;
     anchor.set(cx+rect.w/2+.9,FLOOR+.09,wide?1.9:1.75);
     const reach=Math.hypot(anchor.x-XS[0],2.2)+1.5;rest=reach/(N-1);
-    if(!P.length){pos.set(wide?.9:.75,FLOOR+.27,wide?1.75:1.9);lay();for(let i=0;i<60;i++)sim()}
+    if(!P.length){pos.copy(V(XS[0],SY,FACE+.2));plug.position.copy(pos);lay();for(let i=0;i<60;i++)sim()}
     socks.forEach((bt,i)=>{const a=px(V(XS[i]-.72,SY+.88,FACE+.1)),c=px(V(XS[i]+.72,SY-.5,FACE+.1));bt.style.cssText=`transform:translate(${a.x}px,${a.y}px);width:${c.x-a.x}px;height:${c.y-a.y}px;font-size:${Math.max(13,Math.min(20,(c.x-a.x)*.15))}px`});
-    dirty=true;
+    
   }
   const px=v=>{const p=v.clone().project(cam);return{x:(p.x+1)/2*cw,y:(1-p.y)/2*ch}};
   const world=(x,y,z)=>{const b=canvas.getBoundingClientRect(),v=V((x-b.left)/cw*2-1,1-(y-b.top)/ch*2,.5).unproject(cam).sub(cam.position);return cam.position.clone().addScaledVector(v,(z-cam.position.z)/v.z)};
 
   // plug: free, held, moving to a socket, or in
-  let mode='free',at=-1,target=V(0,0,0),dirty=true,touched=false,vy=0,out=0;
+  let mode='in',at=0,sel=0,target=V(0,0,0);
   const seat=i=>V(XS[i],SY,FACE+.2);
-  function plugIn(k){touched=true;dirty=true;if(!k){release();return}at=KEYS.indexOf(k);if(mode==='in')onChange(null);mode='fly';out=0}
-  function release(){if(mode==='in')onChange(null);mode='free';at=-1;vy=0;dirty=true}
-  grab.addEventListener('pointerdown',e=>{e.preventDefault();grab.setPointerCapture(e.pointerId);touched=true;tap={x:e.clientX,y:e.clientY,from:mode,at};if(mode==='in')onChange(null);mode='held';at=-1;move(e)});
-  const move=e=>{target.copy(world(e.clientX,e.clientY,FACE+.75));target.y=Math.max(FLOOR+.3,target.y);dirty=true};
+  function plugIn(k){const i=KEYS.indexOf(k);if(i<0||(mode==='in'&&i===at))return;at=i;mode='fly'}
+  grab.addEventListener('pointerdown',e=>{e.preventDefault();grab.setPointerCapture(e.pointerId);tap={x:e.clientX,y:e.clientY};if(mode!=='in')tap=null;mode='held';move(e)});
+  const move=e=>{target.copy(world(e.clientX,e.clientY,FACE+.75));target.y=Math.max(FLOOR+.3,target.y)};
   let tap=null;grab.addEventListener('pointermove',e=>{if(mode!=='held')return;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;move(e)});
-  const drop=()=>{if(mode!=='held')return;if(tap){const f=tap.from;tap=null;return f==='in'?release():plugIn('light')}let b=-1,m=.85;XS.forEach((x,i)=>{const q=Math.hypot(target.x-x,target.y-SY);if(q<m){m=q;b=i}});if(b>=0)plugIn(KEYS[b]);else release()};
+  const drop=()=>{if(mode!=='held')return;tap=null;let b=sel,m=1e9;XS.forEach((x,i)=>{const q=Math.hypot(target.x-x,target.y-SY);if(q<m){m=q;b=i}});if(Math.hypot(target.x-XS[b],target.y-SY)>1.3)b=sel;plugIn(KEYS[b])};
   grab.addEventListener('pointerup',drop);grab.addEventListener('pointercancel',drop);
 
-  const lv={light:0,heat:0,cool:0},wc=new T.Color(WALL.off),ic=new T.Color(INK.off),C={};for(const k in WALL)C[k]=[new T.Color(WALL[k]),new T.Color(INK[k])];
-  const cold=new T.Color('#5b3a20'),hot=new T.Color('#fff2c4');let spin=0,flick=0;
+  const lv={light:0,heat:0,cool:0},wc=new T.Color(WALL.light),C={};for(const k in WALL)C[k]=new T.Color(WALL[k]);
+  const cold=new T.Color('#5b3a20'),hot=new T.Color('#fff2c4');let spin=0;lv.light=1;
   function step(dt,t){
     if(mode==='held')pos.lerp(target,1-Math.exp(-dt*22));
-    else if(mode==='fly'){const s=seat(at),near=Math.hypot(pos.x-s.x,pos.y-s.y);const goal=near>.06?V(s.x,s.y,FACE+.85):s;pos.lerp(goal,1-Math.exp(-dt*(near>.06?9:16)));if(near<.06&&pos.z-s.z<.015){pos.copy(s);mode='in';flick=.5;navigator.vibrate?.(12);onChange(KEYS[at])}}
-    else if(mode==='free'){const g=FLOOR+.27;if(pos.y>g){vy+=dt*16;pos.y=Math.max(g,pos.y-vy*dt);if(pos.y===g&&vy>2)vy=-vy*.25}pos.z+=((wide?1.75:1.9)-pos.z)*Math.min(1,dt*4)}
-    const lift=mode==='free'?0:0;plug.rotation.set(lift,mode==='free'?-.75:0,0,'YXZ');rot.copy(plug.rotation);plug.position.copy(pos);
+    else if(mode==='fly'){const s=seat(at),near=Math.hypot(pos.x-s.x,pos.y-s.y);const goal=near>.06?V(s.x,s.y,FACE+.85):s;pos.lerp(goal,1-Math.exp(-dt*(near>.06?9:16)));if(near<.06&&pos.z-s.z<.015){pos.copy(s);mode='in';sel=at;onChange(KEYS[at])}}
+    plug.position.copy(pos);
     const on=mode==='in'?KEYS[at]:'off',e=1-Math.exp(-dt*(on==='off'?9:5));
     KEYS.forEach(k=>lv[k]+=((on===k?1:0)-lv[k])*(k==='light'?1-Math.exp(-dt*14):e));
-    wc.lerp(C[on][0],1-Math.exp(-dt*7));ic.lerp(C[on][1],1-Math.exp(-dt*9));wallM.color.copy(wc);cabM.color.copy(wc);floorM.color.copy(wc);inkM.color.copy(ic);inkM.emissive.copy(ic);
-    let L=lv.light;if(flick>0&&!still){flick-=dt;if(on==='light')L*=Math.sin(flick*46)>-.1?1:.25}
-    const any=Math.max(L,lv.heat,lv.cool);
-    hemi.intensity=.5+any*1.0-L*.55;key.intensity=.55+any*1.55-L*.75-lv.cool*.35;S.environmentIntensity=.12+any*.2-L*.08;inkM.emissiveIntensity=.12*(1-any);
+    wc.lerp(C[KEYS[sel]],1-Math.exp(-dt*7));wallM.color.copy(wc);cabM.color.copy(wc);floorM.color.copy(wc);
+    const L=lv.light,any=1;
+    hemi.intensity=.5+any*1.0-L*.55;key.intensity=.55+any*1.55-L*.75-lv.cool*.35;S.environmentIntensity=.12+any*.2-L*.08;
     key.color.setRGB(1,1-.05*lv.heat,1-.12*lv.heat-.1*L);
     lp.intensity=L*11;lw.intensity=L*4.5;hp.intensity=lv.heat*(5+(still?0:Math.sin(t*3)*.4));cp.intensity=lv.cool*1.5;
     shadeM.emissiveIntensity=L*1.5;bulb.material.color.copy(cold).lerp(hot,L);rodM.emissiveIntensity=lv.heat*2.6;innM.emissiveIntensity=lv.heat*.45;steel.color.setRGB(1,.85-.35*lv.heat,.7-.5*lv.heat);
@@ -167,5 +153,5 @@ export function makeStage({canvas,grab,socks,onChange}){
   function loop(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(vis)frame(dt)}
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;R.setAnimationLoop(vis?loop:null);last=performance.now()}).observe(canvas);
   new ResizeObserver(layout).observe(canvas);layout();
-  return{words,layout,plug:plugIn,touched:()=>touched,run(s){R.setAnimationLoop(null);for(let i=0;i<s*60;i++){t+=1/60;step(1/60,t);sim()}frame(1/60)},T,S,get mode(){return mode}};
+  return{layout,plug:plugIn,run(s){R.setAnimationLoop(null);for(let i=0;i<s*60;i++){t+=1/60;step(1/60,t);sim()}frame(1/60)},T,S,get mode(){return mode}};
 }
