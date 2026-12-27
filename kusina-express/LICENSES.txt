@@ -1,0 +1,4 @@
+Fonts: Bagel Fat One and Red Hat Text, both from Google Fonts under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Bagel Fat One: Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+Red Hat Text: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
+Picture: the food was drawn by computer by Falcon Builds for this concept. It is not a photo of the restaurant's food.
