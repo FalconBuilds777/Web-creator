@@ -22,7 +22,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:p
 .w{max-width:1320px;margin:auto;padding-inline:var(--pad)}
 .lead{font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin-top:20px;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,transform .12s}
-.btn:hover{background:#b32410}.btn:active,.chip:active,.mini:active{transform:scale(.97)}
+.btn:hover{background:#b32410}.btn:active,.chip:active,.none:active{transform:scale(.97)}
 .tag{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
 header{position:sticky;top:0;z-index:9;background:var(--leaf)}
 header .w{display:flex;align-items:center;gap:26px;height:66px}
@@ -31,33 +31,16 @@ nav a{text-decoration:none;font-weight:600;padding:12px 0;margin-left:26px}nav a
 header .btn{min-height:44px;padding:0 18px;background:var(--ink)}header .btn:hover{background:#2b5236}
 @media(max-width:820px){nav{display:none}}
 
-.hero{background:var(--leaf);overflow-x:clip}
-.hero .w{display:grid;grid-template-columns:minmax(330px,5fr) 7fr;grid-template-areas:"say pup" "ctl pup";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
-.say{grid-area:say;padding-top:clamp(20px,5vh,64px)}
-.rate{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:650;text-underline-offset:4px}
+.hero{background:var(--leaf);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:6fr 6fr;gap:24px;align-items:end;min-height:min(calc(100svh - 101px),740px)}
+.say{align-self:center;padding-block:40px}
+.hero h1{font-size:clamp(43px,5.6vw,88px)}
+.hero img{display:block;width:100%;height:auto;max-width:700px;justify-self:end;aspect-ratio:1}
+.rate{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:650;text-underline-offset:4px}
 .rate svg{width:20px;flex:none}
-.pup{grid-area:pup;position:relative;height:min(calc(100svh - 104px),760px);min-height:500px;margin-right:calc(var(--pad)*-1)}
-.pup canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#pup{touch-action:pan-y;cursor:none}#fluff{pointer-events:none}
-#tool{position:absolute;left:0;top:0;width:84px;height:84px;margin:-26px 0 0 -42px;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 6px 6px #17341f40)}
-.meter{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:28px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px #17341f2b;white-space:nowrap;font-weight:650}
-.meter span{min-width:8.6em}
-.mini{min-height:44px;border-radius:22px;padding:0 16px;background:var(--pale);font-weight:700}.mini:hover{background:#d9eaa9}
-.ctl{grid-area:ctl;display:grid;gap:14px;padding-block:26px 32px;max-width:440px}
-.ctl>b{font-size:18px}
-.r{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}
-.sw{display:flex;gap:8px}.sw button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--leaf);border:3px solid transparent;transition:border .15s}
-.sw [aria-pressed=true]{border-color:var(--ink)}
-.seg{display:flex;background:#b4cf6d;border-radius:24px;padding:3px;max-width:260px}.seg button{flex:1;min-height:44px;border-radius:22px;font-weight:650}.seg [aria-pressed=true]{background:#fff}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;max-width:260px;height:46px;background:none;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:#a5c35c}
-input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:#a5c35c}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid #fff}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:4px solid #fff}
-@media(max-width:820px){
- .hero .w{display:block}.say{padding-top:10px}h1+.lead{margin-top:12px}.rate{margin-top:10px}
- .pup{height:min(100vw,56svh);min-height:350px;margin:0 calc(var(--pad)*-1) 34px}.meter{bottom:-28px}
- .ctl{padding-block:20px 34px;max-width:none}.seg,input[type=range]{max-width:none}}
+.say .acts{margin-top:28px;max-width:440px}
+@media(max-width:820px){.hero .w{display:block;min-height:0}.say{padding-block:14px 0}h1+.lead{margin-top:12px}.say .acts{margin-top:20px;max-width:none}.rate{margin-top:16px}
+ .hero img{width:min(100%,440px);margin:4px auto 0}}
 
 section{padding-block:clamp(60px,8vw,120px)}
 .two{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -70,26 +53,21 @@ label,legend{font-weight:700;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{min-height:46px;padding:0 17px;border-radius:23px;background:var(--pale);font-weight:600;transition:transform .12s,background .15s}.chip:hover{background:#dcedab}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .warn{margin-top:12px;max-width:52ch}
-.card{position:sticky;top:90px;background:var(--leaf);border-radius:32px;overflow:hidden}
-.card img{display:block;width:100%;aspect-ratio:1.08;object-fit:cover;object-position:50% 60%}
-.card>div{background:var(--sun);padding:24px}
+.card{position:sticky;top:90px;background:var(--sun);border-radius:32px}
+.card>div{padding:24px}
 .card h3{font-size:30px;overflow-wrap:anywhere}
 .card pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{flex:1}.acts .alt{background:var(--ink)}.acts .alt:hover{background:#2b5236}
 .small{font-size:15px;margin-top:14px}
 
-.home{background:var(--ink);color:#fff}.home :focus-visible{outline-color:#fff}
-.coats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
-.coat{text-align:left;border-radius:24px;background:#24482e;overflow:hidden;font-weight:700;color:#fff;transition:background .2s}
-.coat svg{display:block;width:100%;height:clamp(130px,17vw,220px)}.coat span{display:block;padding:12px 18px 18px;line-height:1.25}
-.coat:hover{background:#2f5a3b}.coat[aria-pressed=true]{background:var(--leaf);color:var(--ink)}
-@media(max-width:820px){.coats{grid-template-columns:1fr 1fr}}
-.week{display:flex;gap:clamp(4px,1.2vw,14px);margin-top:36px;max-width:760px}
-.week div{flex:1;text-align:center;font-weight:600;font-size:15px}
-.week svg{display:block;width:100%;margin-bottom:6px}.week circle{fill:#24482e;transition:fill .3s}.week g{fill:#3c6447;transition:fill .3s}
-.week .on circle{fill:var(--sun)}.week .on g{fill:var(--ink)}
-#tip{margin-top:26px;font-size:clamp(18px,1.7vw,22px);max-width:56ch;min-height:4.6em}
-.home .small{color:#c8d8c0}
+.serv{background:var(--ink);color:#fff}.serv :focus-visible{outline-color:#fff}
+.list{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid #3c6447}
+.list li{display:grid;grid-template-columns:5fr 7fr auto;gap:6px 28px;align-items:center;padding:20px 0;border-bottom:2px solid #3c6447}
+.list h3{font-size:clamp(24px,2.5vw,34px)}.list p{color:#d5e2cd;max-width:46ch}
+.list a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;background:var(--leaf);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}.list a:hover{background:#dcedab}
+.list a:active{transform:scale(.97)}
+@media(max-width:820px){.list li{grid-template-columns:1fr auto}.list p{grid-column:1;grid-row:2}.list a{grid-column:2;grid-row:1/3}}
+.serv .small{color:#d5e2cd;max-width:60ch}
 
 .visit{background:var(--sun)}
 .visit .two{grid-template-columns:auto 1fr;align-items:center}@media(max-width:900px){.visit .two{grid-template-columns:1fr}}
@@ -98,316 +76,64 @@ label,legend{font-weight:700;padding:0}
 footer{background:var(--sun);padding-bottom:34px;font-size:15px}
 </style></head><body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
-<header><div class="w"><a class="logo" href="#top">LapaLove</a><nav aria-label="Main"><a href="#note">Your pet</a><a href="#home">Brushing at home</a><a href="#visit">Visit</a></nav><a class="btn" href="#note">Write to Lena</a></div></header>
+<header><div class="w"><a class="logo" href="#top">LapaLove</a><nav aria-label="Main"><a href="#services">Services</a><a href="#visit">Visit</a></nav><a class="btn" href="#note">Ask for a price</a></div></header>
 <main>
 <div class="hero" id="top"><div class="w">
  <div class="say"><h1>Pet grooming by&nbsp;Lena</h1>
-  <p class="lead">Brush this scruffy pup, make it look like yours, then write Lena a note about the real one.</p>
-  <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=LapaLove+Pet+Grooming+165+Avaco+Dr+Winnipeg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#17341f" d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.900l-6.400 3.500 1.400-7.100-5.300-5 7.200-.9z"/></svg>5.0 on Google from 88 reviews</a></div>
- <div class="pup" id="stage"><canvas id="pup" role="img" aria-label="A fluffy cartoon dog with a red collar. Brushing it smooths its coat."></canvas><canvas id="fluff" aria-hidden="true"></canvas>
-  <svg id="tool" viewBox="0 0 84 84" aria-hidden="true"><path d="M37 40h10l3 36a8 8 0 0 1-16 0z" fill="#d42f16"/><rect x="8" y="16" width="68" height="28" rx="12" fill="#ffc93f"/><path d="M16 17V6m9 11V4m9 13V3m8 14V3m8 14V3m9 14V4m9 13V6" stroke="#17341f" stroke-width="3" stroke-linecap="round"/></svg>
-  <div class="meter"><span id="say" aria-live="polite">Brush me</span><button class="mini" id="act">Do it for me</button></div></div>
- <div class="ctl"><b>Make it look like yours</b>
-  <div class="r"><span>Colour</span><div class="sw" id="sw"></div></div>
-  <div class="r"><span>Ears</span><div class="seg" id="ears"><button data-v="floppy" aria-pressed="true">Floppy</button><button data-v="pointy" aria-pressed="false">Pointy</button></div></div>
-  <div class="r"><label for="len" style="font-weight:inherit">Coat</label><input type="range" id="len" min="0" max="100" value="58" aria-valuetext="medium"></div></div>
+  <p class="lead">At 165 Avaco Dr, Winnipeg. Tell Lena about your pet, then ask for a price and a day.</p>
+  <div class="acts"><a class="btn" href="#note">Ask for a price</a><a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;destination=165+Avaco+Dr+Winnipeg+MB" target="_blank" rel="noopener">Get directions</a></div>
+  <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=LapaLove+Pet+Grooming+165+Avaco+Dr+Winnipeg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#17341f" d="m12 1.800 3.100 6.600 7.200.9-5.300 5 1.400 7.100L12 17.900l-6.400 3.500 1.400-7.100-5.300-5 7.200-.9z"/></svg>5.0 on Google from 88 reviews</a></div>
+ <img src="pup.webp" width="1300" height="1300" alt="Illustration of a freshly groomed, fluffy dog with a red collar">
 </div></div>
 
+<section class="serv" id="services"><div class="w"><h2>What does your pet need?</h2>
+ <ul class="list"><li><h3>Full groom</h3><p>Bath, blow-dry, haircut, nails and ears.</p><a href="#note" data-s="Full groom" aria-label="Ask about: Full groom">Ask price</a></li><li><h3>Bath and brush-out</h3><p>A clean, combed coat without a haircut.</p><a href="#note" data-s="Bath and brush-out" aria-label="Ask about: Bath and brush-out">Ask price</a></li><li><h3>Nail trim</h3><p>Just the nails.</p><a href="#note" data-s="Nail trim" aria-label="Ask about: Nail trim">Ask price</a></li><li><h3>Matted coat</h3><p>Tell Lena where the mats are so she can plan the time.</p><a href="#note" data-s="Matted coat" aria-label="Ask about: Matted coat">Ask price</a></li></ul>
+ <p class="small">Sample list. Lena confirms the real services and prices before this goes live.</p></div></section>
+
 <section id="note"><div class="w two">
- <div><h2>Tell Lena about your pet</h2><p class="lead">Fill in what you know. It becomes one clear message, so you're not going back and forth.</p>
+ <div><h2>Ask for a price and a day</h2><p class="lead">Size, breed and coat change how long a groom takes. Fill in what you know and send it all in one message.</p>
  <div class="form">
+  <fieldset><legend>What do you need?</legend><div class="chips" id="want"></div></fieldset>
   <div class="pair"><label>Pet's name<input class="in" id="name" maxlength="24" autocomplete="off"></label><label>Breed or mix<input class="in" id="breed" maxlength="40" autocomplete="off"></label></div>
-  <fieldset><legend>How is the coat right now?</legend><div class="chips" id="state"></div><p class="warn" id="warn" hidden>Please don't cut mats out at home, because it's easy to nick the skin. Lena can look at them first.</p></fieldset>
-  <fieldset><legend>What would you like?</legend><div class="chips" id="want"></div></fieldset>
-  <fieldset><legend>Anything she should know?</legend><div class="chips" id="know"></div></fieldset>
+  <fieldset><legend>Size</legend><div class="chips" id="size"></div></fieldset>
+  <fieldset><legend>How is the coat right now?</legend><div class="chips" id="state"></div><p class="warn" id="warn" hidden>Please don't cut mats out at home, because it's easy to nick the skin.</p></fieldset>
+  <fieldset><legend>Anything Lena should know?</legend><div class="chips" id="know"></div></fieldset>
   <label>Days that work for you<input class="in" id="days" maxlength="80" autocomplete="off" placeholder="Weekday mornings"></label>
  </div></div>
- <aside class="card" aria-label="Your note"><img id="shot" alt="The pup you made"><div><h3 id="who">Your pet</h3><pre id="msg"></pre>
-  <div class="acts"><button class="btn" id="share" hidden>Send note</button><button class="btn alt" id="copy">Copy note</button></div>
+ <aside class="card" aria-label="Your message"><div><h3>Your message</h3><pre id="msg"></pre>
+  <div class="acts"><button class="btn" id="share" hidden>Send message</button><button class="btn alt" id="copy">Copy message</button></div>
   <p class="small" id="how" aria-live="polite">Paste it into a message to LapaLove. Nothing is sent from this page.</p></div></aside>
 </div></section>
 
-<section class="home" id="home"><div class="w"><h2>How often should you brush at home?</h2><p class="lead">Pick the coat that looks most like your dog's.</p>
- <div class="coats" id="coats"></div><div class="week" id="week" aria-hidden="true"></div><p id="tip" aria-live="polite"></p>
- <p class="small">General advice from <a href="https://caninewelfare.centers.purdue.edu/resource/brushing-and-coat-care/" target="_blank" rel="noopener">Purdue University</a> and the <a href="https://www.aspca.org/pet-care/dog-care/dog-grooming-tips" target="_blank" rel="noopener">ASPCA</a>. Lena can tell you what suits your pet.</p></div></section>
-
 <section class="visit" id="visit"><div class="w two"><div class="big">5.0</div>
  <div><h2>out of 5, from 88 Google&nbsp;reviews</h2><address>LapaLove Pet Grooming<br>165 Avaco Dr, Winnipeg</address>
- <div class="acts" style="max-width:460px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=165+Avaco+Dr+Winnipeg+MB" target="_blank" rel="noopener">Get directions</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=LapaLove+Pet+Grooming+165+Avaco+Dr+Winnipeg" target="_blank" rel="noopener">Read the reviews</a></div>
- <p class="small">Rating checked December 24, 2026. Hours, prices and Lena's own photos go here once she confirms them.</p></div></div></section>
+ <div class="acts" style="max-width:460px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=165+Avaco+Dr+Winnipeg+MB" target="_blank" rel="noopener">Get directions</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=LapaLove+Pet+Grooming+165+Avaco+Dr+Winnipeg" target="_blank" rel="noopener">Read the reviews</a></div>
+ <p class="small">Rating checked December 24, 2026. Lena's hours, photos and Instagram link go here once she confirms them.</p></div></div></section>
 </main>
 <footer><p class="w">This page is a design concept by Falcon Builds in Winnipeg. It is not run by LapaLove Pet Grooming.</p></footer>
 <script>
-/* The pup: raw WebGL2, fur drawn as stacked shells. No libraries. */
-function makePup(cv, still){
-const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
-if(!gl)return null;
-const V={
- sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],
- dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],len:a=>Math.hypot(a[0],a[1],a[2]),
- norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},
- cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
-/* matrices, column-major */
-const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-const mm=(a,b)=>{const o=Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
-const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
-const RX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]};
-const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]};
-const RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
-const about=(p,r)=>mm(T(...p),mm(r,T(-p[0],-p[1],-p[2])));
-const pt=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
-
-const HEAD=`#version 300 es
-precision highp float;`;
-const furV=HEAD+`
-layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 uvw;layout(location=3)in vec4 flow;layout(location=4)in vec4 comb;
-uniform mat4 M,VP;uniform float N,L,LM,time;out vec3 vN,vT,vU;out float vH,vG,vW,vR;
-float hs(vec3 q){return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453);}
-float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
-void main(){
- float h=float(gl_InstanceID)/(N-1.);float g=comb.w;
- vec3 r=vec3(ns(p*4.3+3.),ns(p*4.3+17.),ns(p*4.3+31.))*2.-1.;
- vec3 r2=vec3(ns(p*9.+5.),ns(p*9.+27.),ns(p*9.+41.))*2.-1.;
- vec3 t=mix((r*1.5+r2*1.1)+flow.xyz*.15,flow.xyz*.95+comb.xyz*.8+r*.22,g);
- t-=n*min(0.,dot(t,n))*1.;                       // never comb into the skin
- float len=flow.w*mix(LM*(1.+.55*r2.x),L,g);
- vec3 d=n*h*(1.-.38*h*g)+t*h*h*.75;
- d+=vec3(sin(time*1.3+p.y*3.),0.,cos(time*1.1+p.x*3.))*.02*h*h;
- d=d/max(1.,length(d)/max(h,.001)*.9);
- vec3 q=p+d*len;
- vec4 w=M*vec4(q,1.);vN=mat3(M)*n;vT=mat3(M)*normalize(n*.6+t*h*1.5+n*(1.-h)*.6);vU=uvw;vH=h;vG=g;vW=flow.w;vR=ns(p*2.3+9.);
- gl_Position=VP*w;}`;
-const furF=HEAD+`
-in vec3 vN,vT,vU;in float vH,vG,vW,vR;uniform vec3 root,tip,pale;uniform float D;out vec4 o;
-float h1(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5453);}
-void main(){
- vec2 u=vU.xy*D;
- vec2 c=floor(u/5.);vec2 cc=(c+.5+.5*vec2(h1(c+3.),h1(c+8.))-.25)*5.;   // clumps
- u+=(u-cc)*vH*vH*mix(.75,.22,vG);
- vec2 id=floor(u),f=fract(u)-.5;float a=h1(id),b=h1(id+7.7);
- f+=(vec2(b,h1(id+3.1))-.5)*.35;
- float l=mix(.35,.62,vG)+mix(.65,.38,vG)*a,th=(1.-vH/l)*.62;
- float dist=length(f),w=fwidth(dist)+.02,al=vH<.001?1.:smoothstep(th+w*.5,th-w*.5,dist);
- if(al<.06)discard;
- vec3 N=normalize(vN),Tn=normalize(vT);
- vec3 K=normalize(vec3(-.55,.75,.75)),R=normalize(vec3(.9,.45,-.35)),Vw=vec3(0,0,1);
- float dl=clamp(dot(N,K)*.62+.38,0.,1.),rim=pow(clamp(dot(N,R)*.6+.4,0.,1.),2.)*.55;
- float ao=mix(.42,1.,pow(vH,.7));if(vW<.3)ao=mix(ao,.92,.6);
- vec3 H=normalize(K+Vw);float th2=dot(Tn,H),sp=pow(max(0.,1.-th2*th2),18.)*vG*vH*.24*dl;
- vec3 col=mix(root,tip,vH*.75+.25*a)*(.86+.24*b);
- col=mix(col,pale*(.9+.16*b),vU.z);
- col*=mix(.9,1.05,vR);col=mix(col*vec3(.93,.91,.88),col,vG);
- vec3 lit=col*ao*(dl*vec3(1.5,1.42,1.3)+vec3(.3,.3,.22)+rim*vec3(1.1,1.1,.8)*vH)+sp*vec3(1.,.96,.85);
- o=vec4(pow(lit,vec3(.4545)),al);}`;
-const solV=HEAD+`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 uvw;uniform mat4 M,VP;out vec3 vN,vU,vP;void main(){vec4 w=M*vec4(p,1.);vP=w.xyz;vN=mat3(M)*n;vU=uvw;gl_Position=VP*w;}`;
-const solF=HEAD+`in vec3 vN,vU,vP;uniform vec3 col;uniform float gloss,mode;uniform sampler2D tx;out vec4 o;
-void main(){if(mode>1.5){o=vec4(col,1.);return;}
- vec3 N=normalize(vN),K=normalize(vec3(-.55,.75,.75));vec3 E=normalize(vec3(0.,-.2,7.)-vP);float d=clamp(dot(N,K)*.6+.4,0.,1.);
- vec3 c=col;if(mode>.5){vec4 t=texture(tx,vU.xy);if(t.a<.5)discard;c=pow(t.rgb,vec3(2.2));}
- vec3 R=reflect(-E,N);float s=smoothstep(.9,.96,dot(R,normalize(vec3(-.5,.62,.6))))*gloss+pow(max(0.,dot(R,normalize(vec3(.6,-.25,.75)))),14.)*gloss*.22+pow(1.-max(0.,dot(N,E)),3.)*gloss*.18;
- o=vec4(pow(c*(d*1.05+.16)+s,vec3(.4545)),1.);}`;
-function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};for(let i=0,k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<k;i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
-const small=Math.min(innerWidth,innerHeight)<700,NS=small?22:30;
-const PF=prog(furV,furF),PS=prog(solV,solF);
-
-/* shapes: a cube sphere pushed out to a surface */
-const FACE=[[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]];
-function sphere(n,shape,fur){
- const P=[],N=[],U=[],F=[],ix=[];
- FACE.forEach((fc,k)=>{const b=P.length/3;
-  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
-   const a=Math.tan((i/n*2-1)*Math.PI/4),c=Math.tan((j/n*2-1)*Math.PI/4),dir=(a,c)=>V.norm(V.add(V.add(fc[0],fc[1],a),fc[2],c));
-   const p=shape(dir(a,c)),e=.02,n1=V.norm(V.cross(V.sub(shape(dir(a+e,c)),shape(dir(a-e,c))),V.sub(shape(dir(a,c+e)),shape(dir(a,c-e)))));
-   P.push(...p);N.push(...n1);const m=fur?fur(p,n1):{w:0,f:[0,0,0],z:0};
-   U.push(i/n+k*3,j/n+k*5,m.z||0);const t=V.norm(V.add(m.f,n1,-V.dot(m.f,n1)));F.push(...t,m.w)}
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=b+j*(n+1)+i;ix.push(q,q+1,q+n+2,q,q+n+2,q+n+1)}});
- return mesh(P,N,U,ix,fur&&F)}
-function mesh(P,N,U,ix,F){
- const vao=gl.createVertexArray();gl.bindVertexArray(vao);
- const at=(i,d,s,u)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u||gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,0,0);return b};
- at(0,new Float32Array(P),3);at(1,new Float32Array(N),3);at(2,new Float32Array(U),3);
- const m={vao,P,N,F,n:ix.length};
- if(F){at(3,new Float32Array(F),4);m.C=new Float32Array(P.length/3*4);m.cb=at(4,m.C,4,gl.DYNAMIC_DRAW)}
- gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);return m}
-const ell=(p,c,r)=>{const q=[(p[0]-c[0])/r[0],(p[1]-c[1])/r[1],(p[2]-c[2])/r[2]],k=V.len(q);return(k-1)*Math.min(...r)};
-const smin=(a,b,k)=>{const h=clamp(.5+.5*(b-a)/k);return b+(a-b)*h-k*h*(1-h)};
-const hsdf=p=>{const q=[Math.abs(p[0]),p[1],p[2]];return smin(smin(ell(q,[0,.08,0],[.98,.92,.88]),ell(q,[.4,-.3,.28],[.5,.44,.5]),.25),ell(q,[0,-.3,.78],[.4,.31,.5]),.2)};
-const hshape=d=>{let a=.3,b=2.2;for(let i=0;i<14;i++){const m=(a+b)/2;hsdf(V.mul(d,m))<0?a=m:b=m}return V.mul(d,a)};
-const EY=[.36,.1],eye=hshape(V.norm([EY[0],EY[1],.84])),nose=hshape(V.norm([0,-.13,1.2]));
-const headM=sphere(small?34:42,hshape,p=>{
- const e=Math.min(V.len(V.sub(p,eye)),V.len(V.sub(p,[-eye[0],eye[1],eye[2]]))),no=V.len(V.sub(p,nose)),fr=ss(.45,1.05,p[2]);
- let w=1;w*=.16+.84*ss(.12,.44,e);w*=.12+.88*ss(.1,.62,no);
- if(p[2]>.6&&Math.abs(p[0])<.3&&p[1]>-.1)w*=.55+.45*ss(.1,.55,p[1]);
- w*=1+.35*ss(.55,.95,p[1])+.3*ss(-.35,-.65,p[1]);
- const f=V.norm(V.sub(p,[0,.02,1.25]));f[1]-=.5-.75*ss(.3,.9,p[1])*fr;f[0]*=1.15;
- return{w,f,z:ss(.55,1.1,p[2])*ss(.12,-.12,p[1])*.85}});
-const bodyM=sphere(small?26:32,d=>{const t=d[1]>0?1-.16*d[1]:1;return[d[0]*1.12*t,d[1]*1.35-2.12,d[2]*.92*t-.12]},(p)=>({w:1.05+.3*ss(-1.9,-1.1,p[1])*ss(.2,.8,p[2]),f:[p[0]*.35,-1,.12],z:ss(.55,.95,p[2])*ss(.75,.2,Math.abs(p[0]))*.75}));
-const ears=[1,-1].map(s=>({s,
- floppy:{piv:[s*.72,.62,-.02],m:sphere(18,d=>{const y=d[1],k=.72+.28*ss(.9,-.5,y);let x=d[0]*.17*k,z=d[2]*.33*k;return[s*(.98+.12*ss(.6,-.8,y)-.2*ss(.2,1,y))+x,y*.62+.08,z+.03]},p=>({w:.95+.55*ss(0,-.5,p[1]),f:[s*.12,-1,.05],z:0}))},
- pointy:{piv:[s*.55,.7,-.05],m:sphere(18,d=>{const y=d[1],k=1-.62*ss(-.3,1,y);return[s*(.6+.16*(y*.5+.5))+d[0]*.3*k,y*.52+1.02,d[2]*.13*k-.04]},p=>({w:.42,f:[s*.25,1,-.1],z:p[2]>.02?.75*ss(.2,.06,Math.abs(p[0]-s*.66)):0}))}}));
-const ball=sphere(14,d=>d);
-const ring=(()=>{const P=[],N=[],U=[],ix=[],a=64,b=14;for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){const t=i/a*6.28319,q=j/b*6.28319,cx=Math.cos(t),sx=Math.sin(t),r=.765+Math.cos(q)*.055;P.push(cx*r,Math.sin(q)*.115,sx*r*.95);N.push(...V.norm([cx*Math.cos(q)*2,Math.sin(q),sx*Math.cos(q)*2]));U.push(0,0,0);if(i<a&&j<b){const k=i*(b+1)+j;ix.push(k,k+1,k+b+2,k,k+b+2,k+b+1)}}return mesh(P,N,U,ix)})();
-const quad=mesh([-1,-1,0,1,-1,0,1,1,0,-1,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,0,1,1,0,1,0,0,0,0,0],[0,1,2,0,2,3]);
-const disc=(()=>{const P=[0,0,0],N=[0,0,1],U=[0,0,0],ix=[];for(let i=0;i<=96;i++){const a=i/96*6.28319;P.push(Math.cos(a),Math.sin(a),0);N.push(0,0,1);U.push(0,0,0);if(i)ix.push(0,i,i+1)}return mesh(P,N,U,ix)})();
-
-const tx=gl.createTexture(),tc=document.createElement('canvas');tc.width=tc.height=256;
-function tag(ch){const c=tc.getContext('2d');c.clearRect(0,0,256,256);c.fillStyle='#b97a12';c.beginPath();c.arc(128,132,118,0,7);c.fill();c.fillStyle='#ffc93f';c.beginPath();c.arc(128,126,114,0,7);c.fill();c.strokeStyle='#e2a021';c.lineWidth=7;c.beginPath();c.arc(128,126,98,0,7);c.stroke();
- c.fillStyle='#17341f';if(ch){c.font='150px Bagel, sans-serif';c.textAlign='center';c.textBaseline='alphabetic';const m=c.measureText(ch);c.fillText(ch,128,126+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}
- else{c.translate(128,126);for(const[x,y,rx,ry,r]of[[0,24,36,29,0],[-44,-10,14,19,-.4],[-17,-36,15,21,-.1],[17,-36,15,21,.1],[44,-10,14,19,.4]]){c.beginPath();c.ellipse(x,y,rx,ry,r,0,7);c.fill()}c.setTransform(1,0,0,1,0,0)}
- gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
-tag('');
-const lin=h=>[1,3,5].map(i=>Math.pow(parseInt(h.substr(i,2),16)/255,2.2));
-const s={ear:'floppy',L:.3,l:.3,root:lin('#b45f22'),tip:lin('#f6b56c'),pale:lin('#ffeccf'),look:[0,0],yaw:0,pit:0,rol:0,vy:0,shake:0,happy:0,hap:0,blink:3,es:[0,0],ev:[0,0],t:0,nod:0};
-let tgt={root:s.root,tip:s.tip,pale:s.pale};
-let Mh=I(),Mb=I(),Me=[I(),I()],VP=I(),W=1,Hh=1,scale=1;
-const bg=lin('#c9e08a'),bg2=lin('#dcedab');
-function cam(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,small?2:1.75)*scale;W=r.width;Hh=r.height;const w=Math.round(W*d),h=Math.round(Hh*d);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
- const as=W/Hh,f=1/Math.tan(.27),z=Math.max(8.1,7.3/as),n=.5,fr=30;
- VP=mm([f/as,0,0,0,0,f,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0],T(0,.42,-z))}
-function pose(){
- const br=Math.sin(s.t*1.7)*.012,sh=s.shake>0?Math.sin(s.t*34)*.34*Math.min(1,s.shake*2.2):0;
- Mb=mm(about([0,-3,0],RZ(-sh*.12)),mm(T(0,br*.6,0),I()));
- Mh=mm(T(0,br,0),about([0,-.75,-.15],mm(RY(s.yaw+sh*.35),mm(RX(s.pit+s.nod),RZ(s.rol+sh)))));
- ears.forEach((e,i)=>{const p=e[s.ear].piv,fl=s.ear=='floppy';Me[i]=mm(Mh,about(p,mm(RZ(s.es[i]*(fl?1:.35)+e.s*(fl?.05+s.hap*.1:-s.hap*.08)),RX(fl?s.pit*-.4:0))))})}
-const furs=()=>[[bodyM,Mb],[headM,Mh],[ears[0][s.ear].m,Me[0]],[ears[1][s.ear].m,Me[1]]];
-function draw(){
- gl.viewport(0,0,cv.width,cv.height);gl.clearColor(201/255,224/255,138/255,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
- gl.useProgram(PS.p);gl.uniformMatrix4fv(PS.u.VP,false,VP);gl.uniform1i(PS.u.tx,0);
- const sol=(m,M,c,g=0,mode=0)=>{gl.bindVertexArray(m.vao);gl.uniformMatrix4fv(PS.u.M,false,M);gl.uniform3fv(PS.u.col,c);gl.uniform1f(PS.u.gloss,g);gl.uniform1f(PS.u.mode,mode);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)};
- gl.depthMask(false);sol(disc,mm(T(0,-.45,-1.5),S(2.42,2.42,1)),bg2.map(x=>Math.pow(x,1/2.2)),0,2);gl.depthMask(true);
- const ey=Math.max(.1,1-s.lid);
- for(const k of[1,-1])sol(ball,mm(Mh,mm(T(k*eye[0]*.99,eye[1],eye[2]+.02),S(.128,.14*ey,.1))),[.018,.011,.008],.95);
- sol(ball,mm(Mh,mm(T(0,nose[1]+.02,nose[2]+.02),S(.185,.13,.12))),[.022,.016,.016],.5);
- if(s.hap>.02)sol(ball,mm(Mh,mm(T(0,-.46-.12*s.hap,1.2),mm(RX(.25),S(.15,.19*s.hap,.05)))),[.9,.2,.22],.1);
- const Mc=mm(Mb,mm(T(0,-1.12,.02),RX(.2)));sol(ring,Mc,lin('#e5391f'),.16);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);
- sol(quad,mm(Mc,about([0,-.05,.95],mm(RZ(s.es[0]*.5),mm(RX(-.2),mm(T(0,-.3,1.1),S(.24,.24,1)))))),[1,1,1],.06,1);
- gl.useProgram(PF.p);const u=PF.u;gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
- gl.uniformMatrix4fv(u.VP,false,VP);gl.uniform1f(u.N,NS);gl.uniform1f(u.L,s.l);gl.uniform1f(u.LM,.4);gl.uniform1f(u.time,s.t);gl.uniform3fv(u.root,s.root);gl.uniform3fv(u.tip,s.tip);gl.uniform3fv(u.pale,s.pale);
- furs().forEach(([m,M],i)=>{gl.bindVertexArray(m.vao);gl.uniform1f(u.D,i>1?44:i?78:92);gl.uniformMatrix4fv(u.M,false,M);gl.drawElementsInstanced(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0,NS)});
- gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE)}
-const all=()=>[bodyM,headM,...ears.flatMap(e=>[e.floppy.m,e.pointy.m])];
-const push=m=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.C)};
-/* brush at canvas px x,y moving by dx,dy; returns how much loose fur came out */
-function brush(x,y,dx,dy,rad){
- let got=0,hit=0;const l=Math.hypot(dx,dy)||1,ux=dx/l,uy=-dy/l,k=Math.min(1,l/16);
- for(const[m,M]of furs()){let ch=false;const Q=mm(VP,M);
-  for(let i=0,n=m.P.length/3;i<n;i++){const a=i*3,p0=m.P[a],p1=m.P[a+1],p2=m.P[a+2],nz=M[2]*m.N[a]+M[6]*m.N[a+1]+M[10]*m.N[a+2];if(nz<-.25)continue;
-   const w=Q[3]*p0+Q[7]*p1+Q[11]*p2+Q[15],sx=((Q[0]*p0+Q[4]*p1+Q[8]*p2+Q[12])/w*.5+.5)*W-x,sy=(.5-(Q[1]*p0+Q[5]*p1+Q[9]*p2+Q[13])/w*.5)*Hh-y,d=Math.hypot(sx,sy);
-   if(d>rad)continue;hit=1;const f=(1-(d/rad)**2)*k,c=i*4,o=m.C[c+3],g=Math.min(1,o+f*.62);got+=g-o;m.C[c+3]=g;
-   const vx=M[0]*ux+M[1]*uy,vy=M[4]*ux+M[5]*uy,vz=M[8]*ux+M[9]*uy,r=f*.4;m.C[c]+=(vx-m.C[c])*r;m.C[c+1]+=(vy-m.C[c+1])*r;m.C[c+2]+=(vz-m.C[c+2])*r;ch=true}
-  if(ch)push(m)}
- return{got,hit}}
-function progress(){let a=0,b=0;for(const[m,M]of furs())for(let i=0,n=m.P.length/3;i<n;i++){const j=i*3;if(m.N[j+2]<.15||m.P[j+1]<-2.3)continue;b++;a+=m.C[i*4+3]}return a/b}
-function setG(fn){for(const m of all()){for(let i=0,n=m.C.length/4;i<n;i++)fn(m.C,i*4,m.P,i*3);push(m)}}
-function step(dt){
- s.t+=dt;const e=1-Math.exp(-dt*7);s.l+=(s.L-s.l)*e;for(const k of['root','tip','pale'])s[k]=s[k].map((v,i)=>v+(tgt[k][i]-v)*e);
- const oy=s.yaw,oz=s.shake>0?Math.sin(s.t*34)*.34:0;s.yaw+=(s.look[0]*.42-s.yaw)*e*.6;s.pit+=(s.look[1]*.24-s.pit)*e*.6;s.rol+=((s.happy?Math.sin(s.t*2.2)*.07:0)-s.look[0]*.08-s.rol)*e*.5;
- s.shake=Math.max(0,s.shake-dt);s.hap+=((s.happy?1:0)-s.hap)*e*.6;
- const f=(s.yaw-oy)*26+(s.shake>0?-Math.cos(s.t*34)*5:0);
- for(let i=0;i<2;i++){s.ev[i]+=(-90*s.es[i]-9*s.ev[i]+f*14)*Math.min(dt,.02);s.es[i]=clamp(s.es[i]+s.ev[i]*Math.min(dt,.02),-1.1,1.1)}
- s.blink-=dt;s.lid=s.shake>0?.9:s.blink<.16?Math.sin(clamp(s.blink/.16)*3.14)*.95:s.pet>.3?.62:0;if(s.blink<0)s.blink=2+Math.random()*3.5;s.pet=Math.max(0,(s.pet||0)-dt*1.4)}
-s.lid=0;
-return{s,brush,progress,setG,tag,step,resize:cam,
- render(){pose();draw()},
- coat(r,t,p,now){tgt={root:lin(r),tip:lin(t),pale:lin(p)};if(now)Object.assign(s,tgt)},
- slower(){if(scale>.55){scale*=.8;cam();return true}},
- snap(q){pose();draw();const c=document.createElement('canvas'),z=Math.min(cv.width,cv.height);c.width=c.height=q;c.getContext('2d').drawImage(cv,(cv.width-z)/2,(cv.height-z)/2,z,z,0,0,q,q);return c.toDataURL('image/jpeg',.86)},
- spot(k){const p=pt(Mh,k);const w=mm(VP,Mh),q=w[3]*k[0]+w[7]*k[1]+w[11]*k[2]+w[15];return[((w[0]*k[0]+w[4]*k[1]+w[8]*k[2]+w[12])/q*.5+.5)*W,(.5-(w[1]*k[0]+w[5]*k[1]+w[9]*k[2]+w[13])/q*.5)*Hh,p]}}}
-
 (()=>{
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const el=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstChild};
-const press=(box,b)=>[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-let P=null;try{P=makePup($('pup'),still)}catch(e){console.warn(e)}
-const COATS=[['Apricot','#b45f22','#f6b56c','#ffeccf'],['Cream','#dccfbc','#fffaf0','#ffffff'],['Chocolate','#3b1d10','#8a4f30','#c08a62'],['Grey','#5a5f66','#b9bec4','#eef0f1'],['Black','#0c0b0c','#3d393b','#7d736d']];
-let look={c:0,ears:'floppy',len:58,own:false},done=false,scruffy=true;
-const lenName=v=>v<30?'short':v<70?'medium':'fluffy';
-
-/* loop: runs only while the pup is on screen */
-let on=true,run=false,last=0,wake=0,slow=0,cnt=0;
-const FL=[],fc=$('fluff'),fx=fc.getContext('2d');
-function frame(t){
- if(!on||(still&&t>wake)){run=false;return}
- requestAnimationFrame(frame);const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;
- if(raw<.2){slow+=raw;if(++cnt==45){if(slow/45>.026&&P)P.slower();slow=cnt=0}}
- if(auto)autoStep(dt);P.step(dt);P.render();fluff(dt)}
-function go(){wake=performance.now()+1400;if(P&&!run&&on){run=true;last=performance.now();requestAnimationFrame(frame)}}
-function size(){if(!P)return;P.resize();const d=Math.min(2,devicePixelRatio||1);fc.width=fc.clientWidth*d;fc.height=fc.clientHeight*d;fx.setTransform(d,0,0,d,0,0);go()}
-function fluff(dt){fx.clearRect(0,0,fc.clientWidth,fc.clientHeight);for(let i=FL.length;i--;){const p=FL[i];p.a-=dt*.55;if(p.a<=0){FL.splice(i,1);continue}
- p.vx*=.96;p.vy+=(46-p.vy)*dt*2;p.x+=(p.vx+Math.sin(p.a*7+p.r)*22)*dt;p.y+=p.vy*dt;p.r+=dt*p.s;
- fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.globalAlpha=Math.min(1,p.a*2);fx.strokeStyle=COATS[look.c][p.k];fx.lineWidth=1.3;fx.beginPath();for(let j=0;j<7;j++){const a=j*.9;fx.moveTo(0,0);fx.quadraticCurveTo(Math.cos(a)*p.z,Math.sin(a)*p.z,Math.cos(a+.9)*p.z*1.25,Math.sin(a+.9)*p.z*1.25)}fx.stroke();fx.restore()}}
-function shed(x,y,dx,dy,n){if(still)return;for(let i=0;i<n&&FL.length<40;i++)FL.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*20,vx:dx*5+(Math.random()-.5)*60,vy:dy*3-30,r:Math.random()*6,s:(Math.random()-.5)*4,z:4+Math.random()*6,a:1+Math.random()*.5,k:1+(Math.random()*2|0)})}
-
-/* brushing */
-const tool=$('tool'),rad=()=>Math.min($('stage').clientWidth,$('stage').clientHeight)*.135;
-let px,py,auto=0,tilt=0;
-function stroke(x,y){const dx=x-px,dy=y-py,l=Math.hypot(dx,dy);if(l<2)return;px=x;py=y;
- const n=Math.min(8,Math.ceil(l/(rad()*.6)));let got=0,hit=0;for(let i=1;i<=n;i++){const r=P.brush(x-dx*(1-i/n),y-dy*(1-i/n),dx/n,dy/n,rad());got+=r.got;hit|=r.hit}
- if(hit)P.s.pet=1;if(got>9)shed(x,y,dx,dy,got>40?2:1);
- tilt+=(Math.max(-1,Math.min(1,dx/16))*38-tilt)*.25;tool.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg)`;state();go()}
-let lp=0;function state(){const now=performance.now();if(done||now-lp<120)return;lp=now;const g=P.progress();
- if(g>.8)finish();else if(g>.03){$('say').textContent=g<.3?'Keep going':g<.6?'That feels nice':'Nearly there'}}
-function finish(){done=true;scruffy=false;auto=0;tool.style.opacity=0;let k=0;const t=setInterval(()=>{P.setG((C,i)=>{C[i+3]=Math.min(1,C[i+3]+.12)});go();if(++k>9){clearInterval(t);snap()}},30);P.s.happy=1;$('say').textContent='All brushed!';$('act').textContent='Ruffle it up'}
-function ruffle(){done=false;scruffy=true;P.s.happy=0;if(!still)P.s.shake=.85;let k=0;const t=setInterval(()=>{P.setG((C,i)=>{C[i]*=.8;C[i+1]*=.8;C[i+2]*=.8;C[i+3]*=.72});go();if(++k>14){clearInterval(t);P.setG((C,i)=>C.fill(0,i,i+4));snap()}},40);const r=$('stage');shed(r.clientWidth*.35,r.clientHeight*.4,-14,-4,9);shed(r.clientWidth*.65,r.clientHeight*.4,14,-4,9);$('say').textContent='Brush me';$('act').textContent='Do it for me'}
-/* one hinting stroke on load, or the whole job on request */
-let path=0,full=false;
-function autoStep(dt){path+=dt*(full?1.15:.55);const w=$('stage').clientWidth,h=$('stage').clientHeight,m=Math.min(w,h),rows=full?7:1;if(path>=rows){auto=0;tool.style.opacity=0;if(full&&!done)finish();return}
- const r=path|0,f=path-r,e=f*f*(3-2*f),x=w/2+(r%2?1:-1)*(e-.5)*m*(full?.95:.62)*-1*-1,y=h*(full?.17+r*.115:.2)+Math.sin(e*3.14)*-m*.05;
- if(px==null){px=x;py=y}tool.style.opacity=1;stroke(x,y)}
-if(P){
- const cv=$('pup'),at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r]};
- const down=e=>{auto=0;[px,py]=at(e);tool.style.opacity=1;tool.style.transform=`translate(${px}px,${py}px) rotate(${tilt}deg)`};
- cv.addEventListener('pointerenter',down);cv.addEventListener('pointerdown',down);
- cv.addEventListener('pointermove',e=>{const[x,y,r]=at(e);if(e.pointerType=='touch'&&!e.isPrimary)return;P.s.look=[(x/r.width-.5)*2,(y/r.height-.42)*2];stroke(x,y)});
- for(const n of['pointerleave','pointercancel','pointerup'])cv.addEventListener(n,e=>{if(n=='pointerup'&&e.pointerType=='mouse')return;tool.style.opacity=0;P.s.look=[0,0];go()});
- $('act').onclick=()=>{if(done)ruffle();else if(still)finish();else{full=true;path=0;px=null;auto=1;go()}};
- new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe($('stage'));
- new ResizeObserver(size).observe($('stage'));size();
- document.fonts.load('40px Bagel').then(()=>setName());
- if(!still)setTimeout(()=>{if(px==null){full=false;path=0;auto=1;go()}},900);
-}else{$('stage').style.display='none';document.querySelector('.ctl').style.display='none';$('shot').style.display='none';document.querySelector('.hero .lead').textContent='Write Lena a note about your pet, and she can plan the right groom before you arrive.'}
-
-/* look controls */
-COATS.forEach((c,i)=>{const b=el(`<button aria-label="${c[0]}" title="${c[0]}" aria-pressed="${!i}" style="background:${c[2]}"></button>`);b.onclick=()=>{press($('sw'),b);look.c=i;look.own=true;P.coat(c[1],c[2],c[3]);go();snap()};$('sw').append(b)});
-[...$('ears').children].forEach(b=>b.onclick=()=>{press($('ears'),b);look.ears=b.dataset.v;look.own=true;P.s.ear=b.dataset.v;if(!scruffy)P.setG((C,i)=>{C[i+3]=1});P.s.ev=[6,-6];go();snap()});
-$('len').oninput=e=>{look.len=+e.target.value;look.own=true;e.target.setAttribute('aria-valuetext',lenName(look.len));P.s.L=.08+look.len/100*.38;
- if(scruffy&&!done){finish()}go();snap()};
-let st;function snap(){write();if(!P)return;clearTimeout(st);st=setTimeout(()=>{const l=P.s.look,h=P.s.hap;P.s.look=[0,0];if(!on)for(let i=0;i<50;i++)P.step(.03);P.s.lid=0;$('shot').src=P.snap(720);P.s.look=l},on?700:60)}
-
-/* note */
-const pick={state:'',want:[],know:[]};
-const chips=(id,list,multi)=>list.forEach(t=>{const b=el(`<button class="chip" aria-pressed="false">${t}</button>`);b.onclick=()=>{if(multi){const a=pick[id],i=a.indexOf(t);i<0?a.push(t):a.splice(i,1);b.setAttribute('aria-pressed',i<0)}else{const same=pick[id]==t;pick[id]=same?'':t;press($(id),same?null:b)}write()};$(id).append(b)});
+const $=i=>document.getElementById(i),pick={want:[],size:[],state:[],know:[]};
+const set=(id,t,on)=>{const a=pick[id],i=a.indexOf(t);if(on&&i<0)a.push(t);if(!on&&i>=0)a.splice(i,1);[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',a.includes(b.textContent)))};
+const chips=(id,list,multi)=>list.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{const on=!pick[id].includes(t);if(!multi)pick[id].length=0;set(id,t,on);write()};$(id).append(b)});
+chips('want',['Full groom','Bath and brush-out','Nail trim','Matted coat','Not sure yet'],true);
+chips('size',['Under 10 kg','10 to 25 kg','Over 25 kg']);
 chips('state',['Brushed and easy','A few tangles','Matted spots','Not sure']);
-chips('want',['A tidy-up','Shorter all over','Keep it fluffy','Lena\u2019s advice'],true);
 chips('know',['First groom','Nervous','Older pet','Sore spots','Doesn\u2019t like dryers'],true);
-const v=i=>$(i).value.trim(),low=a=>a.map(s=>s.startsWith('Lena')?'your advice':s[0].toLowerCase()+s.slice(1)).join(', ');
-function write(){const n=v('name'),b=v('breed');$('who').textContent=n||'Your pet';$('warn').hidden=pick.state!='Matted spots';
- const l=[`Hi Lena! I'd like to ask about grooming for ${n||'my pet'}${b?` (${b})`:''}.`];
- if(look.own)l.push(`Looks: ${COATS[look.c][0].toLowerCase()}, ${look.ears} ears, ${lenName(look.len)} coat`);
- if(pick.state)l.push('Coat right now: '+low([pick.state]));if(pick.want.length)l.push('I\u2019d like: '+low(pick.want));if(pick.know.length)l.push('Good to know: '+low(pick.know));if(v('days'))l.push('Days that work: '+v('days'));
- $('msg').textContent=l.join('\n')}
-let nt;function setName(){const c=[...v('name')][0];if(P)P.tag(c&&/[\p{L}\p{N}]/u.test(c)?c.toUpperCase():'');clearTimeout(nt);nt=setTimeout(snap,250);write()}
-$('name').oninput=setName;$('breed').oninput=$('days').oninput=write;
+const v=i=>$(i).value.trim(),low=a=>a.map(s=>s[0].toLowerCase()+s.slice(1)).join(', ');
+function write(){
+ const n=v('name'),b=v('breed'),l=[`Hi Lena! Could you give me a price and a day for ${n||'my pet'}${b?` (${b})`:''}?`];
+ if(pick.want.length)l.push('Needs: '+low(pick.want));
+ if(pick.size.length)l.push('Size: '+low(pick.size));
+ if(pick.state.length)l.push('Coat right now: '+low(pick.state));
+ if(pick.know.length)l.push('Good to know: '+low(pick.know));
+ if(v('days'))l.push('Days that work: '+v('days'));
+ $('warn').hidden=!pick.state.includes('Matted spots');$('msg').textContent=l.join('\n')}
+for(const i of['name','breed','days'])$(i).oninput=write;
+document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{set('want',a.dataset.s,true);write()}));
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('msg').textContent)}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
- $('how').textContent=ok?'Copied. Paste it into a message to LapaLove.':'Your browser blocked copying. The note is selected, so copy it from there.'};
+ $('how').textContent=ok?'Copied. Paste it into a message to LapaLove.':'Your browser blocked copying. The message is selected, so copy it from there.'};
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){$('share').hidden=false;$('how').textContent='Choose the app where you message LapaLove. Nothing is sent until you press send there.';$('share').onclick=()=>navigator.share({text:$('msg').textContent}).catch(()=>{})}
-write();snap();
-
-/* brushing at home */
-const C2=[['Short and smooth',[0],'About once a week. A rubber brush lifts loose hair and dirt, then a bristle brush finishes the coat.'],
- ['Thick undercoat',[0,3],'Once or twice a week, and more in spring and fall when it sheds. Start with a slicker brush.'],
- ['Curly',[0,2,4],'Two or three times a week. Use a slicker brush first, then run a comb through to find what it missed.'],
- ['Long or silky',[0,1,2,3,4,5,6],'Every day. Ease tangles out with a slicker brush before they tighten into mats.']];
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const tint=[['#e8a35b','#f6c383','#c97b34'],['#b9bec4','#e4e7e8','#7f858c'],['#fff3dc','#f3dfbd','#d9bf95'],['#8a4f30','#b87447','#5d301b']];
-function lock(k){let s='';const N=[150,230,0,64][k];
- if(k==2){for(let i=0;i<190;i++){const x=rnd()*240-10,y=48+i*.72+rnd()*10,r=8+rnd()*7;s+=`<path d="M${x-r} ${y}a${r} ${r} 0 1 1 ${r*1.5} ${r*.7}a${r*.55} ${r*.55} 0 1 1 ${-r*.7} ${-r*.9}" stroke="${tint[k][rnd()*3|0]}" stroke-width="3.6"/>`}}
- else for(let i=0;i<N;i++){const y=[70,40,0,-14][k]+i/N*[130,150,0,60][k]+rnd()*10,x=rnd()*250-15,h=[26,52,0,200][k]*(.7+rnd()*.5),b=[14,8,0,16][k];
-  s+=k==3?`<path d="M${x} ${y}c${b} ${h*.25} ${-b*1.6} ${h*.45} ${b*.2} ${h*.65}s${b} ${h*.2} ${b*.6} ${h*.42}" stroke="${tint[k][rnd()*3|0]}" stroke-width="${5+rnd()*5}"/>`:`<path d="M${x} ${y}q${b*.2} ${h*.6} ${b} ${h}" stroke="${tint[k][rnd()*3|0]}" stroke-width="${k?4:3.2}"/>`}
- return`<svg viewBox="0 0 220 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="${[76,70,75,0][k]}" width="220" height="170" fill="${tint[k][2]}"/><g fill="none" stroke-linecap="round">${s}</g></svg>`}
-'Mon Tue Wed Thu Fri Sat Sun'.split(' ').forEach(d=>$('week').append(el(`<div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/><g><ellipse cx="50" cy="64" rx="19" ry="15"/><ellipse cx="26" cy="46" rx="8" ry="10"/><ellipse cx="41" cy="31" rx="8" ry="11"/><ellipse cx="59" cy="31" rx="8" ry="11"/><ellipse cx="74" cy="46" rx="8" ry="10"/></g></svg>${d}</div>`)));
-C2.forEach((c,i)=>{const b=el(`<button class="coat" aria-pressed="false">${lock(i)}<span>${c[0]}</span></button>`);b.onclick=()=>{press($('coats'),b);[...$('week').children].forEach((d,j)=>d.classList.toggle('on',c[1].includes(j)));$('tip').textContent=c[2]};$('coats').append(b);if(i==2)b.click()});
+write();
 })();
 </script></body></html>
