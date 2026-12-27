@@ -9,20 +9,14 @@ const rr = (a, b) => a + (b - a) * rnd();
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-const LOOK = {
-  summer: { leaf: ['#2f8a45', '#4aa546', '#78bf45', '#226f45'], ground: '#86c65a', roof: '#c9502f', wall: '#fff3d6', bark: '#6d4630', snow: 0 },
-  spring: { leaf: ['#ff9fc0', '#ffc4d6', '#ffffff', '#f77fa9'], ground: '#9fd46b', roof: '#7a4a86', wall: '#fff7ee', bark: '#6b4238', snow: 0 },
-  fall: { leaf: ['#e2502a', '#f58a2c', '#ffb53a', '#c23327'], ground: '#e9b04f', roof: '#5a3a3a', wall: '#fff6ea', bark: '#5e3a2c', snow: 0 },
-  winter: { leaf: ['#e2502a', '#f58a2c', '#ffb53a', '#c23327'], ground: '#eef2ff', roof: '#b9483c', wall: '#ffe9c9', bark: '#5f4a4c', snow: 1 }
-};
-const HEDGE = { summer: '#2f7d46', spring: '#4f9d4c', fall: '#7d8a35', winter: '#3d6f60' };
+const LEAF = ['#2f8a45', '#4aa546', '#78bf45', '#226f45'], HEDGE = ['#2a7540', '#2f7d46', '#35884d', '#3b9254'];
 
 export function makeYard(canvas, pins) {
   const phone = Math.min(innerWidth, innerHeight) < 700;
   const gl = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 160);
-  const U = { time: { value: 0 }, snow: { value: 0 }, drop: { value: 0 }, grow: { value: 1 } };
+  const stage = document.getElementById('stage'), time = { value: 0 };
 
   scene.add(new THREE.HemisphereLight('#ffffff', '#dccdb4', 2.25));
   const sun = new THREE.DirectionalLight('#fff1d8', 2.3);
@@ -32,16 +26,7 @@ export function makeYard(canvas, pins) {
   sun.shadow.radius = 5; sun.shadow.normalBias = .06;
   scene.add(sun);
 
-  /* Everything solid takes snow on the faces that point up. */
-  function solid(color) {
-    const m = new THREE.MeshLambertMaterial({ color });
-    m.onBeforeCompile = s => {
-      s.uniforms.uSnow = U.snow;
-      s.vertexShader = 'varying float vUp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp=normalize(mat3(modelMatrix)*normal).y;');
-      s.fragmentShader = 'varying float vUp;uniform float uSnow;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.97,1.),uSnow*smoothstep(.35,.7,vUp));');
-    };
-    return m;
-  }
+  const solid = color => new THREE.MeshLambertMaterial({ color });
   const M = { bark: solid('#6d4630'), dead: solid('#a79a90'), wood: solid('#f0c483'), roof: solid('#c9502f'), wall: solid('#fff3d6'), dark: solid('#24443c'), glass: solid('#ffe08a'), hedge: solid('#2f7d46'), soil: solid('#74482f') };
 
   const mesh = (g, m, p, parent = scene) => { const o = new THREE.Mesh(g, m); if (p) o.position.copy(p); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
@@ -94,35 +79,32 @@ export function makeYard(canvas, pins) {
     }
   }
 
-  /* Leaves: one draw call per group, with wind, falling and growing in the shader. */
+  /* Leaves: one draw call per group, with a light wind in the shader. */
   const leafGeo = new THREE.BufferGeometry();
   leafGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, -.5, 0, .24, -.28, .05, .31, .04, .07, .17, .36, .04, 0, .6, 0, -.17, .36, .04, -.31, .04, .07, -.24, -.28, .05, 0, 0, -.05], 3));
   leafGeo.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(27).fill(0).map((_, i) => i % 3 === 2 ? 1 : 0), 3));
   leafGeo.setIndex([0, 1, 8, 1, 2, 8, 2, 3, 8, 3, 4, 8, 4, 5, 8, 5, 6, 8, 6, 7, 8, 7, 0, 8]);
   const leafMat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   leafMat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uTime: U.time, uDrop: U.drop, uGrow: U.grow });
-    s.vertexShader = 'attribute vec4 aN;uniform float uTime,uDrop,uGrow;\n' + s.vertexShader
+    s.uniforms.uTime = time;
+    s.vertexShader = 'attribute vec4 aN;uniform float uTime;\n' + s.vertexShader
       .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal=normalize(normalMatrix*aN.xyz);')
-      .replace('#include <begin_vertex>', 'float d=clamp(uDrop*1.7-aN.w*.7,0.,1.);vec3 transformed=position*clamp(uGrow*1.6-aN.w*.6,0.,1.)*(1.-smoothstep(.8,1.,d));')
       .replace('#include <project_vertex>', `vec4 mvPosition=instanceMatrix*vec4(transformed,1.);
         float w=uTime*1.3+mvPosition.x*.7+mvPosition.z*.5;
         mvPosition.xyz+=vec3(sin(w),sin(w*1.7+aN.w*6.)*.5,cos(w*.8))*.045*(1.+aN.w);
-        mvPosition.x+=sin(d*9.+aN.w*20.)*.6*d; mvPosition.y=mix(mvPosition.y,.05,d*d);
         mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`);
     s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection=1.;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
   };
-  const groups = [], tmp = new THREE.Object3D(), col = new THREE.Color();
-  function leaves(spots, parent = scene, own = null) {
+  const tmp = new THREE.Object3D(), col = new THREE.Color();
+  function leaves(spots, parent = scene, pal = LEAF) {
     const g = leafGeo.clone(), n = spots.length, an = new Float32Array(n * 4);
     const m = new THREE.InstancedMesh(g, leafMat, n);
-    m.userData = { pick: new Uint8Array(n), light: new Float32Array(n), own };
     spots.forEach((s, i) => {
       place(m, i, s); s.n.toArray(an, i * 4); an[i * 4 + 3] = rnd();
-      m.userData.pick[i] = Math.floor(rnd() * 4); m.userData.light[i] = rr(-.045, .045); m.setColorAt(i, col.set('#fff'));
+      m.setColorAt(i, col.set(pal[Math.floor(rnd() * 4)]).offsetHSL(0, 0, rr(-.045, .045)));
     });
     g.setAttribute('aN', new THREE.InstancedBufferAttribute(an, 4));
-    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; parent.add(m); groups.push(m); return m;
+    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; parent.add(m); return m;
   }
   function place(m, i, s) {
     tmp.position.copy(s.p); tmp.lookAt(s.p.x + s.n.x + s.j.x, s.p.y + s.n.y + s.j.y, s.p.z + s.n.z + s.j.z);
@@ -184,7 +166,7 @@ export function makeYard(canvas, pins) {
     bush.push({ A: B.clone().addScaledVector(n3, wild).add(V(0, wild * .5, 0)), B, p: V(0, 0, 0), n: n3, j: V(rr(-.5, .5), rr(-.5, .5), rr(-.5, .5)), z: rr(0, 6), s: .27 * rr(.8, 1.2) });
   }
   bush.forEach(s => s.p.copy(s.A));
-  const hedgeLeaves = leaves(bush, hedge, 'hedge');
+  const hedgeLeaves = leaves(bush, hedge, HEDGE);
   act.hedge = k => { const e = ease(k); bush.forEach((s, i) => { s.p.lerpVectors(s.A, s.B, e); place(hedgeLeaves, i, s); }); hedgeLeaves.instanceMatrix.needsUpdate = true; };
 
   // dead leaning tree
@@ -213,142 +195,30 @@ export function makeYard(canvas, pins) {
     mesh(new THREE.BoxGeometry(.1, .8, .95), M.glass, V(1.7, 1.15, .1), house);
   }
 
-  /* Fallen leaves and snow */
-  const litter = [];
-  for (let i = 0; i < 420; i++) { const a = rr(0, 6.3), r = 1 + 6 * Math.sqrt(rnd()), x = Math.cos(a) * r, z = Math.sin(a) * r; litter.push({ p: V(x, gy(x, z) + .05, z), n: V(0, 1, 0), j: V(rr(-.3, .3), 0, rr(-.3, .3)), z: rr(0, 6), s: rr(.2, .34) }); }
-  const litterMesh = leaves(litter); litterMesh.castShadow = false; litterMesh.visible = false;
-  const flakes = new THREE.BufferGeometry(), fp = new Float32Array(260 * 3);
-  for (let i = 0; i < 260; i++) { fp[i * 3] = rr(-10, 10); fp[i * 3 + 1] = rr(0, 14); fp[i * 3 + 2] = rr(-6, 9); }
-  flakes.setAttribute('position', new THREE.BufferAttribute(fp, 3));
-  const dot = document.createElement('canvas'); dot.width = dot.height = 32;
-  { const c = dot.getContext('2d'); c.fillStyle = '#fff'; c.arc(16, 16, 14, 0, 7); c.fill(); }
-  const flakeMat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), size: .17, transparent: true, opacity: 0, depthWrite: false });
-  const snow = new THREE.Points(flakes, flakeMat); snow.frustumCulled = false; scene.add(snow);
-
-  /* The frog. Anura is the order frogs belong to. */
-  const F = c => new THREE.MeshLambertMaterial({ color: c });
-  const fg = F('#8fdc3a'), fd = F('#5fb52c'), fb = F('#fbf6c4'), fo = F('#ff7a2f'), fr = F('#ee3f23'), fk = F('#10201a'), fw = F('#ffffff');
-  const frog = new THREE.Group(), fin = new THREE.Group(); frog.add(fin); scene.add(frog);
-  const ball = (m, x, y, z, a, b, c, p = fin) => { const o = mesh(new THREE.SphereGeometry(1, 24, 16), m, V(x, y, z), p); o.scale.set(a, b, c); return o; };
-  ball(fg, 0, .42, -.05, .5, .4, .58); ball(fg, 0, .66, .3, .47, .32, .4);
-  const throat = ball(fb, 0, .45, .36, .4, .27, .33);
-  const eyes = [];
-  for (const s of [-1, 1]) {
-    ball(fg, s * .3, .92, .34, .2, .2, .2);
-    const e = new THREE.Group(); e.position.set(s * .33, .95, .4); e.rotation.y = s * .38; fin.add(e); eyes.push(e);
-    ball(fr, 0, 0, .03, .165, .165, .14, e); ball(fk, 0, 0, .13, .045, .12, .05, e); ball(fw, .06, .07, .15, .03, .03, .02, e);
-    const th = ball(fd, s * .46, .3, -.22, .2, .25, .4); th.rotation.y = s * .35;
-    ball(fo, s * .62, .06, .12, .13, .055, .22);
-    const arm = ball(fd, s * .36, .24, .42, .085, .25, .085); arm.rotation.z = s * .3;
-    for (const t of [-1, 0, 1]) { ball(fo, s * .44 + t * .1, .05, .6 - Math.abs(t) * .05, .06, .045, .075); ball(fo, s * .66 + t * .11, .05, .34 - Math.abs(t) * .05, .06, .045, .08); }
-  }
-  frog.scale.setScalar(1.05);
-  const HOME = V(.7, gy(.7, 3.3), 3.3);
-  frog.position.copy(HOME);
-
-  /* pin position, frog seat, camera turn */
-  const AT = {
-    dead: [V(1.65, 8.6, 1), V(.2, 8.3, 1.9), .1],
-    roof: [V(-3.4, 4.75, -1.4), V(-1.9, 4.9, 2), -.5],
-    crack: [V(3.1, 3, 2.1), V(1.5, gy(1.5, 3.6), 3.6), .25],
-    hedge: [V(3.9, .75, 1), V(3.4, gy(3.4, .1) + 1.72, .1), .3],
-    lean: [V(4.9, 4.5, -4.2), V(3.1, gy(3.1, 2.6), 2.6), -.45],
-    plant: [V(-2.1, .55, 3.3), V(-.75, gy(-.75, 3.7), 3.7), -.15]
-  };
+  /* Where each marker sits */
+  const AT = { dead: V(1.65, 8.6, 1), roof: V(-3.4, 4.75, -1.4), crack: V(3.1, 3, 2.1), hedge: V(3.9, .75, 1), lean: V(4.9, 4.5, -4.2), plant: V(-2.1, .55, 3.3) };
 
   /* Tweens */
   const tw = new Map();
-  function tween(key, ms, fn, wait = 0, end) { tw.set(key, { t0: performance.now() + (calm ? 0 : wait), ms: calm ? 1 : ms, fn, end }); wake(); }
+  function tween(key, ms, fn) { tw.set(key, { t0: performance.now(), ms: calm ? 1 : ms, fn }); wake(); }
   let shadowDirty = true;
 
-  JOBKEYS().forEach(j => { state[j] = 0; act[j](0); });
-  function JOBKEYS() { return Object.keys(AT); }
+  Object.keys(AT).forEach(j => { state[j] = 0; act[j](0); });
 
-  function hop(to) {
-    const a = frog.position.clone(), h = 1.1 + a.distanceTo(to) * .28;
-    tween('hop', 620, k => {
-      frog.position.lerpVectors(a, to, k); frog.position.y += Math.sin(k * Math.PI) * h;
-      const s = Math.sin(k * Math.PI); fin.scale.set(1 - s * .12, 1 + s * .22, 1 - s * .05); fin.rotation.x = Math.cos(k * Math.PI) * -.45 * s * 2;
-      if (k === 1) tween('land', 260, q => { const z = Math.sin(q * Math.PI) * .22; fin.scale.set(1 + z, 1 - z, 1 + z); fin.rotation.x = 0; });
-    });
-  }
-
-  const view = { az: 0, x: 0, y: 0, zoom: 1 };
-  let goal = { ...view };
-  /* With the leaves gone, the frog needs a real branch or the ground to sit on. */
-  const BARE = { dead: V(.25, 7.35, .5), roof: V(-1.5, gy(-1.5, 3.2), 3.2) };
-  let at = null, now = null;
-  const seatOf = j => (now === 'winter' && BARE[j]) || AT[j][1];
-  function look(j) {
-    const [p, , az] = AT[j]; at = j; hop(seatOf(j));
-    goal = { az, x: p.x * .3, y: 0, zoom: .97 }; wake();
-  }
   function fix(j, yes) {
-    if (yes) look(j); else { at = null; hop(HOME); goal = { az: 0, x: 0, y: 0, zoom: 1 }; }
     const from = state[j], to = yes ? 1 : 0;
-    tween(j, yes ? 950 : 500, k => { state[j] = from + (to - from) * k; act[j](state[j]); shadowDirty = true; }, yes ? 560 : 0);
+    tween(j, yes ? 950 : 500, k => { state[j] = from + (to - from) * k; act[j](state[j]); shadowDirty = true; });
   }
-
-  /* Seasons */
-  function season(s, instant) {
-    const L = LOOK[s], was = now; now = s;
-    const pal = L.leaf.map(c => new THREE.Color(c)), hedgePal = L.leaf.map((_, i) => new THREE.Color(HEDGE[s]).offsetHSL(0, 0, i * .025 - .03));
-    const jobs = groups.map(m => {
-      const n = m.count, from = m.instanceColor.array.slice(), to = new Float32Array(n * 3), P = m.userData.own ? hedgePal : pal;
-      for (let i = 0; i < n; i++) col.copy(P[m.userData.pick[i]]).offsetHSL(0, 0, m.userData.light[i]).toArray(to, i * 3);
-      return { m, from, to };
-    });
-    const mats = [[lawnMat, L.ground], [M.roof, L.roof], [M.wall, L.wall], [M.bark, L.bark], [M.hedge, HEDGE[s]]].map(([m, c]) => [m, m.color.clone(), new THREE.Color(c)]);
-    const s0 = U.snow.value, bare = s === 'winter', wasBare = was === 'winter';
-    groups.forEach(m => { m.visible = true; });
-    litterMesh.visible = s === 'fall';
-    if (wasBare && !bare) { U.drop.value = 0; U.grow.value = 0; }
-    const paint = k => {
-      if (!bare) jobs.forEach(({ m, from, to }) => { const a = m.instanceColor.array; for (let i = 0; i < a.length; i++) a[i] = from[i] + (to[i] - from[i]) * k; m.instanceColor.needsUpdate = true; });
-      else { const h = jobs.find(o => o.m === hedgeLeaves), a = h.m.instanceColor.array; for (let i = 0; i < a.length; i++) a[i] = h.from[i] + (h.to[i] - h.from[i]) * k; h.m.instanceColor.needsUpdate = true; }
-      mats.forEach(([m, a, b]) => m.color.lerpColors(a, b, k));
-      U.snow.value = s0 + (L.snow - s0) * k; flakeMat.opacity = U.snow.value;
-    };
-    if (!instant && at && BARE[at] && bare !== wasBare) hop(seatOf(at));
-    if (instant) { paint(1); shadowDirty = true; return wake(); }
-    tween('paint', 900, paint);
-    if (bare) tween('leaf', 2100, k => { U.drop.value = k; if (k === 1) { groups.forEach(m => { if (!m.userData.own) m.visible = false; }); shadowDirty = true; } });
-    else if (wasBare) tween('leaf', 1300, k => { U.grow.value = k; if (k === 1) shadowDirty = true; });
-    else { U.drop.value = 0; U.grow.value = 1; tw.delete('leaf'); shadowDirty = true; }
-  }
-  /* The hedge keeps its leaves in winter. */
-  {
-    const keep = leafMat.clone(); keep.onBeforeCompile = s => { leafMat.onBeforeCompile(s); s.uniforms.uDrop = { value: 0 }; s.uniforms.uGrow = { value: 1 }; };
-    keep.customProgramCacheKey = () => 'keep'; hedgeLeaves.material = keep;
-  }
-
-  /* Drag to look around; a tap on the frog makes it hop. */
-  let grab = null, turn = 0;
-  const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
-  canvas.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, turn, id: e.pointerId, moved: 0 }; });
-  addEventListener('pointermove', e => {
-    if (!grab || e.pointerId !== grab.id) return;
-    grab.moved = Math.max(grab.moved, Math.hypot(e.clientX - grab.x, e.clientY - grab.y));
-    turn = clamp(grab.turn - (e.clientX - grab.x) / canvas.clientWidth * 2, -1.1, 1.1); wake();
-  });
-  addEventListener('pointercancel', () => { grab = null; });
-  addEventListener('pointerup', e => {
-    if (!grab || e.pointerId !== grab.id) return;
-    const tap = grab.moved < 8; grab = null; if (!tap) return;
-    const b = canvas.getBoundingClientRect();
-    pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(pt, cam);
-    if (ray.intersectObject(frog, true).length) hop(frog.position.clone());
-  });
 
   let W = 0, H = 0;
   function size() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return;
     gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(W, H, false); cam.aspect = W / H; wake();
   }
-  new ResizeObserver(size).observe(canvas);
+  const ro = new ResizeObserver(size); ro.observe(canvas); ro.observe(stage);
 
-  const v3 = V(0, 0, 0), headline = document.querySelector('h1'), dock = document.querySelector('.dock');
-  let seen = true, raf = 0, last = 0, blink = 2500;
+  const v3 = V(0, 0, 0);
+  let seen = true, raf = 0, last = 0;
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(canvas);
   function wake() { if (!raf && seen) raf = requestAnimationFrame(frame); }
   function frame(t) {
@@ -356,39 +226,27 @@ export function makeYard(canvas, pins) {
     const dt = Math.min(50, t - last); last = t;
     const nowT = performance.now();
     for (const [k, o] of [...tw]) {
-      if (nowT < o.t0) continue;
       const q = clamp((nowT - o.t0) / o.ms); if (q === 1) tw.delete(k); o.fn(q);
     }
-    if (!calm) U.time.value += dt / 1000;
-    const f = calm ? 1 : 1 - Math.exp(-dt / 230);
-    let far = 0;
-    for (const k in view) { const g = goal[k] + (k === 'az' ? turn : 0), d = g - view[k]; view[k] += d * f; far += Math.abs(d); }
-    if (!calm) {
-      throat.scale.y = .27 + Math.sin(t / 260) * .015;
-      blink -= dt; const c = blink < 130 ? .1 : 1; eyes.forEach(e => { e.scale.y = c; }); if (blink < 0) blink = 1800 + Math.random() * 3200;
-      if (U.snow.value > 0) { for (let i = 0; i < 260; i++) { fp[i * 3 + 1] -= dt * .0011; fp[i * 3] += Math.sin(t / 900 + i) * .004; if (fp[i * 3 + 1] < 0) fp[i * 3 + 1] = 14; } flakes.attributes.position.needsUpdate = true; }
-    }
-    frog.rotation.y = view.az * .8;
-
-    /* Fit the yard into the free part of the screen. */
-    const wide = W >= 900, need = wide ? 12.6 : 9.3, tan = Math.tan(cam.fov * Math.PI / 360);
-    const freeW = wide ? W * .6 : W, top = wide ? 70 : headline.offsetTop + headline.offsetHeight + 4, bottom = wide ? 72 : dock.offsetHeight + 36, freeH = Math.max(200, H - top - bottom);
-    const pxu = Math.min(freeW / need, freeH / 10.6) / view.zoom;
-    const dist = H / pxu / (2 * tan), el = .13;
-    v3.set(view.x, 4.5 + view.y, 0);
-    cam.position.set(v3.x + Math.sin(view.az) * Math.cos(el) * dist, v3.y + Math.sin(el) * dist, v3.z + Math.cos(view.az) * Math.cos(el) * dist);
+    if (!calm) time.value += dt / 1000;
+    /* Fit the yard into the space the page leaves for it. */
+    const x0 = stage.offsetLeft, y0 = stage.offsetTop, w = stage.offsetWidth, h = stage.offsetHeight;
+    const pxu = Math.min(w / (w > 500 ? 11.6 : 9.6), h / 10.4);
+    const dist = H / pxu / (2 * Math.tan(cam.fov * Math.PI / 360)), el = .13;
+    v3.set(0, 4.5, 0);
+    cam.position.set(0, v3.y + Math.sin(el) * dist, Math.cos(el) * dist);
     cam.lookAt(v3); cam.far = dist + 70; cam.near = Math.max(1, dist - 26);
-    const cx = wide ? W * .68 : W / 2, cy = top + freeH / 2;
+    const cx = x0 + w / 2, cy = y0 + h / 2;
     cam.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H); cam.updateMatrixWorld();
     if (shadowDirty) { gl.shadowMap.needsUpdate = true; shadowDirty = false; }
     gl.render(scene, cam);
     for (const j in AT) {
-      v3.copy(AT[j][0]).project(cam);
+      v3.copy(AT[j]).project(cam);
       const x = clamp((v3.x + 1) / 2 * W, 26, W - 26), y = (1 - v3.y) / 2 * H;
       pins[j].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     }
-    if (!calm || tw.size || far > .001) wake();
+    if (!calm || tw.size) wake();
   }
   size();
-  return { fix, look, season };
+  return { fix };
 }

@@ -1,156 +1,174 @@
 const $ = id => document.getElementById(id);
-const JOBS = ['dead', 'roof', 'crack', 'hedge', 'lean', 'plant'];
-const SEASONS = ['spring', 'summer', 'fall', 'winter'];
+const SERVICES = ['prune', 'remove', 'urgent', 'storm', 'hedge', 'plant', 'advice'];
+/* Each marker in the yard stands for one of the services. */
+const SPOTS = { dead: 'prune', roof: 'prune', crack: 'storm', hedge: 'hedge', lean: 'remove', plant: 'plant' };
 
 const T = {
   en: {
-    h1: 'What does your tree need?', tag: 'Concept by Falcon Builds, not the official site', call: 'Call',
-    start: ['Tap a spot in the yard', 'Watch the fix, and it goes on your quote. Drag to look around.'],
-    first: 'Show me one', next: 'Next spot', undo: 'Undo', go: n => `Quote (${n})`,
-    done: ['That’s a tidy yard', 'All six jobs are on your quote. Send it whenever you like.'],
-    seasons: ['Spring', 'Summer', 'Fall', 'Winter'], seasonLabel: 'Season',
+    tag: 'Concept by Falcon Builds, not the official site', navS: 'Services', navC: 'Contact',
+    h1: 'Tree care in Winnipeg', sub: 'Pruning, removals, hedges, planting and storm work. Certified in Manitoba and insured.',
+    callN: 'Call 204-795-5700', quote: 'Get a quote', undo: 'Undo', call: 'Call now',
+    open: 'Open now until 9 pm', shut: 'Opens at 7:30 am, every day',
+    start: ['See your problem here?', 'Tap it and we’ll add it to your quote request.'],
     spots: {
-      dead: ['Dead top', 'Bare wood in a leafy tree can drop without warning. Pruning takes it out.'],
-      roof: ['Branch on the roof', 'It rubs shingles every time the wind blows. Pruning gives the house some room.'],
-      crack: ['Cracked in a storm', 'A hanging limb needs a look before anyone walks under it.'],
-      hedge: ['Shaggy hedge', 'A trim brings back straight sides and a flat top.'],
-      lean: ['Dead and leaning', 'When a tree can’t be saved, it comes down safely.'],
-      plant: ['Empty spot', 'Pick a young tree that fits the space it will grow into.']
+      dead: ['Dead branches', 'They can drop without warning. Pruning takes them out. It’s on your quote request.'],
+      roof: ['Branch on the roof', 'It wears down the shingles. Pruning clears the house. It’s on your quote request.'],
+      crack: ['Cracked limb', 'Keep people away from under it until it’s checked. It’s on your quote request.'],
+      hedge: ['Overgrown hedge', 'A trim brings back its shape. It’s on your quote request.'],
+      lean: ['Dead or leaning tree', 'We can take it down safely. It’s on your quote request.'],
+      plant: ['Room for a new tree', 'We’ll help you pick one that fits. It’s on your quote request.']
     },
-    jobsN: { dead: 'Prune dead wood', roof: 'Clear the roof', crack: 'Storm damage', hedge: 'Trim a hedge', lean: 'Remove a tree', plant: 'Plant a tree' },
-    line: { dead: 'prune out dead wood', roof: 'clear branches off the roof', crack: 'check storm damage', hedge: 'trim a hedge', lean: 'remove a tree', plant: 'plant a tree' },
+    sh: 'What we do',
+    services: {
+      prune: ['Pruning', 'Dead wood, low limbs and branches rubbing the house.'],
+      remove: ['Tree removal', 'For trees that are dead, leaning or in the wrong place.'],
+      urgent: ['Emergency removal', 'A tree has come down or is about to. Phone instead of writing.'],
+      storm: ['Storm damage assessment', 'Find out what can be saved and what has to go.'],
+      hedge: ['Hedging', 'Trimming to keep hedges dense and even.'],
+      plant: ['Planting', 'The right tree for the space, planted properly.'],
+      advice: ['Project consultation', 'Advice before you build, dig or landscape near trees.']
+    },
+    line: { prune: 'prune a tree', remove: 'remove a tree', urgent: 'remove a tree urgently', storm: 'check storm damage', hedge: 'trim a hedge', plant: 'plant a tree', advice: 'get advice on a project' },
+    extra: { dead: 'dead branches', roof: 'branches on the roof' }, and: ' and ',
+    qh: 'Get a quote', qp: 'Answer what you can. We write the message, and you send it from your phone.',
+    jobs: 'What do you need?', tall: 'How tall is the tree?', near: 'What is it close to?', where: 'Your street or neighbourhood',
     talls: ['Shorter than me', 'Up to the roof', 'Above the roof'], tallsM: ['The tree is shorter than me.', 'The tree is about as tall as the roof.', 'The tree is taller than the roof.'],
     nears: ['House', 'Fence', 'Power line', 'Nothing'], nearsM: ['It’s close to the house.', 'It’s close to a fence.', 'It’s close to a power line.', 'Nothing is close to it.'],
-    hi: 'Hi Anura Tree Care,', need: 'I’d like a quote to', and: ' and ', empty: 'I’d like a quote for some tree work.', at: w => `I’m at ${w}.`, bye: 'When could you come and look?', subj: 'Quote for tree work',
-    qh: 'Your quote request, already written.', qp: 'Tick what you need. The message writes itself, and you send it from your own phone.',
-    jobs: 'Jobs', tall: 'How tall is the tree?', near: 'What is it close to?', where: 'Your street or neighbourhood',
     hydro: 'Stay well away from branches near a power line, and call Manitoba Hydro first.',
-    sms: 'Text it', mail: 'Email it', nothing: 'Nothing goes out until you press send in your own app. Add a photo there if you have one.',
-    eToday: 'Can I prune my elm today?', eMonth: m => `Can I prune my elm in ${m}?`, yes: 'Yes.', no: 'Not yet.', yesT: 'Yes, until March 31.', noT: 'Wait for August 1.',
-    ew: 'Elms shouldn’t be pruned in Winnipeg from April 1 to July 31. Waiting helps slow Dutch elm disease.', es: 'City of Winnipeg guidance',
-    open: 'Open now, until 9 pm', shut: 'Closed now, opens at 7:30 am',
-    hours: 'Hours', hoursv: 'Every day, 7:30 am to 9 pm. Holidays can differ.', email: 'Email', post: 'Mail', office: 'Office 3, PO Box 110', work: 'Work',
-    workv: 'Pruning, hedging, planting, tree removals, emergency removals, storm damage assessment and project advice. Manitoba certified and insured.',
-    foot: 'Website concept by Falcon Builds. Business details come from public directory listings. The yard and the frog are drawn in code, not photos of the company’s work.'
+    yours: 'Your message', hi: 'Hi Anura Tree Care,', need: 'I’d like a quote to', empty: 'I’d like a quote for some tree work.', at: w => `I’m at ${w}.`, bye: 'When could you come and look?', subj: 'Quote for tree work',
+    sms: 'Text it', mail: 'Email it', nothing: 'Nothing goes out until you press send. Add a photo if you have one.',
+    elmY: 'Have an elm? You can prune it until March 31.', elmN: 'Have an elm? Wait until August 1 to prune it.',
+    ew: 'Elms shouldn’t be pruned in Winnipeg from April 1 to July 31, to help slow Dutch elm disease.', es: 'City of Winnipeg guidance',
+    ch: 'Call or write', hours: 'Hours', hoursv: 'Every day, 7:30 am to 9 pm. Holidays can differ.', email: 'Email', post: 'Mail', office: 'Office 3, PO Box 110',
+    foot: 'Website concept by Falcon Builds. Business details come from public directory listings. The yard is a drawing, not a photo of the company’s work.'
   },
   fr: {
-    h1: 'Que faut-il à votre arbre ?', tag: 'Concept de Falcon Builds, pas le site officiel', call: 'Appeler',
-    start: ['Touchez un point dans la cour', 'Regardez le résultat, et il s’ajoute à votre demande. Glissez pour tourner.'],
-    first: 'Montrez-moi', next: 'Suivant', undo: 'Annuler', go: n => `Devis (${n})`,
-    done: ['Une cour impeccable', 'Les six travaux sont dans votre demande. Envoyez-la quand vous voulez.'],
-    seasons: ['Printemps', 'Été', 'Automne', 'Hiver'], seasonLabel: 'Saison',
+    tag: 'Concept de Falcon Builds, pas le site officiel', navS: 'Services', navC: 'Contact',
+    h1: 'Soin des arbres à Winnipeg', sub: 'Élagage, abattage, haies, plantation et dégâts d’orage. Entreprise certifiée au Manitoba et assurée.',
+    callN: 'Appeler 204-795-5700', quote: 'Obtenir un devis', undo: 'Annuler', call: 'Appeler',
+    open: 'Ouvert jusqu’à 21 h', shut: 'Ouvre à 7 h 30, tous les jours',
+    start: ['Vous voyez votre problème ?', 'Touchez-le et nous l’ajoutons à votre demande de devis.'],
     spots: {
-      dead: ['Cime morte', 'Du bois mort peut tomber sans prévenir. L’élagage l’enlève.'],
-      roof: ['Branche sur le toit', 'Elle frotte les bardeaux à chaque coup de vent. L’élagage dégage la maison.'],
-      crack: ['Cassée par l’orage', 'Une branche suspendue doit être vérifiée avant que quelqu’un passe dessous.'],
-      hedge: ['Haie en broussaille', 'Une taille lui redonne des côtés droits et un dessus plat.'],
-      lean: ['Mort et penché', 'Quand un arbre ne peut pas être sauvé, on l’abat en sécurité.'],
-      plant: ['Place libre', 'Choisissez un jeune arbre adapté à l’espace où il va grandir.']
+      dead: ['Branches mortes', 'Elles peuvent tomber sans prévenir. L’élagage les enlève. C’est dans votre demande.'],
+      roof: ['Branche sur le toit', 'Elle use les bardeaux. L’élagage dégage la maison. C’est dans votre demande.'],
+      crack: ['Branche fendue', 'Ne laissez personne passer dessous avant une vérification. C’est dans votre demande.'],
+      hedge: ['Haie trop fournie', 'Une taille lui redonne sa forme. C’est dans votre demande.'],
+      lean: ['Arbre mort ou penché', 'Nous pouvons l’abattre en sécurité. C’est dans votre demande.'],
+      plant: ['Place pour un nouvel arbre', 'Nous vous aidons à choisir. C’est dans votre demande.']
     },
-    jobsN: { dead: 'Enlever le bois mort', roof: 'Dégager le toit', crack: 'Dégâts d’orage', hedge: 'Tailler une haie', lean: 'Abattre un arbre', plant: 'Planter un arbre' },
-    line: { dead: 'enlever du bois mort', roof: 'dégager le toit', crack: 'vérifier des dégâts d’orage', hedge: 'tailler une haie', lean: 'abattre un arbre', plant: 'planter un arbre' },
+    sh: 'Nos services',
+    services: {
+      prune: ['Élagage', 'Bois mort, branches basses et branches qui frottent la maison.'],
+      remove: ['Abattage', 'Pour un arbre mort, penché ou mal placé.'],
+      urgent: ['Abattage d’urgence', 'Un arbre est tombé ou va tomber. Téléphonez plutôt que d’écrire.'],
+      storm: ['Évaluation après un orage', 'Sachez ce qui peut être sauvé et ce qui doit partir.'],
+      hedge: ['Taille de haies', 'Pour garder des haies denses et égales.'],
+      plant: ['Plantation', 'Le bon arbre pour l’espace, bien planté.'],
+      advice: ['Consultation de projet', 'Des conseils avant de construire, de creuser ou d’aménager près des arbres.']
+    },
+    line: { prune: 'élaguer un arbre', remove: 'abattre un arbre', urgent: 'abattre un arbre d’urgence', storm: 'évaluer des dégâts d’orage', hedge: 'tailler une haie', plant: 'planter un arbre', advice: 'avoir des conseils sur un projet' },
+    extra: { dead: 'branches mortes', roof: 'branches sur le toit' }, and: ' et ',
+    qh: 'Obtenir un devis', qp: 'Répondez à ce que vous pouvez. Nous rédigeons le message et vous l’envoyez de votre téléphone.',
+    jobs: 'De quoi avez-vous besoin ?', tall: 'Quelle est la hauteur de l’arbre ?', near: 'Qu’y a-t-il à côté ?', where: 'Votre rue ou quartier',
     talls: ['Plus petit que moi', 'Jusqu’au toit', 'Plus haut que le toit'], tallsM: ['L’arbre est plus petit que moi.', 'L’arbre arrive à peu près au toit.', 'L’arbre dépasse le toit.'],
     nears: ['Maison', 'Clôture', 'Ligne électrique', 'Rien'], nearsM: ['Il est près de la maison.', 'Il est près d’une clôture.', 'Il est près d’une ligne électrique.', 'Il n’y a rien à proximité.'],
-    hi: 'Bonjour Anura Tree Care,', need: 'J’aimerais un devis pour', and: ' et ', empty: 'J’aimerais un devis pour des travaux sur un arbre.', at: w => `Mon adresse ou quartier : ${w}.`, bye: 'Quand pourriez-vous passer ?', subj: 'Devis pour travaux d’arboriculture',
-    qh: 'Votre demande de devis, déjà rédigée.', qp: 'Cochez vos besoins. Le message s’écrit tout seul et vous l’envoyez de votre téléphone.',
-    jobs: 'Travaux', tall: 'Quelle est la hauteur de l’arbre ?', near: 'Qu’y a-t-il à côté ?', where: 'Votre rue ou quartier',
     hydro: 'Restez loin des branches près d’une ligne électrique et appelez d’abord Manitoba Hydro.',
-    sms: 'Par texto', mail: 'Par courriel', nothing: 'Rien ne part avant que vous appuyiez sur envoyer dans votre application. Ajoutez-y une photo si vous en avez une.',
-    eToday: 'Puis-je élaguer mon orme aujourd’hui ?', eMonth: m => `Puis-je élaguer mon orme en ${m} ?`, yes: 'Oui.', no: 'Pas encore.', yesT: 'Oui, jusqu’au 31 mars.', noT: 'Attendez le 1er août.',
-    ew: 'À Winnipeg, il ne faut pas élaguer les ormes du 1er avril au 31 juillet. Attendre aide à freiner la maladie hollandaise de l’orme.', es: 'Conseils de la Ville de Winnipeg (en anglais)',
-    open: 'Ouvert jusqu’à 21 h', shut: 'Fermé, ouvre à 7 h 30',
-    hours: 'Heures', hoursv: 'Tous les jours, de 7 h 30 à 21 h. Peut varier les jours fériés.', email: 'Courriel', post: 'Adresse postale', office: 'bureau 3, case postale 110', work: 'Services',
-    workv: 'Élagage, taille de haies, plantation, abattage, abattage d’urgence, évaluation des dégâts d’orage et conseils. Entreprise certifiée au Manitoba et assurée.',
-    foot: 'Concept de site par Falcon Builds. Les renseignements viennent d’annuaires publics. La cour et la grenouille sont dessinées en code, ce ne sont pas des photos du travail de l’entreprise.'
+    yours: 'Votre message', hi: 'Bonjour Anura Tree Care,', need: 'J’aimerais un devis pour', empty: 'J’aimerais un devis pour des travaux sur un arbre.', at: w => `Mon adresse ou quartier : ${w}.`, bye: 'Quand pourriez-vous passer ?', subj: 'Devis pour travaux d’arboriculture',
+    sms: 'Par texto', mail: 'Par courriel', nothing: 'Rien ne part avant que vous appuyiez sur envoyer. Ajoutez une photo si vous en avez une.',
+    elmY: 'Vous avez un orme ? Vous pouvez l’élaguer jusqu’au 31 mars.', elmN: 'Vous avez un orme ? Attendez le 1er août pour l’élaguer.',
+    ew: 'À Winnipeg, il ne faut pas élaguer les ormes du 1er avril au 31 juillet, pour freiner la maladie hollandaise de l’orme.', es: 'Conseils de la Ville de Winnipeg (en anglais)',
+    ch: 'Appelez ou écrivez', hours: 'Heures', hoursv: 'Tous les jours, de 7 h 30 à 21 h. Peut varier les jours fériés.', email: 'Courriel', post: 'Adresse postale', office: 'bureau 3, case postale 110',
+    foot: 'Concept de site par Falcon Builds. Les renseignements viennent d’annuaires publics. La cour est un dessin, pas une photo du travail de l’entreprise.'
   }
 };
 
-let lang = 'en', season = 'summer', cur = null, tall = -1, near = -1, month = -1, scene = null;
-const on = new Set();
-const winnipeg = () => {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, +x.value]));
-  return { month: p.month - 1, min: p.hour * 60 + p.minute };
-};
+let lang = location.hash === '#fr' ? 'fr' : 'en', cur = null, tall = -1, near = -1, yard = null;
+const need = new Set(), fixed = new Set(), pins = {};
 
 function buttons(box, names, pressed, tap) {
-  while (box.children.length < names.length) {
-    const b = document.createElement('button'), i = box.children.length;
-    b.type = 'button'; b.onclick = () => tap(i); box.append(b);
-  }
-  names.forEach((n, i) => { box.children[i].textContent = n; box.children[i].setAttribute('aria-pressed', pressed(i)); });
+  names.forEach((n, i) => {
+    let b = box.children[i];
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.onclick = () => tap(i); box.append(b); }
+    b.textContent = n; b.setAttribute('aria-pressed', pressed(i));
+  });
+}
+
+SERVICES.forEach(s => {
+  const li = document.createElement('li');
+  li.innerHTML = `<h3></h3><p></p><a class="btn${s === 'urgent' ? '' : ' line'}" href="${s === 'urgent' ? 'tel:+12047955700' : '#quote'}"></a>`;
+  if (s !== 'urgent') li.querySelector('a').addEventListener('click', () => { need.add(s); draw(); });
+  $('list').append(li);
+});
+
+function message(t) {
+  const L = SERVICES.filter(s => need.has(s)).map(s => {
+    const x = s === 'prune' ? ['dead', 'roof'].filter(p => fixed.has(p)).map(p => t.extra[p]) : [];
+    return t.line[s] + (x.length ? ` (${x.join(', ')})` : '');
+  });
+  const list = L.length > 1 ? L.slice(0, -1).join(', ') + t.and + L[L.length - 1] : L[0];
+  const w = $('where').value.trim();
+  return [t.hi, L.length ? `${t.need} ${list}.` : t.empty, [tall >= 0 && t.tallsM[tall], near >= 0 && t.nearsM[near]].filter(Boolean).join(' '), w && t.at(w), t.bye].filter(Boolean).join('\n');
 }
 
 function draw() {
-  const t = T[lang], n = on.size;
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  const t = T[lang];
   document.documentElement.lang = lang;
-  const lb = $('lang');
-  lb.textContent = lang === 'en' ? 'FR' : 'EN'; lb.lang = lang === 'en' ? 'fr' : 'en';
-  lb.setAttribute('aria-label', lang === 'en' ? 'Voir en français' : 'View in English');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  const lb = $('lang'), other = lang === 'en' ? 'fr' : 'en';
+  lb.textContent = other.toUpperCase(); lb.lang = other; lb.setAttribute('aria-label', other === 'fr' ? 'Voir en français' : 'View in English');
 
-  const [a, b] = cur ? t.spots[cur] : n === 6 ? t.done : t.start;
-  $('ct').textContent = a; $('cd').textContent = b;
-  $('next').hidden = n === 6; $('next').textContent = n ? t.next : t.first;
-  $('undo').hidden = !(cur && on.has(cur)); $('undo').textContent = t.undo;
-  $('go').hidden = !n; $('go').textContent = t.go(n); $('go').className = n === 6 ? 'btn' : 'btn line';
+  [$('ct').textContent, $('cd').textContent] = cur ? t.spots[cur] : t.start;
+  $('cacts').hidden = !cur;
+  for (const j in pins) { pins[j].setAttribute('aria-label', t.spots[j][0]); pins[j].classList.toggle('on', fixed.has(j)); }
 
-  $('seasons').setAttribute('aria-label', t.seasonLabel);
-  buttons($('seasons'), t.seasons, i => SEASONS[i] === season, i => setSeason(SEASONS[i]));
-  buttons($('jobs'), JOBS.map(j => t.jobsN[j]), i => on.has(JOBS[i]), i => toggle(JOBS[i]));
+  SERVICES.forEach((s, i) => {
+    const li = $('list').children[i];
+    li.children[0].textContent = t.services[s][0]; li.children[1].textContent = t.services[s][1];
+    li.children[2].textContent = s === 'urgent' ? t.call : t.quote; li.children[2].setAttribute('aria-label', `${li.children[2].textContent}: ${t.services[s][0]}`);
+  });
+
+  buttons($('jobs'), SERVICES.map(s => t.services[s][0]), i => need.has(SERVICES[i]), i => {
+    const s = SERVICES[i];
+    if (need.has(s)) { need.delete(s); Object.keys(SPOTS).filter(j => SPOTS[j] === s && fixed.has(j)).forEach(j => mark(j, false)); } else need.add(s);
+    draw();
+  });
   buttons($('tall'), t.talls, i => i === tall, i => { tall = tall === i ? -1 : i; draw(); });
   buttons($('near'), t.nears, i => i === near, i => { near = near === i ? -1 : i; draw(); });
   $('hydro').hidden = near !== 2;
-  JOBS.forEach(j => {
-    const p = pins[j]; p.setAttribute('aria-label', t.spots[j][0]); p.setAttribute('aria-pressed', on.has(j));
-    p.classList.toggle('on', on.has(j)); p.classList.toggle('gone', on.has(j) && cur !== j);
-  });
-  $('pins').firstChild.classList.toggle('hint', !n);
 
-  const L = JOBS.filter(j => on.has(j)).map(j => t.line[j]);
-  const list = L.length > 1 ? L.slice(0, -1).join(', ') + t.and + L[L.length - 1] : L[0];
-  const w = $('where').value.trim();
-  const m = [t.hi, L.length ? `${t.need} ${list}.` : t.empty, [tall >= 0 && t.tallsM[tall], near >= 0 && t.nearsM[near]].filter(Boolean).join(' '), w && t.at(w), t.bye].filter(Boolean).join('\n');
+  const m = message(t);
   $('msg').textContent = m;
   $('sms').href = 'sms:+12047955700?&body=' + encodeURIComponent(m);
   $('mail').href = `mailto:anuratreecare@gmail.com?subject=${encodeURIComponent(t.subj)}&body=${encodeURIComponent(m)}`;
 
-  const now = winnipeg(), sel = month < 0 ? now.month : month, bad = i => i >= 3 && i <= 6;
-  const loc = lang === 'en' ? 'en-CA' : 'fr-CA';
-  const name = (i, s) => new Intl.DateTimeFormat(loc, { month: s, timeZone: 'UTC' }).format(Date.UTC(2026, i, 15));
-  $('eq').textContent = month < 0 ? t.eToday : t.eMonth(name(sel, 'long'));
-  $('ea').textContent = month < 0 ? (bad(sel) ? t.noT : t.yesT) : (bad(sel) ? t.no : t.yes);
-  const months = [...Array(12).keys()];
-  buttons($('year'), months.map(i => name(i, 'short').replace('.', '')), i => i === sel, i => { month = i; draw(); });
-  months.forEach(i => { const e = $('year').children[i]; e.classList.toggle('no', bad(i)); e.setAttribute('aria-label', `${name(i, 'long')}: ${bad(i) ? t.no : t.yes}`); });
-  $('open').textContent = now.min >= 450 && now.min < 1260 ? t.open : t.shut;
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, +x.value]));
+  const min = p.hour * 60 + p.minute;
+  $('open').textContent = min >= 450 && min < 1260 ? t.open : t.shut;
+  $('eq').textContent = p.month >= 4 && p.month <= 7 ? t.elmN : t.elmY;
 }
 
-function toggle(j) { on.has(j) ? drop(j) : pick(j); }
-function pick(j) { on.add(j); cur = j; scene?.fix(j, true); draw(); }
-function drop(j) { on.delete(j); if (cur === j) cur = null; scene?.fix(j, false); draw(); }
-function setSeason(s) {
-  season = s; document.documentElement.dataset.season = s;
-  document.querySelector('[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--sky');
-  scene?.season(s); draw();
+function mark(j, yes) {
+  yes ? fixed.add(j) : fixed.delete(j);
+  if (yes) cur = j; else if (cur === j) cur = null;
+  yard.fix(j, yes);
 }
 
-const pins = {};
-JOBS.forEach(j => {
+for (const j in SPOTS) {
   const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i>'; b.hidden = true;
-  b.onclick = () => { toggle(j); };
+  b.onclick = () => { need.add(SPOTS[j]); mark(j, true); draw(); };
   $('pins').append(b); pins[j] = b;
-});
-$('next').onclick = () => pick(JOBS.find(j => !on.has(j)));
-$('undo').onclick = () => drop(cur);
+}
+$('undo').onclick = () => {
+  const j = cur, s = SPOTS[j]; mark(j, false);
+  if (![...fixed].some(k => SPOTS[k] === s)) need.delete(s);
+  draw();
+};
 $('where').oninput = draw;
 $('lang').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; draw(); };
-if (location.hash === '#fr') lang = 'fr';
 draw();
 
 try {
   const { makeYard } = await import('./yard.js');
-  scene = makeYard($('yard'), pins);
-  scene.season(season, true);
-  on.forEach(j => scene.fix(j, true));
-  JOBS.forEach(j => { pins[j].hidden = false; });
-} catch (e) { console.warn('3D yard unavailable', e); }
+  yard = makeYard($('yard'), pins);
+  for (const j in pins) pins[j].hidden = false;
+} catch (e) { console.warn('3D yard unavailable', e); $('stage').hidden = document.querySelector('.card').hidden = true; }
