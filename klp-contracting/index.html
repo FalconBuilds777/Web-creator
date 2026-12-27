@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KLP Contracting concept</title>
+<meta name="description" content="Fence repairs, gutter cleaning, exterior painting, yard cleanup, junk removal and small repairs in Winnipeg. Pick your jobs and text Kevin for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 60V14l5-7h10l5 7v46z' fill='%232450cf'/%3E%3Cpath d='M30 60V14l5-7h18l5 7v46z' fill='%23d8965a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/paytone.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<header>
+  <a class="name" href="#top">KLP Contracting</a>
+  <nav><a class="hide" href="#jobs">Services</a><a class="hide" href="#price">Get a price</a><a class="btn blue" href="tel:+12043819025"><span class="hide">204-381-9025</span><span class="only">Call</span></a></nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <picture>
+    <source media="(max-width:760px)" srcset="yard-tall.webp" width="1000" height="1800">
+    <img src="yard.webp" width="2160" height="1116" alt="A backyard fence, part painted blue and part bare cedar, with a ladder up to the eavestrough of the house behind it" fetchpriority="high">
+  </picture>
+  <div class="words">
+    <h1>Fence, gutter and yard work in Winnipeg.</h1>
+    <p>Kevin Peters does repairs, painting and cleanup outside your home. No&nbsp;job is too&nbsp;small.</p>
+    <div class="row"><a class="btn white" href="#jobs">Get a price</a><a class="btn ghost" href="tel:+12043819025">Call 204-381-9025</a></div>
+  </div>
+</section>
+
+<form id="form">
+<section class="jobs" id="jobs">
+  <div class="top">
+    <h2>What needs doing?</h2>
+    <p>Pick one job or a few. You can ask for a price on all of them in one message.</p>
+  </div>
+  <div class="fence" role="group" aria-label="Jobs">
+    <label><input type="checkbox" value="fence"><span><b>Fence repairs</b><i></i></span></label>
+    <label><input type="checkbox" value="gutter"><span><b>Gutter cleaning</b><i></i></span></label>
+    <label><input type="checkbox" value="paint"><span><b>Exterior painting</b><i></i></span></label>
+    <label><input type="checkbox" value="yard"><span><b>Yard cleanup</b><i></i></span></label>
+    <label><input type="checkbox" value="junk"><span><b>Junk removal</b><i></i></span></label>
+    <label><input type="checkbox" value="small"><span><b>Small repairs</b><i></i></span></label>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="ask">
+    <h2>Get a price</h2>
+    <p id="none">Pick a job above, or just describe it here.</p>
+    <div id="qs"></div>
+    <label class="f" for="more">Anything else Kevin should know?</label>
+    <textarea id="more" rows="3" maxlength="400"></textarea>
+    <label class="f" for="area">Your neighbourhood</label>
+    <input id="area" maxlength="60" autocomplete="address-level3">
+  </div>
+  <div class="msg">
+    <h3>Your message to Kevin</h3>
+    <p id="out" aria-live="polite"></p>
+    <a class="btn blue big" id="sms" href="sms:+12043819025">Text it to Kevin</a>
+    <div class="row"><a class="btn line" id="mail" href="mailto:klpcontracting2022@gmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Your phone opens with the message already written. Add a photo or two, then press send.</p>
+  </div>
+</section>
+</form>
+
+<section class="end">
+  <div>
+    <h2>Rather talk it through?</h2>
+    <a class="num" href="tel:+12043819025">204-381-9025</a>
+    <p>Call or text Kevin, or write to <a href="mailto:klpcontracting2022@gmail.com">klpcontracting2022@gmail.com</a>.</p>
+    <p>Pay with cash or cashless.</p>
+  </div>
+</section>
+</main>
+<footer><p>KLP Contracting, Winnipeg, Manitoba</p><p>This page is a website concept made by Falcon Builds. It is not the official site of KLP Contracting.</p></footer>
+<a class="btn blue" id="bar" href="#price" hidden></a>
+<script src="app.js"></script>
+</body>
+</html>
