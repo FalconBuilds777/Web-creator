@@ -186,12 +186,7 @@ export function makeLog(canvas, knob, cb) {
 
   const ground = new T.Mesh(new T.PlaneGeometry(12, 12), new T.ShadowMaterial({ color: '#0c3f45', opacity: .34 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -BASE - .03; ground.receiveShadow = true; S.add(ground);
 
-  // Sawdust
-  const DN = 150, dp = new Float32Array(DN * 3).fill(-9), dv = new Float32Array(DN * 3); let di = 0, dust = 0;
-  const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp, 3));
-  const dm = new T.PointsMaterial({ size: .045, color: '#f6d9a6' }), dots = new T.Points(dg, dm); dots.frustumCulled = false; S.add(dots);
-
-  let cut = L + .02, want = cut, free = 0, spin = 0, spinV = 0, name = '', next = '', stage = 'cut', last = 0, raf = 0, phase = 0, seen = true;
+  let cut = -.12, want = cut, free = 0, spin = 0, spinV = 0, name = '', stage = 'cut', last = 0, raf = 0, phase = 0, seen = true;
   const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const proj = new T.Vector3();
 
@@ -219,24 +214,20 @@ export function makeLog(canvas, knob, cb) {
   function tick(t) {
     raf = 0; const dt = Math.min(.05, (t - last) / 1000); last = t; let busy = false;
     if (Math.abs(want - cut) > .0008) {
-      const old = cut, k = reduce.matches ? 1 : 1 - Math.exp(-dt * (stage === 'cut' ? 14 : 5.5)); cut += (want - cut) * k; if (Math.abs(want - cut) < .002) cut = want;
-      phase += (cut - old) * 34; dust += Math.abs(cut - old) * 90; busy = true;
-      if (stage === 'back' && cut > L - .02) { show(next); stage = 'auto'; want = -.12; }
+      const old = cut, k = reduce.matches ? 1 : 1 - Math.exp(-dt * 14); cut += (want - cut) * k; if (Math.abs(want - cut) < .002) cut = want;
+      phase += (cut - old) * 34; busy = true;
       cb.move((L - cut) / (2 * L));
-    } else if (stage === 'auto') stage = 'cut';
+    }
     if (stage === 'cut' && cut <= -L + .03 && !free) { stage = 'free'; cb.free(true); }
-    if (stage === 'free') { if (free < 1) { free = reduce.matches ? 1 : Math.min(1, free + dt * 1.7); busy = true; if (free === 1 && !reduce.matches && !held) spinV = 1.3; }
+    if (stage === 'free') { if (free < 1) { free = reduce.matches ? 1 : Math.min(1, free + dt * 1.7); busy = true; }
       if (Math.abs(spinV) > .002) { spin += spinV * dt; spinV *= Math.exp(-dt * 1.3); busy = true; } }
-    if (!reduce.matches) while (dust > 1) { dust--; const i = di++ % DN; dp.set([cut + .03, .2 + Math.random() * .5, .5 + Math.random() * .45], i * 3); dv.set([.2 + Math.random() * .7, .3 + Math.random() * .8, .2 + Math.random() * .7], i * 3); }
-    let moving = false; for (let i = 0; i < DN; i++) { const y = dp[i * 3 + 1]; if (y < -5 || (y <= -BASE && dv[i * 3 + 1] === 0)) continue; moving = true; dv[i * 3 + 1] -= 5 * dt; for (let k = 0; k < 3; k++) dp[i * 3 + k] += dv[i * 3 + k] * dt; if (dp[i * 3 + 1] < -BASE) { dp[i * 3 + 1] = -BASE; dv.fill(0, i * 3, i * 3 + 3); } }
-    if (moving) dg.attributes.position.needsUpdate = true;
-    draw(); if (busy || moving) raf = requestAnimationFrame(tick);
+    draw(); if (busy) raf = requestAnimationFrame(tick);
   }
 
   // Pull anywhere on the log to saw; once the piece is out, the same pull turns it.
   let held = null;
   const perPx = () => { const a = new T.Vector3(-1, 0, .8).project(cam).x, b = new T.Vector3(1, 0, .8).project(cam).x; return 2 / ((b - a) * .5 * canvas.clientWidth); };
-  const down = e => { if (e.button) return; held = { x: e.clientX, want: cut, id: e.pointerId }; e.currentTarget.setPointerCapture(e.pointerId); spinV = 0; if (stage === 'auto' || stage === 'back') { if (stage === 'back') show(next); stage = 'cut'; } want = cut; };
+  const down = e => { if (e.button) return; held = { x: e.clientX, want: cut, id: e.pointerId }; e.currentTarget.setPointerCapture(e.pointerId); spinV = 0; want = cut; };
   const move = e => { if (!held || held.id !== e.pointerId) return; const d = e.clientX - held.x;
     if (stage === 'free') { spin += d * .011; spinV = d * .3; held.x = e.clientX; } else want = Math.max(-L, Math.min(L + .02, held.want + d * perPx())); wake(); };
   const up = () => { if (held && stage === 'cut' && want < -L + .4) want = -L; held = null; wake(); };
@@ -248,9 +239,9 @@ export function makeLog(canvas, knob, cb) {
     R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h;
     const az = .56, el = .36, half = Math.tan(cam.fov * Math.PI / 360), d = Math.max(1.5 / (half * cam.aspect), 1.36 / half) + .7;
     cam.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d); cam.lookAt(.02, .12, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    dm.size = .045; draw();
+    draw();
   }
-  function wood(k) { const w = WOODS[k]; u.uPale.value.set(w.pale); u.uDark.value.set(w.dark); u.uHeart.value.set(w.heart); u.uStreak.value = w.streak; u.uRings.value = w.rings; u.uBark0.value.set(w.bark[0]); u.uBark1.value.set(w.bark[1]); u.uStyle.value = w.style; dm.color.set(w.pale); wake(); }
+  function wood(k) { const w = WOODS[k]; u.uPale.value.set(w.pale); u.uDark.value.set(w.dark); u.uHeart.value.set(w.heart); u.uStreak.value = w.streak; u.uRings.value = w.rings; u.uBark0.value.set(w.bark[0]); u.uBark1.value.set(w.bark[1]); u.uStyle.value = w.style; wake(); }
   function words(s) {
     const c = tc.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 1250, 430); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     let f = 230; do { c.font = `700 ${f}px Rowdies, sans-serif`; f -= 6; } while (c.measureText(s).width > 1060 && f > 40); c.fillText(s, 625, 222); text.needsUpdate = true; wake();
@@ -259,8 +250,7 @@ export function makeLog(canvas, knob, cb) {
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(canvas);
   return {
     wood, words,
-    piece(n, first) { next = n; free = 0; spin = spinV = 0; cb.free(false); if (first) { show(n); cut = L + .02; stage = 'auto'; want = -.12; } else { stage = 'back'; want = L + .02; } wake(); },
-    all() { if (stage === 'back') show(next); stage = 'cut'; want = -L; wake(); },
-    set(v) { cut = want = v; stage = 'cut'; draw(); },
+    piece(n) { show(n); wake(); },
+    back() { free = 0; spin = spinV = 0; stage = 'cut'; cut = want = -.12; cb.free(false); cb.move((L - cut) / (2 * L)); wake(); },
   };
 }

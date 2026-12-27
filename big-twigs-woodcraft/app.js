@@ -1,75 +1,70 @@
 import { WOODS } from './wood.js';
 const $ = id => document.getElementById(id);
 const PIECES = {
-  truck: { tab: 'Toy', h: 'a truck', go: 'Ask Mark for a toy', ask: 'a wooden toy' },
-  sign: { tab: 'Sign', h: 'a sign', go: 'Ask Mark for a sign', ask: 'a sign' },
-  board: { tab: 'Board', h: 'a board', go: 'Ask Mark for a cutting board', ask: 'a cutting board' },
-  bench: { tab: 'Bench', h: 'a bench', go: 'Ask Mark for a bench', ask: 'a bench' },
-  bowl: { tab: 'Bowl', h: 'a bowl', go: 'Ask Mark for a bowl', ask: 'a bowl' },
+  truck: { tab: 'Toy', opt: 'A toy', ask: 'a wooden toy' },
+  sign: { tab: 'Sign', opt: 'A sign', ask: 'a wooden sign' },
+  bench: { tab: 'Bench', opt: 'Furniture', ask: 'a piece of furniture' },
+  board: { tab: 'Board', opt: 'A cutting board', ask: 'a cutting board' },
+  bowl: { tab: 'Bowl', opt: 'A household item', ask: 'a household item' },
+  other: { opt: 'Something else', ask: 'a custom piece' },
 };
-const NOW = new Date().getFullYear();
-let piece = 'truck', wood = 'maple', other = false, picked = false, ago = NOW - 2000, useYear = false, log = null, rings = null;
+const SHOWN = Object.keys(PIECES).filter(k => k !== 'other');
+let view = 'bench', wood = 'maple', log = null;
 
-function slice(k) { // a little log end for each wood button
+function slice(k) { // a small log end for each wood
   const w = WOODS[k], c = document.createElement('canvas'), n = 102; c.width = c.height = n; const x = c.getContext('2d'); x.translate(51, 51);
   const ring = (r, f, s) => { x.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * 6.2832, q = r * (1 + .035 * Math.sin(a * 2 + 1) + .02 * Math.sin(a * 3)); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.stroke(); } };
   ring(47, w.bark[k === 'birch' ? 0 : 1]); if (k === 'birch') { x.lineWidth = 2; ring(47, 0, w.bark[1]); } ring(40, w.pale); ring(20, w.heart); x.lineWidth = 2.6; const g = { ash: 9, maple: 7, oak: 6, birch: 5.4 }[k]; for (let r = 4; r < 39; r += g) ring(r, 0, w.dark);
   if (w.streak) { x.globalAlpha = .7; ring(6, '#c2452f'); }
   return c;
 }
-function group(el, keys, label, is, on) {
-  el.replaceChildren(...keys.map(k => { const b = document.createElement('button'); b.type = 'button'; b.append(...[].concat(label(k))); b.onclick = () => on(k); b.dataset.k = k; return b; }));
-  return () => { for (const b of el.children) b.setAttribute('aria-pressed', is(b.dataset.k)); };
+const make = (tag, text, props) => Object.assign(document.createElement(tag), { textContent: text }, props);
+const inText = k => WOODS[k].name.replace(/^(Paper|Bur|Green)/, w => w.toLowerCase());
+
+$('what').append(...Object.entries(PIECES).map(([k, p]) => new Option(p.opt, k)));
+$('woodsel').append(new Option('Mark can choose', ''), ...Object.entries(WOODS).map(([k, w]) => new Option(w.name, k)));
+for (const k of SHOWN) { const b = make('button', PIECES[k].tab, { type: 'button', onclick: () => { view = k; log?.piece(k); draw(); } }); b.dataset.k = k; $('pieces').append(b); }
+for (const k in WOODS) {
+  const b = make('button', '', { type: 'button', onclick: () => setWood(k) }), t = make('span', WOODS[k].note); t.prepend(make('b', WOODS[k].name)); b.append(slice(k), t); b.dataset.k = k; $('woods').append(b);
 }
-const setPiece = k => { other = false; picked = true; if (k !== piece || !log) { piece = k; log?.piece(k); } draw(); };
-const paint = [
-  group($('pieces'), Object.keys(PIECES), k => PIECES[k].tab, k => k === piece, setPiece),
-  group($('pieces2'), [...Object.keys(PIECES), 'other'], k => k === 'other' ? 'Other' : PIECES[k].tab, k => other ? k === 'other' : k === piece, k => { if (k === 'other') { other = true; draw(); } else setPiece(k); }),
-  group($('woods'), Object.keys(WOODS), k => [slice(k), WOODS[k].name.split(' ').pop().replace(/^./, c => c.toUpperCase())], k => k === wood, k => { wood = k; log?.wood(k); rings?.wood(k); draw(); }),
-];
-for (const b of $('woods').children) b.setAttribute('aria-label', WOODS[b.dataset.k].name);
+function setWood(k) { wood = k; $('woodsel').value = k; log?.wood(k); draw(); }
 
 const val = id => $(id).value.trim().replace(/[.\s]+$/, '');
 function draw() {
-  paint.forEach(f => f());
-  const p = PIECES[piece], y = NOW - ago;
-  $('what').textContent = p.h; $('go').textContent = p.go; $('signbox').hidden = piece !== 'sign';
-  const says = val('signtext');
-  const lines = ['Hi Mark,', other ? 'I have something in mind and wanted to ask if you could make it.' : `I’d like to ask about ${p.ask}${piece === 'sign' && says ? ` that says “${says}”` : ''}, in ${WOODS[wood].name.replace(/^(Paper|Bur|Green)/, w => w.toLowerCase())} if you have it.`];
-  const d = [val('big') && `Size: ${val('big')}`, val('who') && `For: ${val('who')}`, val('when') && `When: ${val('when')}`, useYear && `A year that matters: ${y}`].filter(Boolean);
-  if (d.length) lines.push(d.join('\n'));
-  lines.push('Is that something you could make?');
-  const m = lines.join('\n\n'); $('msg').textContent = m;
-  $('mail').href = `mailto:bigtwigswc@gmail.com?subject=${encodeURIComponent(other ? 'A custom piece' : p.ask.replace(/^a /, '').replace(/^./, c => c.toUpperCase()))}&body=${encodeURIComponent(m.replace(/\n/g, '\r\n'))}`;
-  $('year').textContent = y; $('ago').textContent = ago === 0 ? 'The newest ring, right under the bark.' : `${ago} ring${ago > 1 ? 's' : ''} in from the bark.`;
-  $('use').textContent = useYear ? `${y} is in your note` : `Add ${y} to my note`; $('use').setAttribute('aria-pressed', useYear);
-  $('newer').disabled = ago === 0;
+  for (const b of $('pieces').children) b.setAttribute('aria-pressed', b.dataset.k === view);
+  for (const b of $('woods').children) b.setAttribute('aria-pressed', b.dataset.k === wood);
+  $('usewood').textContent = `Ask for a price in ${WOODS[wood].name.split(' ').pop().toLowerCase()}`;
+  const what = $('what').value, w = $('woodsel').value, p = PIECES[what];
+  $('signbox').hidden = what !== 'sign'; $('ideabox').hidden = !['other', 'bench', 'bowl', 'truck'].includes(what);
+  $('idea').placeholder = { truck: 'A train for a three-year-old', bench: 'A bench for my hallway', bowl: 'A bowl for the kitchen table' }[what] || 'A frame for an old photo';
+  const row = (label, v) => v && `${label}: ${v}`;
+  const d = [what === 'sign' ? row('It should say', val('signtext')) : what !== 'board' && row('What I have in mind', val('idea')), row('Size', val('big')), row('Wood', w ? inText(w) : 'your choice'), row('For', val('who')), row('Needed by', val('when'))].filter(Boolean);
+  const m = ['Hi Mark,', `Could you give me a price for ${p.ask}?`, d.join('\n'), 'Thank you!'].join('\n\n');
+  $('msg').textContent = m;
+  $('mail').href = `mailto:bigtwigswc@gmail.com?subject=${encodeURIComponent('Price for ' + p.ask)}&body=${encodeURIComponent(m.replace(/\n/g, '\r\n'))}`;
 }
-const step = d => { ago = Math.max(0, Math.min(rings?.last ?? 80, ago + d)); rings?.set(ago); draw(); };
-$('older').onclick = () => step(1); $('newer').onclick = () => step(-1);
-$('use').onclick = () => { useYear = !useYear; draw(); };
-for (const id of ['big', 'who', 'when']) $(id).oninput = draw;
-$('signtext').oninput = () => { log?.words($('signtext').value); draw(); };
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('msg')); $('copy').textContent = 'Selected, now copy'; } setTimeout(() => { $('copy').textContent = 'Copy it'; }, 2200); };
+for (const id of ['signtext', 'idea', 'big', 'who', 'when']) $(id).oninput = draw;
+$('what').onchange = draw;
+$('woodsel').onchange = () => { if ($('woodsel').value) setWood($('woodsel').value); else draw(); };
+for (const a of document.querySelectorAll('[data-ask]')) a.addEventListener('click', () => { $('what').value = a.dataset.ask; if (SHOWN.includes(a.dataset.ask)) { view = a.dataset.ask; log?.piece(view); } draw(); });
+$('usewood').onclick = () => { $('what').value = view; $('woodsel').value = wood; draw(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('msg')); $('copy').textContent = 'Selected, now copy'; } setTimeout(() => { $('copy').textContent = 'Copy the text'; }, 2200); };
 draw();
 
-try {
-  const { makeLog } = await import('./log.js');
-  await document.fonts.load('700 40px Rowdies').catch(() => {});
-  const hint = $('hint');
-  log = makeLog($('gl'), $('knob'), {
-    move(v) { $('knob').setAttribute('aria-valuenow', Math.round(Math.max(0, Math.min(1, v)) * 100)); },
-    free(on) {
-      hint.replaceChildren();
-      if (!on) { hint.textContent = 'Pull the saw to the left.'; return; }
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Put it back in the log'; b.onclick = () => log.piece(piece); hint.append('Turn it around. ', b);
-    },
-  });
-  log.wood(wood); log.words($('signtext').value); log.piece(piece, true);
-  if (new URLSearchParams(location.search).has('t')) window.btLog = log;
-} catch (e) { console.warn('3D log unavailable', e); document.body.classList.add('nogl'); }
-try {
-  const { makeRings } = await import('./rings.js');
-  rings = makeRings($('rings'), $('pin'), 84, a => { ago = a; draw(); });
-  rings.wood(wood); rings.set(ago);
-} catch (e) { console.warn('Rings unavailable', e); document.querySelector('.slice').hidden = true; }
+// The phone bar steps aside once the form itself is on screen.
+new IntersectionObserver(e => document.querySelector('.bar').classList.toggle('off', e[0].isIntersecting), { rootMargin: '0px 0px -25% 0px' }).observe($('ask'));
+
+// The 3D view loads only when someone scrolls near it.
+new IntersectionObserver(async (e, io) => {
+  if (!e.some(x => x.isIntersecting)) return; io.disconnect();
+  try {
+    const { makeLog } = await import('./log.js');
+    await document.fonts.load('700 40px Rowdies').catch(() => {});
+    const hint = $('hint'), cut = 'Pull the saw left to see the whole piece.'; hint.textContent = cut;
+    const l = makeLog($('gl'), $('knob'), {
+      move(v) { $('knob').setAttribute('aria-valuenow', Math.round(Math.max(0, Math.min(1, v)) * 100)); },
+      free(on) { if (on) hint.replaceChildren('Drag to turn it. ', make('button', 'Show the log again', { type: 'button', onclick: () => l.back() })); else hint.textContent = cut; },
+    });
+    log = l; l.wood(wood); l.words('The Lake'); l.piece(view);
+  } catch (err) { console.warn('3D view unavailable', err); document.body.classList.add('nogl'); }
+}, { rootMargin: '500px' }).observe($('wood'));

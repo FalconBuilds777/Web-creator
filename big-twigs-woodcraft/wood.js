@@ -1,10 +1,10 @@
 // Solid wood: every surface is coloured by where it sits inside the log, so the
 // rings on the cut face run straight on into the finished piece.
 export const WOODS = {
-  maple: { name: 'Manitoba maple', pale: '#eec488', dark: '#b87438', heart: '#d99a58', streak: 1, rings: 13, bark: ['#a28a72', '#3d2e26'], style: 0 },
-  birch: { name: 'Paper birch', pale: '#f6dcb0', dark: '#cf9a5e', heart: '#dca068', streak: 0, rings: 17, bark: ['#f6f1e6', '#3b2f2b'], style: 1 },
-  oak: { name: 'Bur oak', pale: '#dcb27a', dark: '#82502a', heart: '#b17c45', streak: 0, rings: 15, bark: ['#8f8780', '#2f2723'], style: 2 },
-  ash: { name: 'Green ash', pale: '#f0d9b2', dark: '#a87440', heart: '#cfa06a', streak: 0, rings: 10, bark: ['#ada291', '#473d34'], style: 3 },
+  maple: { name: 'Manitoba maple', note: 'Pale and warm, often with red streaks.', pale: '#eec488', dark: '#b87438', heart: '#d99a58', streak: 1, rings: 13, bark: ['#a28a72', '#3d2e26'], style: 0 },
+  birch: { name: 'Paper birch', note: 'Light and even, with a quiet grain.', pale: '#f6dcb0', dark: '#cf9a5e', heart: '#dca068', streak: 0, rings: 17, bark: ['#f6f1e6', '#3b2f2b'], style: 1 },
+  oak: { name: 'Bur oak', note: 'Brown and strong, with a bold grain.', pale: '#dcb27a', dark: '#82502a', heart: '#b17c45', streak: 0, rings: 15, bark: ['#8f8780', '#2f2723'], style: 2 },
+  ash: { name: 'Green ash', note: 'Light, with wide open grain lines.', pale: '#f0d9b2', dark: '#a87440', heart: '#cfa06a', streak: 0, rings: 10, bark: ['#ada291', '#473d34'], style: 3 },
 };
 
 export const NOISE = `
