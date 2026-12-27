@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diversity Hair Studio concept</title>
+<meta name="description" content="Hair salon at 3-741 St. Mary’s Road in St. Vital, Winnipeg, for curly and Afro-textured hair and the latest trends. Ask for an appointment by email or phone.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe3d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23bfe3d3'/%3E%3Cpath d='M20 8c16 8-8 16 0 24s-8 14 2 24M34 8c16 8-8 16 0 24s-8 14 2 24M48 8c14 8-8 16 0 24s-8 14 0 24' fill='none' stroke='%2335132e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/madimi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Diversity Hair Studio</a>
+    <nav><a class="wide" href="#book">Book</a><a class="wide" href="#visit">Find us</a><a class="btn dark" href="tel:+12042542900"><span class="wide">204-254-2900</span><span class="slim">Call</span></a></nav>
+  </header>
+  <div class="split">
+    <div class="words">
+      <h1>A St. Vital salon for every kind of hair.</h1>
+      <p class="lead">From curly and Afro-textured hair to the latest trends, at 3-741 St. Mary’s Road.</p>
+      <a class="btn copper" id="go" href="#book">Book a visit</a>
+    </div>
+    <fieldset class="locks">
+      <legend>Which is closest to yours?</legend>
+      <label><input type="radio" name="lock" value="Straight"><img src="straight.webp" width="456" height="1190" alt=""><span>Straight</span></label>
+      <label><input type="radio" name="lock" value="Wavy"><img src="wavy.webp" width="456" height="1190" alt=""><span>Wavy</span></label>
+      <label><input type="radio" name="lock" value="Curly"><img src="curly.webp" width="456" height="1190" alt=""><span>Curly</span></label>
+      <label><input type="radio" name="lock" value="Coily"><img src="coily.webp" width="456" height="1190" alt=""><span>Coily</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <form class="in" id="form">
+    <div class="ask">
+      <h2>Ask for an appointment</h2>
+      <p class="say">Answer what you can. We’ll put it in one message for the salon.</p>
+      <fieldset><legend>Your hair</legend><div class="row" id="hair"></div></fieldset>
+      <fieldset><legend>How long is it now?</legend><div class="row" id="long"></div></fieldset>
+      <fieldset><legend>What would you like?</legend><div class="row" id="what"></div></fieldset>
+      <fieldset><legend>Who usually does your hair?</legend><div class="row" id="who"></div></fieldset>
+      <div class="two">
+        <label class="f">Days that suit you<input id="days" type="text" placeholder="Thursday evening, or Saturday" autocomplete="off"></label>
+        <label class="f">Your name<input id="name" type="text" autocomplete="name"></label>
+        <label class="f full">Your phone number<input id="phone" type="tel" autocomplete="tel"></label>
+        <label class="f full">Anything they should know?<textarea id="more" rows="2" placeholder="Past colour, allergies, a style you have in mind"></textarea></label>
+      </div>
+    </div>
+    <div class="note">
+      <h3>Your message</h3>
+      <p id="msg"></p>
+      <a class="btn copper" id="mail">Email the salon</a>
+      <div class="pair"><a class="btn line" href="tel:+12042542900">Call 204-254-2900</a><button class="btn line" id="copy" type="button">Copy it</button></div>
+      <p class="small">Your visit is booked once your stylist confirms the time and price.</p>
+    </div>
+  </form>
+</section>
+
+<section class="visit" id="visit">
+  <div class="in">
+    <div>
+      <h2>3-741 St. Mary’s Road</h2>
+      <p class="say">Old St. Vital, Winnipeg, R2M 3N5</p>
+      <div class="pair"><a class="btn copper" href="https://www.google.com/maps/search/?api=1&amp;query=Diversity+Hair+Studio+741+St+Marys+Rd+Winnipeg" target="_blank" rel="noopener">Directions</a><a class="btn pale" href="tel:+12042542900">204-254-2900</a></div>
+    </div>
+    <dl>
+      <div><dt>Booking</dt><dd>Each stylist here rents their own chair and takes their own bookings. If you already have a stylist, contact them directly.</dd></div>
+      <div><dt>Products we carry</dt><dd>Schwarzkopf Igora Royal and Vibrance, REF Hair Care, Keratin Complex, Hempz and Redken.</dd></div>
+      <div><dt>Keep in touch</dt><dd><a href="mailto:diversity.hair@gmail.com">diversity.hair@gmail.com</a><br><a href="https://www.facebook.com/diversity.hair.studio.1" target="_blank" rel="noopener">Facebook</a></dd></div>
+    </dl>
+  </div>
+  <p class="fine">Website idea by Falcon Builds, made from public listings. The salon hasn’t confirmed these details yet. The hair is drawn by computer.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
