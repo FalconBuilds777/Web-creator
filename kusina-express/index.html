@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kusina Express concept</title>
+<meta name="description" content="Filipino food at 1020 McPhillips Street, Winnipeg. See plates and family trays with prices, send a tray order, or call 204-228-4470.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfe5ae">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23cfe5ae'/%3E%3Cpath d='M8 56 56 8' stroke='%23b98a45' stroke-width='5' stroke-linecap='round'/%3E%3Cg fill='%23b5300f'%3E%3Ccircle cx='23' cy='41' r='9'/%3E%3Ccircle cx='34' cy='30' r='9'/%3E%3Ccircle cx='45' cy='19' r='9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="name" href="#top">Kusina Express</a>
+    <nav><a href="#plates">Plates</a><a href="#trays">Trays</a><a href="#visit">Hours</a></nav>
+    <a class="btn red" href="tel:+12042284470"><span class="long">204-228-4470</span><span class="short">Call</span></a>
+  </div>
+  <div class="words">
+    <h1>Pancit by the tray, pork BBQ by the stick</h1>
+    <p>Filipino home cooking on McPhillips Street. Pick up a plate for lunch or enough trays for the whole family.</p>
+    <div class="row"><a class="btn red" href="#trays">Order trays</a><a class="btn ring" href="#plates">See plates</a></div>
+    <a class="open" id="status" href="#visit">Hours and directions</a>
+  </div>
+  <img src="food.webp" srcset="food-small.webp 900w, food.webp 1800w" sizes="(min-width:1000px) 57vw, 108vw" width="1800" height="1530" alt="A foil tray of pancit with carrots, green beans and pork, beside three pork barbecue skewers and a stack of spring rolls">
+</header>
+
+<main>
+<section class="plates" id="plates">
+  <div class="in">
+    <h2>Plates for one</h2>
+    <ul id="plate-list"></ul>
+    <div class="ask">
+      <h3>Ask about these</h3>
+      <p>Chicken inasal, pork sisig, kare-kare, beef tapa, tocino, longanisa, fried bangus and fried chicken. <a href="tel:+12042284470">Call 204-228-4470</a> to hear what’s cooking today and the price.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trays" id="trays">
+  <form class="in" id="form">
+    <div class="list">
+      <h2>Trays to share</h2>
+      <p class="lead">A full tray serves 3 to 4 people. Rice isn’t included.</p>
+      <ul id="tray-list"></ul>
+      <a class="btn red bar" id="bar" href="#order" hidden></a>
+    </div>
+    <div class="order" id="order">
+      <h3>Your tray order</h3>
+      <div aria-live="polite">
+        <p id="empty">Add a tray and it shows up here with the total.</p>
+        <ul id="lines"></ul>
+        <p class="total" id="total" hidden></p>
+        <p id="feeds" hidden></p>
+      </div>
+      <label>Pickup day<select id="day"></select></label>
+      <label>Pickup time<select id="time"></select></label>
+      <label>Your name<input id="who" type="text" autocomplete="name"></label>
+      <label>Your phone number<input id="phone" type="tel" autocomplete="tel"></label>
+      <button class="btn red" type="submit">Email this order</button>
+      <button class="btn ring light" type="button" id="copy">Copy it</button>
+      <p class="small" id="hint" role="status">This opens your email app with the order written out. It’s confirmed once the kitchen replies. Need it today? <a href="tel:+12042284470">Call instead</a>.</p>
+    </div>
+  </form>
+  <p class="in note">Prices were on the restaurant’s Uber Eats and SkipTheDishes pages on December 27, 2026, before tax. Prices at the counter may be different. Palabok and Malabon are made with seafood and kare-kare with peanuts, so mention any allergy when you order.</p>
+</section>
+</main>
+
+<footer class="visit" id="visit">
+  <div class="in">
+    <div>
+      <h2>Come pick it up</h2>
+      <p class="big">1020 McPhillips Street, unit C<br>Winnipeg, Manitoba R2X 2K5</p>
+      <p>There are a couple of tables inside if you’d like to eat here.</p>
+      <div class="row"><a class="btn pale" href="https://www.google.com/maps/search/?api=1&amp;query=Kusina+Express+1020+McPhillips+St+Winnipeg" target="_blank" rel="noopener">Get directions</a><a class="btn ring light" href="tel:+12042284470">Call 204-228-4470</a></div>
+    </div>
+    <div>
+      <dl><div><dt>Wednesday to Sunday</dt><dd>9 am to 6 pm</dd></div><div><dt>Monday and Tuesday</dt><dd>Closed</dd></div></dl>
+      <p>Holiday hours may be different, so call first.</p>
+      <p>Rated 4.8 out of 5 from 81 ratings on Uber Eats, December 2026.</p>
+      <p class="links"><a href="https://www.ubereats.com/ca/store/kusina-express/SmS9Wz1cQIK14ceRamIdVw" target="_blank" rel="noopener">Delivery on Uber Eats</a><a href="https://www.facebook.com/kusinaexpresswpg/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/kusina.express/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <p class="fine">Website idea by Falcon Builds, made from public listings. The restaurant hasn’t confirmed the menu, prices or hours yet. The food picture is drawn by computer.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
