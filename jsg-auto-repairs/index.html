@@ -2,84 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>JSG Auto Repairs concept</title>
-<meta name="description" content="Auto repair at 200 Salter St, Winnipeg. Pick the noise your car is making and see where it may come from.">
+<title>JSG Auto Repairs, 200 Salter St, Winnipeg (concept)</title>
+<meta name="description" content="Auto repair at 200 Salter St, Winnipeg: brakes, exhaust, oil changes, diagnostics and bodywork. Ask for a price or call (204) 421-0019.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3b40">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffb224'/%3E%3Cpath d='M12 32h7l5-15 8 31 8-24 4 8h8' fill='none' stroke='%230b3b40' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffb224'/%3E%3Cpath d='M38 14v24q0 11-11 11-8 0-11-7' fill='none' stroke='%230b3b40' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
 
-<main>
-<section class="stage" id="noise" aria-label="Find the noise">
+<div class="hero">
   <header>
     <strong class="name">JSG Auto Repairs</strong>
+    <nav aria-label="Page"><a href="#price">Services</a><a href="#visit">Hours and address</a></nav>
     <a class="btn small" href="tel:+12044210019"><span class="long">(204) 421-0019</span><span class="short">Call</span></a>
   </header>
   <div class="intro">
-    <h1>What noise is your car making?</h1>
-    <p>Tap the one that sounds like it. We’ll show you where it usually comes from.</p>
+    <h1>Car repair on Salter Street, Winnipeg</h1>
+    <p>Brakes, exhaust, oil changes, fault finding and bodywork, for cars and trucks of any make.</p>
+    <div class="row"><a class="btn" href="#price">Ask for a price</a><a class="btn line" href="tel:+12044210019">Call the shop</a></div>
   </div>
-  <div class="view">
-    <div class="word" id="word" aria-hidden="true"></div>
-    <canvas id="car" role="img" aria-label="A yellow hatchback you can turn by dragging. It goes see-through when you pick a noise."></canvas>
-    <p class="hint" id="hint">Drag to turn it. Tap it to honk.</p>
-  </div>
-  <div class="panel">
-    <div class="tiles" id="tiles" role="group" aria-label="Noises"></div>
-    <div class="card" id="card" aria-live="polite"></div>
-  </div>
+  <img src="car.webp" width="1606" height="825" alt="" fetchpriority="high">
+  <ul class="facts">
+    <li><b>4.9 out of 5</b>More than 1,100 Google reviews</li>
+    <li><b id="now">Monday to Saturday</b><span id="now2">Closed Sunday</span></li>
+    <li><b>200 Salter St</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=JSG+Auto+Repairs+200+Salter+St+Winnipeg" target="_blank" rel="noopener">Get directions</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="price" id="price">
+  <div class="top"><h2>What does your car need?</h2>
+  <p>Choose the work and send it to the shop to ask for a price.</p></div>
+  <form id="form">
+    <fieldset class="jobs"><legend class="sr">Services</legend><div id="jobs"></div></fieldset>
+    <div class="ask">
+      <h3>Your request</h3>
+      <fieldset id="signs" hidden><legend>What do you notice?</legend><div class="chips" id="sign"></div></fieldset>
+      <p class="warn" id="warn" role="status" hidden>If the brakes grind or feel weak, don’t drive the car. Call the shop first.</p>
+      <label>Your car<input id="ride" maxlength="50" autocomplete="off" placeholder="2015 Honda Civic"></label>
+      <fieldset><legend>When would you like to come in?</legend><div class="chips" id="when"></div></fieldset>
+      <p class="msg" id="msg" aria-label="Your message"></p>
+      <div class="row"><a class="btn" id="text">Text this to JSG</a><a class="btn line" href="tel:+12044210019">Call instead</a></div>
+      <button type="button" class="copy" id="copy">Copy the message</button>
+    </div>
+  </form>
 </section>
 
 <section class="rated">
-  <h2><em>4.9 out of 5</em> from more than 1,100 Google reviews.</h2>
+  <h2><em>4.9 out of 5</em> from more than 1,100 Google reviews</h2>
   <div>
     <blockquote>“Excellent service at the best price in all of Winnipeg!”<cite>A Google review</cite></blockquote>
-    <p>Reviewers keep coming back to the same things: honest advice, fair prices, and people who explain the repair clearly.</p>
+    <p>Reviewers often mention honest advice, fair prices, and people who explain the repair clearly. JSG has been fixing cars in Winnipeg since 2019.</p>
   </div>
-</section>
-
-<section class="work">
-  <div><h2>What we fix</h2>
-  <p>Cars and trucks of any make, in Winnipeg since 2019.</p></div>
-  <ul id="work">
-    <li><button data-n="squeal"><b>Brakes</b><span>Show me on the car</span></button></li>
-    <li><button data-n="roar"><b>Exhaust</b><span>Show me on the car</span></button></li>
-    <li><button data-n="hum"><b>Wheel hubs</b><span>Show me on the car</span></button></li>
-    <li><b>Oil changes</b></li>
-    <li><b>Tire rotation</b></li>
-    <li><b>Finding the fault</b></li>
-    <li><b>Air conditioning</b></li>
-    <li><b>Tune-ups and fuel injection</b></li>
-    <li><b>Dents, collision and paint</b></li>
-  </ul>
 </section>
 
 <section class="visit" id="visit">
   <div class="where">
     <h2>200 Salter St</h2>
     <p>Winnipeg, MB R2W 4K2</p>
-    <p class="now" id="now"></p>
     <div class="row">
       <a class="btn" href="tel:+12044210019">Call (204) 421-0019</a>
       <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=JSG+Auto+Repairs+200+Salter+St+Winnipeg" target="_blank" rel="noopener">Get directions</a>
     </div>
+    <p class="more">Booking ahead is a good idea. The entrance is wheelchair accessible, and you can pay by card or by tap.</p>
   </div>
   <div class="hours">
     <table><caption>Opening hours</caption><tbody id="hours"></tbody></table>
-    <p>Holiday hours can differ, so call first. Booking ahead is a good idea. The entrance is wheelchair accessible, and you can pay by card or by tap.</p>
+    <p>Holiday hours can differ, so call first.</p>
   </div>
 </section>
 </main>
 
-<footer>This page is a design concept by Falcon Builds. It is not run by JSG Auto Repairs. The noises are made by your browser, and the causes are common ones, not a diagnosis.</footer>
-
-<nav class="bar" aria-label="Contact"><a class="btn" href="tel:+12044210019">Call JSG</a><a class="btn line" id="bartext" href="sms:+12044210019">Text JSG</a></nav>
-
-<script type="module" src="app.js"></script>
+<footer>This page is a design concept by Falcon Builds. It is not run by JSG Auto Repairs.</footer>
+<nav class="bar" aria-label="Contact"><a class="btn" href="tel:+12044210019">Call</a><a class="btn line" href="#price">Ask for a price</a></nav>
+<script src="app.js"></script>
 </body>
 </html>
