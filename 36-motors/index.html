@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>36 Motors concept</title>
+<meta name="description" content="Car repair at 36 St Mary's Rd, Winnipeg. Drive your car home across a small planet, read its VIN and check if an import is old enough for Canada.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c2c3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffb68a'/%3E%3Ccircle cx='32' cy='50' r='30' fill='%231f5fd0'/%3E%3Cpath d='M14 31v-7l9-2 6-8h13l8 8 4 2v7z' fill='%23d81e5b'/%3E%3Ccircle cx='23' cy='31' r='5' fill='%230c2c3d'/%3E%3Ccircle cx='45' cy='31' r='5' fill='%230c2c3d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" aria-label="Drive it home">
+  <div class="stage" id="stage">
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <button id="car" aria-label="Honk"></button>
+    <p class="km" id="km" aria-hidden="true"></p>
+  </div>
+  <header>
+    <strong class="name">36 Motors</strong>
+    <a class="btn small" href="tel:+12045053636"><span class="long">(204) 505-3636</span><span class="short">Call</span></a>
+  </header>
+  <div class="intro">
+    <h1>Drive it home to Winnipeg.</h1>
+    <p>Where was your car built? Pick a country and watch it make the trip to 36 Motors on St Mary’s Road.</p>
+  </div>
+  <div class="lot" id="lot" role="group" aria-label="Where your car was built"></div>
+</section>
+
+<section class="desk" id="desk">
+  <div class="tip" aria-live="polite">
+    <h2 id="tiph"></h2>
+    <p id="tipp"></p>
+    <div id="tipcar" aria-hidden="true"></div>
+  </div>
+  <form id="form">
+    <h2><label for="vin">Got the VIN? Read it here.</label></h2>
+    <p>It’s on your registration, and usually low on the windshield by the driver. A Japanese frame number works too.</p>
+    <div class="field"><input id="vin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="17 letters and numbers"><button class="btn">Read it</button></div>
+    <p class="try">Examples: <button type="button" data-v="BNR32-000000">Japanese frame number</button> <button type="button" data-v="YV1LS55A3X1000000">Swedish VIN</button></p>
+    <div id="out" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="age">
+  <div>
+    <h2>Can you bring it in yet?</h2>
+    <p>Once a car is 15 years old, Canada’s safety rules for new cars no longer apply when you import it. Age counts from the month it was made, not the model year.</p>
+  </div>
+  <div class="calc">
+    <div class="picks">
+      <label>Month made<select id="mo"></select></label>
+      <label>Year made<select id="yr"></select></label>
+    </div>
+    <div class="years" id="years" aria-hidden="true"></div>
+    <p class="ans" id="ans" aria-live="polite"></p>
+    <p class="fine">Cars bought in the US or Mexico can have another route. The border also wants proof of age, and Manitoba decides separately what can be registered. Check both before you pay. <a href="https://tc.canada.ca/en/road-transportation/importing-vehicle/importing-older-vehicles-canada" target="_blank" rel="noopener">Read the rule at Transport Canada</a></p>
+  </div>
+</section>
+
+<section class="stars">
+  <p class="big">5.0</p>
+  <div><h2>That’s the average from 44 Google reviews.</h2>
+  <p>Some of those reviews mention help with an imported car. Rating seen on December 24, 2026.</p></div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>36 St&nbsp;Mary’s&nbsp;Rd</h2>
+    <p>Winnipeg, Manitoba. Easy to remember: the number is the name.</p>
+  </div>
+  <div class="row">
+    <a class="btn" href="tel:+12045053636">Call (204) 505-3636</a>
+    <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=36+Motors+36+St+Marys+Rd+Winnipeg" target="_blank" rel="noopener">Get directions</a>
+    <p>Call for today’s hours.</p>
+  </div>
+</section>
+</main>
+<footer>This page is a design concept by Falcon Builds. It is not run by 36 Motors. Distances are straight lines. The VIN reader is a guide and works on your device: nothing is sent unless you press the text button.</footer>
+<nav class="bar" aria-label="Contact"><a class="btn" href="tel:+12045053636">Call 36 Motors</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=36+Motors+36+St+Marys+Rd+Winnipeg" target="_blank" rel="noopener">Directions</a></nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>
