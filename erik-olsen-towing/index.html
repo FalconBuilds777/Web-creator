@@ -13,62 +13,50 @@
 </head>
 <body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
+<header>
+  <a class="name" href="#top">Erik Olsen Towing <span>&amp; Hauling</span></a>
+  <a class="btn" href="tel:+12047715888">Call</a>
+</header>
 <main>
 <section class="hero" id="top">
-  <canvas id="road" aria-hidden="true"></canvas>
-  <header>
-    <a class="name" href="#top">Erik Olsen Towing <span>&amp; Hauling</span></a>
-    <a class="btn" href="tel:+12047715888">Call</a>
-  </header>
-  <div class="say" aria-live="polite">
-    <h1 id="h">What needs moving?</h1>
-    <p id="sub">Tap it and watch it load.</p>
-  </div>
-  <div class="panel" id="panel">
-    <div id="pick" class="loads" role="group" aria-label="What needs moving?"></div>
-    <div id="drive" hidden>
-      <div class="bar">
-        <div class="roads" id="roads" role="group" aria-label="Which way?"></div>
-        <button type="button" class="plain" id="back">Change load</button>
-      </div>
-      <div class="track">
-        <input type="range" id="km" min="0" max="750" value="0" step="1" aria-label="Distance from Winnipeg">
-        <div id="towns"></div>
-      </div>
-      <a class="btn wide" href="#ask" id="go">Ask Erik to move it</a>
-    </div>
+  <canvas id="day" role="img" aria-label="Drawing of a flat deck truck carrying a car out of Winnipeg"></canvas>
+  <div class="say">
+    <h1>Flat deck towing and hauling in Winnipeg</h1>
+    <p>Vehicles, construction supplies and pipe. Around the city, rural Manitoba, and long distance across the province.</p>
+    <div class="acts"><a class="btn hot" href="tel:+12047715888">Call 204-771-5888</a><a class="btn" href="#price">Ask for a price</a></div>
   </div>
 </section>
 
-<section class="ask" id="ask">
-  <div class="in">
-    <h2>Fill in the blanks and send it to Erik.</h2>
-    <form id="f" autocomplete="on">
-      <p>Hi Erik. I need <select id="what" aria-label="What needs moving"></select>
-      <span class="g">moved from <input id="from" aria-label="Where it is now" placeholder="where it is now" maxlength="90"></span>
-      <span class="g">to <input id="to" aria-label="Where it is going" placeholder="where it’s going" maxlength="90" list="places">.</span>
-      <span id="rollWrap"><select id="roll" aria-label="Does it roll?"><option>It rolls and steers.</option><option>It won’t roll.</option><option>I’m not sure if it rolls.</option></select></span>
-      <span id="longWrap" hidden>The longest piece is <span class="g"><input id="long" class="short" aria-label="Longest piece" placeholder="how long" maxlength="20">.</span></span>
-      I need it <span class="g"><select id="when" aria-label="When"><option>as soon as you can</option><option>this week</option><option>sometime this month</option></select>.</span>
-      <span class="g">My name is <input id="who" class="short" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="50">.</span></p>
-      <datalist id="places"></datalist>
-    </form>
-    <button type="button" class="plain" id="here">Stuck on the road? Add my location</button>
-    <p class="note" id="hereNote" role="status"></p>
-    <div class="acts"><a class="btn hot" id="sms">Text it</a><a class="btn" id="mail">Email it</a></div>
-    <p class="note">It opens in your own app. Nothing is sent until you press send.</p>
-  </div>
+<section class="price" id="price">
+  <form class="in" id="f">
+    <h2>Ask for a price</h2>
+    <fieldset><legend>What needs moving?</legend><div class="loads" id="loads"></div></fieldset>
+    <div class="grid">
+      <div><label for="from">Where is it now?</label><input id="from" name="from" autocomplete="street-address" maxlength="90"><button type="button" class="plain" id="here">Use my location</button><p id="note" role="status"></p></div>
+      <div><label for="to">Where is it going?</label><input id="to" name="to" maxlength="90"></div>
+      <div id="rollBox" hidden><label for="roll">Does it roll?</label><select id="roll" name="roll"><option value="">Choose one</option><option value="It rolls and steers.">It rolls and steers</option><option value="It won’t roll.">It won’t roll</option><option value="I’m not sure if it rolls.">Not sure</option></select></div>
+      <div id="sizeBox" hidden><label for="size">What is it, and how long or heavy?</label><input id="size" name="size" maxlength="120"></div>
+      <div><label for="when">When?</label><select id="when" name="when"><option value="">Choose one</option><option value="as soon as you can">As soon as possible</option><option>this week</option><option>this month</option></select></div>
+      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="50"></div>
+    </div>
+    <div class="send">
+      <h3>Your message to Erik</h3>
+      <p id="msg"></p>
+      <div class="acts"><a class="btn hot" id="sms">Text it to Erik</a><button type="button" class="btn" id="copy">Copy it</button></div>
+      <p class="small">Texting opens your own messages app. Nothing is sent until you press send.</p>
+      <p class="small" id="copied" role="status"></p>
+    </div>
+  </form>
 </section>
 
 <section class="call" id="call">
   <div class="in">
-    <h2>Rather talk?</h2>
+    <h2>Or just call Erik</h2>
     <a class="big" href="tel:+12047715888">204-771-5888</a>
-    <p class="mailto"><a href="mailto:erikolsentowing@outlook.com">erikolsentowing@outlook.com</a></p>
-    <p class="does">All types of vehicles, construction supplies and pipe, on a flat deck. Winnipeg and rural Manitoba, with long distance trips across the province.</p>
-    <canvas id="end" aria-hidden="true"></canvas>
-    <footer>Website concept by Falcon Builds. Business details come from a public Manitoba government directory. The truck and loads are drawings, not Erik’s own equipment. Distances are approximate, from central Winnipeg.</footer>
+    <p>Winnipeg and rural Manitoba, with long distance trips across the province.</p>
   </div>
+  <canvas id="dusk" aria-hidden="true"></canvas>
+  <footer>Website concept by Falcon Builds. Business details come from a public Manitoba government directory. The truck and loads are drawings, not Erik’s own equipment.</footer>
 </section>
 </main>
 <script type="module" src="app.js"></script>

@@ -50,47 +50,20 @@ export const LOADS = [
     p(0, -88, 172); p(-16, -82, 166); p(-32, -86, 162); } }
 ];
 
-export const D = { rear: -205, front: 8, top: -50, slide: 112, pivot: -182 };
-const ANG = Math.asin(44 / (D.slide + D.pivot - D.rear)); // steep enough for the tail to reach the road
-
-// Point on the deck, u = distance from its tail, h = height above it. k = 0 level, 1 on the ground.
-export function onDeck(u, k, h = 0) {
-  const a = ANG * k, x = D.rear - D.slide * k + u - D.pivot, y = -h;
-  return [D.pivot + x * Math.cos(a) + y * Math.sin(a), D.top - x * Math.sin(a) + y * Math.cos(a), -a];
-}
-const path = (u, k) => u >= 0 ? onDeck(u, k) : [onDeck(0, k)[0] + u, 0];
-
-export function truck(c, o) {
-  const { k, a, lights, load, u, straps, drop, winch, beacon = 0 } = o;
+// The truck, parked or rolling, with a strapped load on its deck. Origin is the ground under the front of the deck.
+export function truck(c, { load, lights }) {
   if (lights) { const g = c.createLinearGradient(136, 0, 330, 0); g.addColorStop(0, 'rgba(255,236,150,.75)'); g.addColorStop(1, 'rgba(255,236,150,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(136, -58); c.lineTo(330, -88); c.lineTo(330, 4); c.lineTo(136, -46); c.fill(); }
   // frame
   box(c, -186, -40, 300, 11, 3, C.dark); box(c, -52, -36, 56, 20, 4, C.steel); box(c, -52, -28, 56, 4, 0, '#9f99d4');
   // deck
-  c.save(); const [px, py, ang] = onDeck(0, k); c.translate(px, py); c.rotate(ang);
-  const L = D.front - D.rear;
-  shape(c, `M0 0L${L} 0L${L} 9L16 9Z`, C.ink); box(c, 2, 1.5, L - 4, 2.6, 1, C.orange);
-  box(c, L - 6, -44, 6, 46, 2, C.ink); box(c, L - 18, -9, 13, 9, 3, C.steel);
+  c.save(); c.translate(-205, -50);
+  shape(c, 'M0 0L213 0L213 9L16 9Z', C.ink); box(c, 2, 1.5, 209, 2.6, 1, C.orange); box(c, 207, -44, 6, 46, 2, C.ink); box(c, 195, -9, 13, 9, 3, C.steel);
   for (let i = 0; i < 6; i++) box(c, 34 + i * 28, 6, 5, 4, 1, '#ffd45e');
+  // load and straps
+  c.save(); c.translate(load.rest, 0); load.draw(c, 0); c.restore();
+  const at = load.wb ? [load.rest - 1, load.rest + load.wb] : [load.rest - 50, load.rest + 46], h = load.wb ? 25 : 49, w = load.wb ? 17 : 13;
+  for (const s of at) line(c, [[s - w, 0], [s - w * .5, -h], [s + w * .5, -h], [s + w, 0]], 4, C.orange);
   c.restore();
-  // load
-  if (load) {
-    if (load.wb) {
-      const [x1, y1] = path(u, k), [x2, y2] = path(u + load.wb, k);
-      if (winch) { const w = onDeck(L - 14, k, 5), f = Math.atan2(y2 - y1, x2 - x1); line(c, [w, [x2 + 26 * Math.cos(f) + 14 * Math.sin(f), y2 + 26 * Math.sin(f) - 14 * Math.cos(f)]], 2, C.dark); }
-      c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y2 - y1, x2 - x1)); load.draw(c, u / 13);
-      c.restore();
-    } else {
-      const [x, y] = onDeck(load.rest, 0); c.save(); c.translate(x, y - drop); c.globalAlpha = Math.min(1, (130 - drop) / 12 + .02); load.draw(c);
-      if (drop > .5) { line(c, [[-56, -48], [0, -92], [56, -48]], 2.5, C.dark); const f = c.createLinearGradient(0, -92, 0, -190); f.addColorStop(0, C.dark); f.addColorStop(1, 'rgba(25,20,63,0)'); line(c, [[0, -92], [0, -190]], 2.5, f); c.strokeStyle = C.orange; c.lineWidth = 5; c.beginPath(); c.arc(0, -90, 7, 0, 7); c.stroke(); }
-      c.restore();
-    }
-    if (straps > 0) {
-      const at = load.wb ? [load.rest - 1, load.rest + load.wb] : [load.rest - 50, load.rest + 46], hgt = load.wb ? 25 : 49, half = load.wb ? 17 : 13;
-      at.forEach((s, i) => { const n = Math.min(1, straps * 2 - i * .6); if (n <= 0) return;
-        const h = (i === 0 && load.id === 'tractor' ? 58 : i === 0 && load.id === 'sled' ? 34 : hgt) * n, w = half + (h > 50 ? 12 : 0);
-        line(c, [onDeck(s - w, k), onDeck(s - w * .5, k, h), onDeck(s + w * .5, k, h), onDeck(s + w, k)], 4, C.orange); });
-    }
-  }
   // cab
   box(c, 12, -138, 6, 100, 3, C.steel); box(c, 10, -90, 10, 34, 3, '#9f99d4');
   shape(c, 'M22-32L22-116Q22-126 32-126L70-126Q80-126 85-116L97-83L130-77Q141-75 142-62L143-32Z', C.orange);
@@ -99,10 +72,9 @@ export function truck(c, o) {
   // driver
   c.fillStyle = '#b9764c'; c.beginPath(); c.arc(56, -95, 8.5, 0, 7); c.fill(); shape(c, 'M43-83Q44-88 56-88Q67-88 69-83Z', C.ink); shape(c, 'M47-98Q48-107 56-107Q64-107 65-100L74-99L74-97L47-97Z', C.ink);
   line(c, [[30, -80], [30, -40]], 1.8, C.deep); line(c, [[88, -80], [84, -40]], 1.8, C.deep); box(c, 34, -72, 12, 3.6, 1.8, C.dark);
-  box(c, 34, -133, 34, 7, 3.5, beacon ? '#fff3a8' : '#ffc83d');
-  if (beacon) { const g = c.createRadialGradient(51, -130, 2, 51, -130, 60); g.addColorStop(0, `rgba(255,214,80,${.6 * beacon})`); g.addColorStop(1, 'rgba(255,214,80,0)'); c.fillStyle = g; c.fillRect(-10, -190, 122, 120); }
+  box(c, 34, -133, 34, 7, 3.5, '#ffc83d');
   box(c, 133, -60, 9, 13, 3, '#ffe27a'); box(c, 122, -36, 27, 12, 4, C.steel); line(c, [[104, -68], [124, -64]], 3, C.deep);
   c.fillStyle = C.dark; c.beginPath(); c.arc(100, -20, 25, Math.PI, 0); c.fill();
   // wheels
-  for (const x of [-156, -110, 100]) wheel(c, x, -20, 20, a);
+  for (const x of [-156, -110, 100]) wheel(c, x, -20, 20, 0);
 }
