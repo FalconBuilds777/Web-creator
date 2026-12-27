@@ -95,15 +95,6 @@ export function saw() {
   g.run(0); g.body = body; return shadows(g);
 }
 
-export function bag() {
-  const g = new T.Group(), paper = mat('#f3cf8c', .9);
-  g.add(box(.44, .6, .24, .06, paper));
-  g.add(box(.46, .05, .1, .02, mat('#d9a95a', .9), 0, .32, 0));
-  g.add(box(.36, .3, .02, .01, mat('#fffaf0', .8), 0, -.02, .118));
-  for (const [x, r, h] of [[-.07, .45, .17], [0, 0, .24], [.07, -.45, .17]]) { const b = cyl(.004, h, mat('#3f9428', .8), x, -.1 + h / 2, .135, .02); b.rotation.z = r; g.add(b); }
-  return shadows(g);
-}
-
 // Flowers are three instanced parts that share one set of matrices.
 export function flowerParts() {
   const stem = new T.CylinderGeometry(.012, .016, .62, 6); stem.translate(0, .31, 0);
@@ -126,7 +117,7 @@ export function shrubGeometry(rand) {
     const px = x + n.x * r * (.86 + rand() * .16), py = Math.max(.03, y + n.y * r * (.86 + rand() * .16)), pz = z + n.z * r * (.86 + rand() * .16);
     v.set(n.x + rand() - .5, n.y + rand() * .8 - .1, n.z + rand() - .5).normalize();
     q.setFromUnitVectors(up, v); m.compose(new T.Vector3(px, py, pz), q, new T.Vector3(.09, .09, .11 + rand() * .06));
-    const b = pos.length / 3; c.setHSL(.29 + rand() * .06 - py * .04, .62, .12 + py * .2 + rand() * .07);
+    const b = pos.length / 3; c.setHSL(.29 + rand() * .06 - py * .04, .62, .2 + py * .26 + rand() * .09);
     for (const p of [[0, 0, 0], [.5, .16, .45], [-.5, .16, .45], [0, 0, 1]]) { v.set(...p).applyMatrix4(m); pos.push(v.x, v.y, v.z); nor.push(n.x, n.y + .35, n.z); col.push(c.r, c.g, c.b); }
     idx.push(b, b + 1, b + 3, b, b + 3, b + 2);
   }

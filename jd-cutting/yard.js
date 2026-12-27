@@ -1,9 +1,10 @@
-// The lawn: about 60,000 blades whose height and lean are read from a small map that the mower writes to.
+// A small lawn that shows each ticked job done. Blade height and lean come from a map the mower writes to.
 import * as T from './lib/three.min.js';
-import * as kit from './kit.js';
+import * as kit from './kit.js?v=2';
 
 let seed = 1957; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const R = 18, TILT = .93, SUN = new T.Vector3(-.62, .74, -.42).normalize();
+const R = 18, TILT = .86, SUN = new T.Vector3(-.62, .74, -.42).normalize();
+const PATCH = { x: 1.25, z: 2.0, r: .85 };
 const clamp = T.MathUtils.clamp, lerp = T.MathUtils.lerp;
 
 export function makeYard(canvas, { still }) {
@@ -34,8 +35,8 @@ export function makeYard(canvas, { still }) {
     brush(x, z, r, k => { if (H[k] > .3) n++; H[k] = 0; growing[k] = 0; dir[k * 4] = a; dir[k * 4 + 1] = b; dir[k * 4 + 2] = 0; });
     dirty = true; return n;
   }
-  function sow(x, z, r) { brush(x, z, r, k => { if (H[k] < .98 && rand() < .16) growing[k] = 1; }); anyGrow = true; }
-  function growAll() { for (let k = 0; k < H.length; k++) if (H[k] < .99) growing[k] = 1; anyGrow = true; }
+  function growAll(area) { for (let k = 0; k < H.length; k++) if (H[k] < .99 && area(-W / 2 + (k % nx + .5) / R, -D / 2 + (Math.floor(k / nx) + .5) / R)) growing[k] = 1; anyGrow = true; }
+  function bare(on) { const p = PATCH; brush(p.x, p.z, p.r + .2, k => { const x = -W / 2 + (k % nx + .5) / R - p.x, z = -D / 2 + (Math.floor(k / nx) + .5) / R - p.z, a = Math.atan2(z, x); if (Math.hypot(x, z) > p.r * (.86 + .12 * Math.sin(a * 3) + .07 * Math.sin(a * 7))) return; growing[k] = on ? 0 : 1; if (on) { H[k] = 0; dir[k * 4 + 2] = 0; dir[k * 4 + 3] = 0; } else dir[k * 4 + 3] = 255; }); anyGrow = dirty = true; }
   function growStep(dt) {
     if (!anyGrow) return; anyGrow = false; dirty = true;
     for (let k = 0; k < H.length; k++) if (growing[k]) { H[k] = Math.min(1, H[k] + dt * (.55 + (k * 7919 % 97) / 97)); if (H[k] < 1) anyGrow = true; else growing[k] = 0; dir[k * 4 + 2] = H[k] * 255; }
@@ -52,7 +53,7 @@ export function makeYard(canvas, { still }) {
       attribute vec4 iPos;varying vec3 vG;${common}`)
       .replace('#include <beginnormal_vertex>', `
       vec2 g=iPos.xy;vec4 c=cutAt(g);vec2 d=(c.rg-.502)*2.02;float rnd=fract(iPos.w*17.3),y=position.y;
-      float h=mix(.1,.56,c.b)*(.72+.56*iPos.w);
+      float h=mix(.1,.56,c.b)*(.72+.56*iPos.w)*smoothstep(.3,.8,c.a);
       float gust=sin(g.x*.8+g.y*.5+uTime*1.3)*.5+sin(g.x*2.1-g.y*1.3+uTime*2.3)*.22;
       vec2 lean=mix(d*.85,vec2(cos(iPos.z*3.),sin(iPos.z*3.))*.34+vec2(.32,.12)*gust+vec2(.12,.05),c.b);
       vec3 objectNormal=normalize(vec3(cos(iPos.z*5.)*.35,1.,sin(iPos.z*5.)*.35+.12));`)
@@ -83,21 +84,21 @@ export function makeYard(canvas, { still }) {
       varying vec2 vP;${common}`).replace('#include <color_fragment>', `
       vec4 c=cutAt(vP);vec2 d=(c.rg-.502)*2.02;float n=fract(sin(dot(floor(vP*vec2(46.,30.)),vec2(12.99,78.23)))*43758.5);
       float sh=1.-.55*smoothstep(.1,.9,max(cutAt(vP+uSun*.5).b,cutAt(vP+uSun).b*.8));
-      diffuseColor.rgb=mix(mown(d)*(.5+.4*n)*sh,vec3(.012,.06,.01),smoothstep(.1,.6,c.b));`);
+      diffuseColor.rgb=mix(mown(d)*(.5+.4*n)*sh,vec3(.012,.06,.01),smoothstep(.1,.6,c.b));diffuseColor.rgb=mix(vec3(.20,.085,.035)*(.75+.4*n),diffuseColor.rgb,smoothstep(.35,.75,c.a));`);
   };
   const soil = new T.Mesh(new T.PlaneGeometry(1, 1), soilMat); soil.rotation.x = -Math.PI / 2; soil.receiveShadow = true; scene.add(soil);
 
   // ---- things
-  const tr = kit.tractor(), mo = kit.mower(), sa = kit.saw(), bg = kit.bag(); scene.add(tr, mo, sa, bg); sa.visible = bg.visible = false;
-  const rides = { tractor: tr, mower: mo }; for (const v of [tr, mo]) { v.scale.setScalar(1.3); v.deck *= 1.3; v.radius *= 1.3; Object.assign(v, { x: 0, z: 0, a: 0, v: 0 }); }
+  const tr = kit.tractor(), mo = kit.mower(), sa = kit.saw(); scene.add(tr, mo, sa); sa.visible = false;
+  for (const v of [tr, mo]) { v.scale.setScalar(1.3); v.deck *= 1.3; v.radius *= 1.3; Object.assign(v, { x: 0, z: 0, a: 0, v: 0 }); }
 
-  const MAXF = 170, MAXS = 14, dummy = new T.Object3D(), col = new T.Color();
+  const MAXF = 60, MAXS = 4, dummy = new T.Object3D(), col = new T.Color();
   const PETALS = ['#ff5f9e', '#ffffff', '#ff7a3d', '#8d63ff', '#ffd23f', '#ff3f5e'];
   const [stemG, petalG, midG] = kit.flowerParts();
   const fl = [[stemG, new T.MeshStandardMaterial({ color: '#3b9427', roughness: .8 })], [petalG, new T.MeshStandardMaterial({ roughness: .6 })], [midG, new T.MeshStandardMaterial({ color: '#ffb81f', roughness: .8 })]]
     .map(([g, m]) => { const i = new T.InstancedMesh(g, m, MAXF); i.castShadow = true; i.frustumCulled = false; scene.add(i); return i; });
   for (let i = 0; i < MAXF; i++) fl[1].setColorAt(i, col.set('#fff'));
-  const shrubMat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  const shrubMat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide, emissive: '#143a0c' });
   const shrubG = kit.shrubGeometry(rand), sh = new T.InstancedMesh(shrubG, shrubMat, MAXS); sh.castShadow = true; sh.frustumCulled = false; scene.add(sh);
   const flowers = Array.from({ length: MAXF }, () => ({ on: 0, s: 0, v: 0 })), shrubs = Array.from({ length: MAXS }, () => ({ on: 0, s: 0, v: 0 })); let fi = 0, si = 0;
   const plant = (list, i, x, z, big, c) => Object.assign(list[i], { on: 1, x, z, s: 0, v: 0, big, a: rand() * 6.28, tx: (rand() - .5) * .3, c });
@@ -129,186 +130,74 @@ export function makeYard(canvas, { still }) {
     const mid = log.parts.length / 2 - .5; log.parts.forEach((q, i) => q.to = (i - mid) * .1);
     return true;
   }
-  const toLog = (x, z) => { const c = Math.cos(log.a), s = Math.sin(log.a), dx = x - log.x, dz = z - log.z; return [dx * c - dz * s, dx * s + dz * c]; };
-
-  // bits that fly: clippings, petals, sawdust, seed
+  // bits that fly: clippings and sawdust
   const MAXB = 420, bits = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshLambertMaterial({ side: T.DoubleSide }), MAXB); bits.frustumCulled = false; bits.castShadow = true; scene.add(bits);
   const bit = Array.from({ length: MAXB }, () => ({ life: 0 })); let bi = 0;
   for (let i = 0; i < MAXB; i++) bits.setColorAt(i, col.set('#fff'));
   function fling(x, y, z, vx, vy, vz, color, w, l) { if (still) return; bits.setColorAt(bi, col.set(color)); bits.instanceColor.needsUpdate = true; Object.assign(bit[bi], { life: 1.1, x, y, z, vx, vy, vz, w, l, r: rand() * 6, q: rand() * 14 - 7 }); bi = (bi + 1) % MAXB; }
   const burst = (n, x, y, z, colors, w, l, p = 1.6) => { for (let i = 0; i < n; i++) { const a = rand() * 6.28, s = rand() * p; fling(x, y, z, Math.cos(a) * s, 1 + rand() * 2.4, Math.sin(a) * s, colors[i % colors.length], w, l); } };
 
-  // leaves of a tree outside the frame: they only cast shade
-  const shadeG = new T.Group(); scene.add(shadeG);
-  { const n = 230, m = new T.InstancedMesh(new T.CircleGeometry(.2, 7), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide }), n); m.castShadow = true; m.frustumCulled = false;
-    for (let i = 0; i < n; i++) { const a = rand() * 6.28, r = Math.sqrt(rand()) * 2.5; dummy.position.set(Math.cos(a) * r, rand() * .6, Math.sin(a) * r); dummy.rotation.set(-Math.PI / 2 + rand() - .5, 0, rand() * 6); dummy.scale.set(.7 + rand() * .7, 1 + rand() * .8, 1); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); } shadeG.add(m); }
-
   // ---- view
-  let vw = 0, vh = 0, S = 1, wide = false;
-  const ray = new T.Raycaster(), floor = new T.Plane(new T.Vector3(0, 1, 0), 0), ndc = new T.Vector2();
-  const ground = (nx, ny) => { ray.setFromCamera(ndc.set(nx, ny), cam); const p = new T.Vector3(); return ray.ray.intersectPlane(floor, p) || p; };
-  function size(force) {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    if (!force && w === vw && Math.abs(h - vh) < 2) return;
-    const fresh = force || w !== vw || Math.abs(h - vh) > 120; vw = w; vh = h; wide = w / h > 1.05;
-    gl.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 2 : 1.6)); gl.setSize(w, h, false); cam.aspect = w / h;
-    const span = wide ? 8.4 : Math.max(8.4, 6.7 / cam.aspect), dist = span / 2 / Math.tan(cam.fov * Math.PI / 360);
-    cam.position.set(0, Math.sin(TILT) * dist, Math.cos(TILT) * dist); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    if (fresh) layout();
+  let vw = 0, vh = 0;
+  function size() {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h || w === vw && h === vh) return; vw = w; vh = h;
+    gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(w, h, false); cam.aspect = w / h;
+    const dist = 8.5 / cam.aspect / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, Math.sin(TILT) * dist, Math.cos(TILT) * dist); cam.lookAt(0, 0, .05); cam.updateProjectionMatrix();
   }
-  function layout() {
-    const a = ground(-1, 1), b = ground(1, 1), c = ground(-1, -1), x0 = a.x - .5, x1 = b.x + .5, zt = a.z - .5, zb = c.z + .8;
-    const gx = Math.max(-x0, x1) * 2, gz = Math.max(-zt, zb) * 2; makeMap(gx, gz); soil.scale.set(gx * 1.3, gz * 1.3, 1);
-    const area = (x1 - x0 + c.x * -2 + 1) / 2 * (zb - zt), N = Math.min(vw < 700 ? 62000 : 105000, Math.round(area * 620)), arr = new Float32Array(N * 4);
-    for (let i = 0; i < N; i++) { const k = Math.sqrt(rand()), z = lerp(zt, zb, rand()), half = lerp(x1, -c.x + .5, (z - zt) / (zb - zt)); arr.set([(rand() * 2 - 1) * half, z, rand() * 6.283, rand()], i * 4); }
-    blade.setAttribute('iPos', new T.InstancedBufferAttribute(arr, 4)); blade.instanceCount = N;
-    const e = Math.max(gx, gz) / 2 + 1, sc = sun.shadow.camera; sc.left = sc.bottom = -e; sc.right = sc.top = e; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix(); sun.position.copy(SUN).multiplyScalar(18);
-    const p = ground(wide ? 1 : 1, wide ? .85 : .62); shadeG.position.set(p.x, 0, p.z).addScaledVector(SUN, 6);
-    // the initials are placed on screen, then mown on the ground
-    const L = ground(wide ? -.12 : -.86, 0), Q = ground(wide ? .8 : .86, 0); S = (Q.x - L.x) / 7.3;
-    const mid = ground(0, wide ? .24 : .1); origin = { x: L.x + S / 2, z: mid.z - 1.7 * S };
-    const lg = ground(wide ? -.5 : -.42, wide ? -.24 : -.44); log.x = lg.x; log.z = lg.z; log.a = .32; logGroup.position.set(log.x, 0, log.z); logGroup.rotation.y = log.a; setLog([[-1.35, 1.35]]);
-    park = ground(wide ? .72 : .5, wide ? -.42 : -.42);
-    startIntro();
-  }
+  const GX = 11.5, GZ = 9.5; makeMap(GX, GZ); soil.scale.set(GX * 1.3, GZ * 1.3, 1);
+  { const N = 56000, a = new Float32Array(N * 4); for (let i = 0; i < N; i++) a.set([(rand() - .5) * GX, (rand() - .5) * GZ, rand() * 6.283, rand()], i * 4); blade.setAttribute('iPos', new T.InstancedBufferAttribute(a, 4)); blade.instanceCount = N; }
+  { const c = sun.shadow.camera; c.left = c.bottom = -7; c.right = c.top = 7; c.near = 1; c.far = 40; c.updateProjectionMatrix(); sun.position.copy(SUN).multiplyScalar(18); }
 
-  // ---- opening: tractor mows J and D, the push mower mows the two dots
-  let origin, park, intro = null;
-  const J = [[0, 2.45], [.08, 2.95], [.6, 3.35], [1.16, 2.98], [1.25, 2.4], [1.25, 1.2], [1.25, 0]];
-  const DD = [[3.5, 0], [4.4, .1], [5.2, .72], [5.45, 1.7], [5.2, 2.68], [4.4, 3.27], [3.55, 3.35], [3.5, 2.6], [3.5, 1.3], [3.5, .1]];
-  const at = p => new T.Vector3(origin.x + p[0] * S, 0, origin.z + p[1] * S);
-  const curve = l => new T.CatmullRomCurve3(l, false, 'centripetal');
-  function startIntro() {
-    flowers.concat(shrubs).forEach(f => { f.on = 0; f.s = 0; });
-    const j = J.map(at), d = DD.map(at), P = new T.Vector3(park.x, 0, park.z);
-    const legs = [[curve(j), 1], [curve([j.at(-1), at([1.8, -.75]), at([2.9, -.7]), d[0]]), 0], [curve(d), 1], [curve([d.at(-1), at([3.8, -.8]), at([5.1, -.7]), at([6.5, .3]), at([6.7, 1.8]), at([6.2, 3.4]).lerp(P, .35), P]), 0]].map(([c, cut]) => ({ c, cut, len: c.getLength() }));
-    const d1 = at([2.38, 3.4]), d2 = at([6.4, 3.4]);
-    intro = { legs, s: 0, total: legs.reduce((a, l) => a + l.len, 0), d1, d2, dots: 0, last: null };
-    Object.assign(mo, { x: d1.x, z: d1.z, a: 1.5, v: 0 }); Object.assign(tr, { x: j[0].x, z: j[0].z, a: 0 });
-    if (still) finishIntro();
-  }
-  function introTo(s) {
-    let rest = s; const r = S * .5;
-    for (const l of intro.legs) { if (rest <= l.len) { const u = clamp(rest / l.len, 0, 1), p = l.c.getPointAt(u), t = l.c.getTangentAt(u); return { p, t, cut: l.cut, r }; } rest -= l.len; }
-    const l = intro.legs.at(-1); return { p: l.c.getPointAt(1), t: l.c.getTangentAt(1), cut: 0, r };
-  }
-  function introStep(ds) {
-    const end = Math.min(intro.total, intro.s + ds); let k;
-    while (intro.s < end) { intro.s = Math.min(end, intro.s + .07); k = introTo(intro.s); if (k.cut) { const n = mow(k.p.x, k.p.z, k.r, k.t.x, k.t.z); clip(tr, n, k.t.x, k.t.z); } }
-    if (k) { tr.v = 4; tr.x = k.p.x; tr.z = k.p.z; const a = Math.atan2(k.t.x, k.t.z); tr.st = clamp(turnTo(tr.a, a) * 6, -.5, .5); tr.a = a; }
-    const u = intro.s / intro.total;
-    if (intro.dots === 0 && u > .06) { mow(intro.d1.x, intro.d1.z, S * .4, 1, 0); intro.dots = 1; }
-    if (u > .2) { const m = clamp((u - .2) / .4, 0, 1), e = m * m * (3 - 2 * m); mo.x = lerp(intro.d1.x, intro.d2.x, e); mo.z = intro.d1.z + Math.sin(e * Math.PI) * .75 * S; mo.a = Math.atan2(1, Math.cos(e * Math.PI) * .9); mo.v = m < 1 ? 2 : 0; if (m === 1 && intro.dots === 1) { mow(intro.d2.x, intro.d2.z, S * .4, 1, 0); intro.dots = 2; }
-      const q = clamp((u - .64) / .26, 0, 1), f = q * q * (3 - 2 * q); if (q) { const c = curve([intro.d2, at([6.75, 2.4]), at([6.6, .6]), at([5.9, -.8])]), g = c.getPointAt(f), t = c.getTangentAt(f); mo.x = g.x; mo.z = g.z; mo.a += turnTo(mo.a, Math.atan2(t.x, t.z)) * .25; mo.v = q < 1 ? 2 : 0; } }
-    if (intro.s >= intro.total) { intro = null; tr.v = mo.v = 0; }
-  }
-  function finishIntro() { while (intro) introStep(1); }
-
-  // ---- driving and planting
-  let tool = 'tractor', target = null, keys = {}, lastPlant = null, acc = 0; const ptr = { x: 0, z: 0, on: false }, hand = { x: 0, z: 0, y: 2, a: 0, busy: 0 };
-  const turnTo = (a, b) => { let d = (b - a) % 6.28318; if (d > Math.PI) d -= 6.28318; if (d < -Math.PI) d += 6.28318; return d; };
-  function clip(v, n, dx, dz) {
-    if (!n) return; acc += n * .16;
-    while (acc > 1) { acc--; const s = v === tr ? -1 : (rand() < .5 ? 1 : -1), sp = 1 + rand() * 2.2; fling(v.x + -dz * s * v.deck, .14, v.z + dx * s * v.deck, -dz * s * sp - dx * rand(), 1 + rand() * 1.9, dx * s * sp - dz * rand(), ['#8fd334', '#5fae1f', '#b6e55a', '#3f8a1a'][Math.floor(rand() * 4)], .025, .13); }
-  }
-  function drive(v, dt) {
-    const k = keys, turn = (k.ArrowLeft ? 1 : 0) - (k.ArrowRight ? 1 : 0), go = (k.ArrowUp ? 1 : 0) - (k.ArrowDown ? .6 : 0); let want = 0; v.st = lerp(v.st || 0, 0, dt * 6);
-    if (turn || go) { v.a += turn * dt * 2.6; want = go * v.speed * .7; v.st = turn * .5; target = null; }
-    else if (target) {
-      const dx = target.x - v.x, dz = target.z - v.z, dist = Math.hypot(dx, dz);
-      if (dist < .14) { if (!ptr.on) target = null; }
-      else { const d = turnTo(v.a, Math.atan2(dx, dz)), m = v.turn * dt * (dist < .5 ? 1.6 : 1); v.a += clamp(d, -m, m); v.st = clamp(d, -.5, .5); want = Math.min(v.speed, dist * 5) * Math.max(.12, Math.cos(clamp(d, -1.5, 1.5))); }
-    }
-    v.v = lerp(v.v, want, 1 - Math.exp(-dt * 9)); if (Math.abs(v.v) < .02) return;
-    const dx = Math.sin(v.a), dz = Math.cos(v.a), steps = Math.ceil(Math.abs(v.v * dt) / .06);
-    for (let i = 0; i < steps; i++) {
-      v.x += dx * v.v * dt / steps; v.z += dz * v.v * dt / steps;
-      const [lx, lz] = toLog(v.x, v.z), nxl = clamp(lx, -log.len / 2 - .1, log.len / 2 + .1), dd = Math.hypot(lx - nxl, lz), min = LR + v.radius * .8;
-      if (dd < min) { const f = (min - dd) / (dd || 1), c = Math.cos(log.a), s = Math.sin(log.a), px = (lx - nxl) * f, pz = (dd ? lz : 1) * f; v.x += px * c + pz * s; v.z += -px * s + pz * c; }
-      for (const b of shrubs) if (b.on) { const ex = v.x - b.x, ez = v.z - b.z, e = Math.hypot(ex, ez) || 1, r = v.radius * .8 + .42; if (e < r) { v.x += ex / e * (r - e); v.z += ez / e * (r - e); } }
-      const n = mow(v.x, v.z, v.deck, dx, dz); clip(v, n, dx, dz); 
-      for (const f of flowers) if (f.on && Math.hypot(f.x - v.x, f.z - v.z) < v.deck) { f.on = 0; burst(6, f.x, .4, f.z, ['#ff5f9e', '#fff', '#ffd23f'], .07, .1); }
-    }
-    const lim = ground(0, -.62); v.x = clamp(v.x, -W / 2 + .3, W / 2 - .3); v.z = clamp(v.z, -D / 2 + .3, lim.z + .3);
-  }
-  let ob = null, lastChop = 0;
-  function handTool(dt) {
-    const k = keys, kx = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0), kz = (k.ArrowDown ? 1 : 0) - (k.ArrowUp ? 1 : 0);
-    if (kx || kz) { ptr.x = hand.x + kx * dt * 9; ptr.z = hand.z + kz * dt * 9; ptr.key = 1; } const act = ptr.on || ptr.key && (kx || kz || k[' ']);
-    const e = 1 - Math.exp(-dt * 16); hand.x = lerp(hand.x, ptr.x, e); hand.z = lerp(hand.z, ptr.z, e); hand.busy = lerp(hand.busy, act ? 1 : 0, 1 - Math.exp(-dt * 10));
-    if (tool === 'saw') {
-      sa.visible = true; const [lx, lz] = toLog(hand.x, hand.z), near = Math.abs(lx) < log.len / 2 + .3 && Math.abs(lz) < .75;
-      // the bar crosses the log, so it points along the log's short side
-      sa.rotation.set(.22, log.a + Math.PI, 0); const bx = Math.sin(log.a + Math.PI) * .55, bz = Math.cos(log.a + Math.PI) * .55;
-      sa.position.set(hand.x - bx, .95 - hand.busy * (near ? .38 : .15) + (still ? 0 : Math.sin(U.uTime.value * 60) * .008 * hand.busy), hand.z - bz);
-      sa.run(U.uTime.value * (act ? 3 : 0));
-      if (act) {
-        if (ob !== null && near && U.uTime.value - lastChop > .16 && chop(lx)) { lastChop = U.uTime.value; burst(26, hand.x, .5, hand.z, ['#ffdc9c', '#f0bd74', '#fff0cf'], .05, .06, 2); }
-        for (const b of shrubs) if (b.on && Math.hypot(b.x - hand.x, b.z - hand.z) < .5) { b.on = 0; burst(24, b.x, .5, b.z, ['#2f7d22', '#4fa32e', '#1c5a18'], .09, .13); }
-        ob = lx;
-      } else ob = null;
-    } else if (tool === 'seed') {
-      bg.visible = true; bg.position.set(hand.x + .35, 1.15 + hand.busy * .1, hand.z - .1); bg.rotation.set(0, 0, 1.0 + hand.busy * .95 + (act && !still ? Math.sin(U.uTime.value * 22) * .1 : 0));
-      if (act) { sow(hand.x, hand.z, .62); for (let i = 0; i < 3; i++) fling(hand.x + .05, .95, hand.z - .1, (rand() - .5) * 1.7, .1, (rand() - .5) * 1.7, '#ffe6a6', .04, .05); }
-    } else if (act) {
-      const row = tool === 'flowers', gap = row ? .27 : 1.0, from = lastPlant || ptr, d = Math.hypot(ptr.x - from.x, ptr.z - from.z), n = lastPlant ? Math.floor(d / gap) : 1;
-      for (let k = 1; k <= Math.min(n, 30); k++) {
-        const u = lastPlant ? k * gap / d : 0, x = lerp(from.x, ptr.x, u), z = lerp(from.z, ptr.z, u), [lx, lz] = toLog(x, z);
-        if (row) for (let i = 0; i < 2; i++) flower(x + (rand() - .5) * .5, z + (rand() - .5) * .5);
-        else if (Math.abs(lx) > log.len / 2 + .3 || Math.abs(lz) > .75) shrub(x, z);
-        if (k === Math.min(n, 30)) lastPlant = { x, z };
-      }
-    }
-    if (!act) lastPlant = null;
-  }
-
-  // ---- input
-  const point = e => { const b = canvas.getBoundingClientRect(), p = ground((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ptr.x = p.x; ptr.z = p.z - (e.pointerType === 'touch' ? .35 : 0); if (ptr.on && rides[tool]) target = { x: ptr.x, z: ptr.z }; };
-  canvas.addEventListener('pointerdown', e => { if (e.button) return; finishIntro(); canvas.setPointerCapture(e.pointerId); ptr.on = true; ptr.key = 0; point(e); if (!rides[tool]) { hand.x = ptr.x; hand.z = ptr.z; } });
-  canvas.addEventListener('pointermove', e => { if (ptr.on || e.pointerType === 'mouse') { if (e.pointerType === 'mouse' && !rides[tool]) ptr.key = 0; point(e); } });
-  const up = () => { ptr.on = false; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('keydown', e => { if (e.key.startsWith('Arrow') || e.key === ' ') { finishIntro(); keys[e.key] = 1; if (e.key === ' ' && !rides[tool]) { ptr.key = 1; lastPlant = null; } e.preventDefault(); } });
-  canvas.addEventListener('keyup', e => { delete keys[e.key]; }); canvas.addEventListener('blur', () => { keys = {}; });
-
-  // ---- frame
+  // ---- one demonstration per job
+  const inLanes = (x, z) => z > -1.9 && z < 1.25, v3 = (x, z) => new T.Vector3(x, 0, z), ease = u => u * u * (3 - 2 * u);
+  const route = new T.CatmullRomCurve3([v3(-6.6, -1.15), v3(-4, -1.15), v3(2.6, -1.15), v3(3.45, -.72), v3(2.6, -.3), v3(-2.6, -.3), v3(-3.45, .12), v3(-2.6, .55), v3(3, .55), v3(6.8, .55)], false, 'centripetal'), LEN = route.getLength();
+  const st = {}, turnTo = (a, b) => { let d = (b - a) % 6.28318; if (d > Math.PI) d -= 6.28318; if (d < -Math.PI) d += 6.28318; return d; };
+  log.x = -1.9; log.z = 2.05; log.a = .12; logGroup.position.set(log.x, 0, log.z); logGroup.rotation.y = log.a; setLog([[-1.35, 1.35]]);
+  bare(true); tr.visible = mo.visible = false; let acc = 0, mown = 0, sawAt = 0, chopped = 0, mowerAt = 0;
+  const show = {
+    grass(on) { mown = 0; if (!on) { tr.visible = false; growAll(inLanes); } },
+    wood(on) { sawAt = chopped = 0; sa.visible = false; if (!on) setLog([[-1.35, 1.35]]); },
+    seed(on) { bare(!on); if (on) for (let i = 0; i < 70; i++) { const a = rand() * 6.28, d = Math.sqrt(rand()) * PATCH.r; fling(PATCH.x + Math.cos(a) * d, 1 + rand() * 1.2, PATCH.z + Math.sin(a) * d, 0, 0, 0, '#ffe6a6', .045, .06); } },
+    flowers(on) { if (on) for (let i = 0; i < 40; i++) flower(-3.7 + (i / 39) * 5 + (rand() - .5) * .2, -2.3 + (rand() - .5) * .5); else flowers.forEach(f => f.on = 0); },
+    shrubs(on) { if (on) [2.1, 3.05, 3.95].forEach(x => shrub(x, -2.25)); else shrubs.forEach(f => f.on = 0); },
+    machine() {}
+  };
   function step(dt) {
-    U.uTime.value += still ? 0 : dt; for (const v of [tr, mo]) v.v0 = v.v;
-    if (intro) introStep(dt * 5.4 * S); else { sa.visible = bg.visible = false; if (rides[tool]) { drive(rides[tool], dt); } else handTool(dt); for (const n in rides) if (n !== tool) rides[n].v = 0; }
-    for (const v of [tr, mo]) {
-      v.position.set(v.x, 0, v.z); v.rotation.y = v.a; v.wheels.forEach(w => w.spin.rotation.x += v.v * dt / w.r / 1.3); v.steer.forEach(w => w.rotation.y = v.st || 0);
-      if (!still) { const on = Math.min(1, Math.abs(v.v)); v.body.position.y = Math.sin(U.uTime.value * 46) * .004 * (v === rides[tool] || intro ? 1 : 0) + on * Math.sin(U.uTime.value * 17 + v.x) * .008; v.body.rotation.z = on * Math.sin(U.uTime.value * 11) * .012 - (v.st || 0) * .06 * on; }
+    U.uTime.value += still ? 0 : dt; const T0 = U.uTime.value;
+    if (st.grass && mown < LEN) {
+      const end = Math.min(LEN, mown + dt * 5.2); tr.visible = true;
+      while (mown < end) { mown = Math.min(end, mown + .07); const p = route.getPointAt(mown / LEN), t = route.getTangentAt(mown / LEN), a = Math.atan2(t.x, t.z), n = mow(p.x, p.z, .56, t.x, t.z); acc += n * .16; while (acc > 1) { acc--; const s = 1 + rand() * 2; fling(p.x + t.z * .5, .14, p.z - t.x * .5, t.z * s, 1 + rand() * 1.7, -t.x * s, ['#8fd334', '#5fae1f', '#b6e55a'][Math.floor(rand() * 3)], .025, .13); } tr.st = clamp(turnTo(tr.a, a) * 6, -.5, .5); tr.a = a; tr.x = p.x; tr.z = p.z; }
+      tr.v = 4; if (mown >= LEN) tr.visible = false;
     }
+    if (st.wood && chopped < 4) {
+      sawAt += dt; const i = Math.floor(sawAt / .8), u = sawAt / .8 - i; sa.visible = true;
+      const x = -.81 + Math.min(i + ease(clamp(u * 2.4 - 1.4, 0, 1)), 3) * .54, down = ease(clamp(u * 4, 0, 1)) * (1 - ease(clamp(u * 4 - 2, 0, 1)));
+      const c = Math.cos(log.a), s = Math.sin(log.a), bx = Math.sin(log.a + Math.PI) * .55, bz = Math.cos(log.a + Math.PI) * .55; sa.rotation.set(.22, log.a + Math.PI, 0); sa.position.set(log.x + x * c - bx, 1.1 - down * .62, log.z - x * s - bz); sa.run(T0 * 3);
+      if (i >= chopped && u > .4) { chop(-.81 + chopped * .54); burst(20, log.x + x * c, .5, log.z - x * s, ['#ffdc9c', '#f0bd74', '#fff0cf'], .05, .06, 1.7); chopped++; if (chopped === 4) sa.visible = false; }
+    }
+    const go = st.machine ? 1 : 0; const m0 = mowerAt; mowerAt = clamp(mowerAt + (go ? dt : -dt) * 1.1, 0, 1); mo.visible = mowerAt > 0; mo.x = lerp(5.6, 2.75, ease(mowerAt)); mo.z = 1.75; mo.a = -Math.PI / 2 - .25; mo.v = (mowerAt - m0) / (dt || 1) * 1.8;
+    if (mowerAt > 0 && mowerAt !== m0) mow(mo.x, mo.z, .42, -1, 0); if (!go && m0 > 0 && !mowerAt) growAll((x, z) => x > 2.1 && z > 1 && (!st.grass || z > 1.12));
+    for (const v of [tr, mo]) { v.position.set(v.x, 0, v.z); v.rotation.y = v.a; v.wheels.forEach(w => w.spin.rotation.x += v.v * dt / w.r / 1.3); v.steer.forEach(w => w.rotation.y = v.st || 0); }
     log.parts.forEach(p => { p.off = lerp(p.off, p.to, 1 - Math.exp(-dt * 9)); p.vy -= 13 * dt; p.hop = Math.max(0, p.hop + p.vy * dt); if (!p.hop) p.vy = Math.max(0, p.vy); p.g.position.set((p.a + p.b) / 2 + p.off, LR * .92 + p.hop, 0); });
     growStep(dt); spring(flowers, fl, Math.min(dt, .03)); spring(shrubs, [sh], Math.min(dt, .03));
     let moved = false;
     bit.forEach((b, i) => { if (b.life <= 0 && b.off) return; moved = true; b.off = b.life <= 0; b.life -= dt; b.vy -= 7.5 * dt; b.x += b.vx * dt; b.y = Math.max(.12, b.y + b.vy * dt); b.z += b.vz * dt; if (b.y <= .12) b.vx = b.vz = 0; else b.r += b.q * dt; dummy.position.set(b.x || 0, b.y || 0, b.z || 0); dummy.rotation.set(-1.2 + Math.sin(b.r || 0) * .8, b.r || 0, b.r || 0); const s = clamp(b.life * 4, 0, 1); dummy.scale.set((b.w || 0) * s + 1e-5, (b.l || 0) * s + 1e-5, 1); dummy.updateMatrix(); bits.setMatrixAt(i, dummy.matrix); });
     if (moved) bits.instanceMatrix.needsUpdate = true;
-    if (!still) shadeG.rotation.set(Math.sin(U.uTime.value * .7) * .025, Math.sin(U.uTime.value * .45) * .06, 0);
     if (dirty) { tex.needsUpdate = true; dirty = false; }
   }
   const draw = () => gl.render(scene, cam);
+  size(); new ResizeObserver(() => { size(); draw(); }).observe(canvas); step(.016); draw();
 
-  // pictures for the tool buttons, taken from the same models
-  function icons() {
-    const s = new T.Scene(), c = new T.PerspectiveCamera(24, 1, .1, 20), out = {}, k = new T.DirectionalLight('#fff3da', 3.2); k.position.set(-2, 4, 3); s.add(new T.HemisphereLight('#fff', '#9fb7a0', 2.1), k);
-    const [a, b, m] = fl.map(i => i.material), fg = new T.Group();
-    [[0, 0, 0, 0], [-.2, 1, .12, .3], [.2, 3, .1, -.3]].forEach(([x, p, z, t]) => { const pm = new T.MeshStandardMaterial({ color: PETALS[p], roughness: .6 }), g = new T.Group(); g.add(new T.Mesh(stemG, a), new T.Mesh(petalG, pm), new T.Mesh(midG, m)); g.position.set(x, x ? -.12 : 0, z); g.rotation.set(.55, 0, t); fg.add(g); });
-    const list = { mower: [kit.mower(), .72, -.7, [0, .34, -.18], 4.1], tractor: [kit.tractor(), .55, -.75, [0, .4, .05], 4.6], saw: [kit.saw(), .5, -1.15, [0, .03, .3], 3.1], seed: [kit.bag(), .3, -.45, [0, .02, 0], 2.3], flowers: [fg, .5, 0, [0, .34, .12], 3.1], shrubs: [new T.Mesh(shrubG, shrubMat), .4, .4, [0, .42, 0], 3.2] };
-    gl.setPixelRatio(1); gl.setSize(168, 168, false); gl.setClearColor(0, 0);
-    for (const n in list) { const [o, pitch, yaw, t, d] = list[n]; const g = new T.Group(); o.position.sub(new T.Vector3(...t)); g.add(o); g.rotation.y = yaw; s.add(g); c.position.set(0, Math.sin(pitch) * d, Math.cos(pitch) * d); c.lookAt(0, 0, 0); gl.render(s, c); out[n] = canvas.toDataURL('image/png'); s.remove(g); }
-    return out;
-  }
-  const pics = icons(); size(true); addEventListener('resize', () => size());
-  let raf = 0, prev = 0; let slow = 0, frames = 0;
+  let raf = 0, prev = 0, slow = 0, frames = 0;
   const loop = t => {
     raf = requestAnimationFrame(loop); const ms = t - prev; step(clamp(ms / 1000, .001, .05)); prev = t; draw();
     // on a slow phone, draw fewer blades at a lower resolution
-    if (frames++ > 10 && ms > 30 && ms < 400) slow++; if (frames === 70) { if (slow > 30 && blade.instanceCount > 20000) { blade.instanceCount *= .6; gl.setPixelRatio(gl.getPixelRatio() * .75); gl.setSize(vw, vh, false); } frames = slow = 0; }
+    if (frames++ > 10 && ms > 30 && ms < 400) slow++; if (frames === 70) { if (slow > 30 && blade.instanceCount > 20000) { blade.instanceCount = Math.round(blade.instanceCount * .6); gl.setPixelRatio(gl.getPixelRatio() * .75); gl.setSize(vw, vh, false); } frames = slow = 0; }
   };
   return {
-    pics, step, draw, size,
-    run(on) { if (on && !raf) { prev = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } },
-    pick(t) { finishIntro(); tool = t; target = null; ptr.key = 0; const c = ground(0, .02); hand.x = ptr.x = c.x; hand.z = ptr.z = c.z; hand.busy = 0; },
-    regrow() { finishIntro(); growAll(); flowers.concat(shrubs).forEach(f => f.on = 0); setLog([[-1.35, 1.35]]); }
+    step, draw,
+    run(on) { if (still) return; if (on && !raf) { prev = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } },
+    // with reduced motion the finished job appears at once
+    set(id, on) { st[id] = on; show[id](on); if (still) { for (let i = 0; i < 400; i++) step(.03); draw(); } }
   };
 }

@@ -1,38 +1,40 @@
-import { makeHeight } from './height.js';
 const $ = s => document.querySelector(s), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-// ---- the lawn
-const TOOLS = [
-  ['mower', 'Mower', 'Drag on the grass to drive.'], ['tractor', 'Tractor', 'Drag on the grass to drive.'], ['saw', 'Chain saw', 'Drag the saw across the log.'],
-  ['seed', 'Seed', 'Drag over cut grass to regrow it.'], ['flowers', 'Flowers', 'Drag to plant a row.'], ['shrubs', 'Shrubs', 'Tap where you want one.']
+// id, picture, label, how it reads in the email
+const JOBS = [
+  ['grass', 'tractor', 'Grass', 'Grass'], ['wood', 'saw', 'Wood or logs', 'Wood or logs'], ['seed', 'seed', 'Seed for bare patches', 'Seed for bare patches'],
+  ['flowers', 'flowers', 'Flowers', 'Flowers'], ['shrubs', 'shrubs', 'Shrubs or trees', 'Shrubs or trees'], ['machine', 'mower', 'A mower, chain saw or tractor', 'A mower, chain saw or tractor']
 ];
-let yard = null;
-const pick = id => { yard?.pick(id); for (const b of $('#tools').children) b.setAttribute('aria-pressed', b.dataset.id === id); $('#hint').textContent = TOOLS.find(t => t[0] === id)[2]; };
-$('#tools').append(...TOOLS.map(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.setAttribute('aria-pressed', id === 'tractor'); b.innerHTML = '<img alt="" width="84" height="84">'; b.append(name); b.onclick = () => pick(id); return b; }));
-$('#grow').onclick = () => yard?.regrow();
-try {
-  const { makeYard } = await import('./yard.js');
-  yard = makeYard($('#yard'), { still });
-  for (const b of $('#tools').children) b.firstChild.src = yard.pics[b.dataset.id];
-  let seen = true; const go = () => yard.run(seen && !document.hidden);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe($('#yard')); document.addEventListener('visibilitychange', go); go();
-  if (/[?&]test/.test(location.search)) window.yard = yard;
-} catch (e) { console.warn(e); $('.dock').hidden = true; $('h1').textContent = 'Grass, trees and the tools to cut them.'; }
+const on = new Set(); let yard = null;
 
-// ---- cut height
-const height = makeHeight($('#blades'), $('#inch'), { still, show(h, cuts) {
+// Never take more than a third off at once, and stop at 3 inches.
+const cuts = h => { let n = 0; while (h > 3.01) { h = Math.max(3, h * 2 / 3); n++; } return n; };
+function write() {
+  const h = +$('#inch').value, n = cuts(h), where = $('#where').value.trim(), more = $('#more').value.trim();
+  $('#tall').hidden = !on.has('grass');
   $('#inches').textContent = `${h} in (${Math.round(h * 2.54)} cm)`;
-  $('#plan').textContent = !cuts.length ? 'Leave it alone. It’s short enough already.' : cuts.length === 1 ? 'One cut, straight down to 3 inches.' : `${cuts.length} cuts: ${cuts.map(c => +c.toFixed(1)).join(', then ')} inches. Let it recover in between.`;
-  $('#cut').disabled = !cuts.length;
-} });
-$('#cut').onclick = height.cut;
-
-// ---- message
-const TOPICS = ['Grass', 'Seed', 'Flowers', 'Shrubs', 'Trees', 'Mowers', 'Chain saws', 'Tractors'], on = new Set(); let tall = '', edited = false;
-const write = () => { if (edited) return; const l = TOPICS.filter(t => on.has(t)).map(t => t.toLowerCase()); const list = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0]; $('#msg').value = `Hi Rob,\n\n${list ? `I’d like to ask about ${list}.` : 'I have a question.'}${tall ? ` My grass is about ${tall} inches tall.` : ''}\n\nThanks!`; };
-$('#chips').append(...TOPICS.map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', false); b.onclick = () => { on.has(t) ? on.delete(t) : on.add(t); b.setAttribute('aria-pressed', on.has(t)); write(); }; return b; }));
-$('#msg').oninput = () => { edited = true; };
-$('#tell').onclick = () => { tall = $('#inch').value; if (!on.has('Grass')) $('#chips').firstChild.click(); if (edited && !$('#msg').value.includes('inches tall')) $('#msg').value += `\n\nMy grass is about ${tall} inches tall.`; write(); };
-$('#form').onsubmit = e => { e.preventDefault(); location.href = `mailto:jdcutting1957@gmail.com?subject=${encodeURIComponent('Question for J.D. Cutting')}&body=${encodeURIComponent($('#msg').value)}`; $('#note').textContent = 'If nothing opened, copy the message and email it to jdcutting1957@gmail.com.'; };
-$('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#msg').value); $('#note').textContent = 'Copied.'; } catch { $('#msg').select(); $('#note').textContent = 'The message is selected. Copy it from there.'; } };
+  $('#plan').textContent = n === 0 ? 'Short enough. No cut needed yet.' : n === 1 ? 'One cut should do it.' : `Plan on ${n} cuts, so the lawn can recover in between.`;
+  const list = JOBS.filter(j => on.has(j[0])).map(j => `• ${j[3]}${j[0] === 'grass' ? `, about ${h} inches tall` : ''}`);
+  $('#msg').textContent = `Hi Rob,\n\n${list.length ? `Could you give me a price for:\n${list.join('\n')}` : 'Could you give me a price?'}${where ? `\n\nWhere: ${where}` : ''}${more ? `\n\n${more}` : ''}\n\nThanks!`;
+}
+$('#jobs').append(...JOBS.map(([id, pic, label]) => {
+  const l = document.createElement('label'); l.innerHTML = `<img src="img/${pic}.webp" alt="" width="52" height="52"><span></span><input type="checkbox">`; l.children[1].textContent = label;
+  l.lastChild.id = 'job-' + id; l.lastChild.onchange = e => { e.target.checked ? on.add(id) : on.delete(id); yard?.set(id, e.target.checked); write(); }; return l;
+}));
+$('#form').addEventListener('input', write);
+$('#form').onsubmit = e => { e.preventDefault(); location.href = `mailto:jdcutting1957@gmail.com?subject=${encodeURIComponent('Price request')}&body=${encodeURIComponent($('#msg').textContent)}`; $('#note').textContent = 'If nothing opened, copy it and email jdcutting1957@gmail.com.'; };
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#msg').textContent); $('#note').textContent = 'Copied.'; } catch { getSelection().selectAllChildren($('#msg')); $('#note').textContent = 'The text is selected. Copy it from there.'; } };
 write();
+
+// The yard shows what was ticked. It loads only when someone gets near it.
+const see = $('.see'); let seen = false;
+const go = () => yard?.run(seen && !document.hidden);
+document.addEventListener('visibilitychange', go);
+const near = new IntersectionObserver(async ([e]) => {
+  if (!e.isIntersecting) return; near.disconnect();
+  try {
+    const { makeYard } = await import('./yard.js?v=2'); yard = makeYard($('#yard'), { still }); on.forEach(id => yard.set(id, true));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(see);
+    if (/[?&]test/.test(location.search)) window.testYard = yard;
+  } catch (err) { console.warn(err); see.hidden = true; }
+}, { rootMargin: '500px' });
+near.observe(see);
