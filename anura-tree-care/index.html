@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-season="summer">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Anura Tree Care concept</title>
@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd062">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd062'/%3E%3Cellipse cx='32' cy='38' rx='23' ry='16' fill='%234f9a3a'/%3E%3Ccircle cx='18' cy='22' r='9' fill='%23e8482b'/%3E%3Ccircle cx='46' cy='22' r='9' fill='%23e8482b'/%3E%3Cpath d='M18 16v12M46 16v12' stroke='%2314291f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd062'/%3E%3Cpath d='M29 34h6v22h-6z' fill='%236d4630'/%3E%3Ccircle cx='32' cy='24' r='17' fill='%232f8a45'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -16,37 +16,47 @@
 <main>
 <section class="hero" id="top">
   <canvas id="yard" aria-hidden="true"></canvas>
-  <div id="pins"></div>
   <header>
     <a class="name" href="#top">Anura Tree Care</a>
-    <nav><button type="button" id="lang" lang="fr" aria-label="Voir en français">FR</button><a class="btn" href="tel:+12047955700" data-t="call">Call</a></nav>
+    <nav><a class="wide" href="#services" data-t="navS">Services</a><a class="wide" href="#reach" data-t="navC">Contact</a><button type="button" id="lang" lang="fr" aria-label="Voir en français">FR</button></nav>
   </header>
-  <h1 data-t="h1">What does your tree need?</h1>
-  <div class="dock">
-    <div class="seasons" role="group" id="seasons"></div>
-    <div class="card">
-      <div aria-live="polite"><h2 id="ct"></h2><p id="cd"></p></div>
-      <div class="acts"><button class="btn" type="button" id="next"></button><button class="btn line" type="button" id="undo" hidden></button><a class="btn line" href="#quote" id="go" hidden></a></div>
-    </div>
+  <div class="pitch">
+    <h1 data-t="h1">Tree care in Winnipeg</h1>
+    <p class="sub" data-t="sub">Pruning, removals, hedges, planting and storm work. Certified in Manitoba and insured.</p>
+    <div class="acts"><a class="btn" href="tel:+12047955700" data-t="callN">Call 204-795-5700</a><a class="btn line" href="#quote" data-t="quote">Get a quote</a></div>
+    <p class="open" id="open"></p>
+  </div>
+  <div id="stage"></div>
+  <div id="pins"></div>
+  <div class="card">
+    <div aria-live="polite"><h2 id="ct"></h2><p id="cd"></p></div>
+    <div class="acts" id="cacts" hidden><a class="btn" href="#quote" data-t="quote">Get a quote</a><button class="btn line" type="button" id="undo" data-t="undo">Undo</button></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="in">
+    <h2 data-t="sh">What we do</h2>
+    <ul id="list"></ul>
   </div>
 </section>
 
 <section class="quote" id="quote">
   <div class="in">
     <div class="form">
-      <h2 data-t="qh">Your quote, already written.</h2>
-      <p class="lead" data-t="qp">Tick what you need. The message writes itself, and you send it from your own phone.</p>
-      <fieldset><legend data-t="jobs">Jobs</legend><div class="ticks" id="jobs"></div></fieldset>
+      <h2 data-t="qh">Get a quote</h2>
+      <p class="lead" data-t="qp"></p>
+      <fieldset><legend data-t="jobs">What do you need?</legend><div class="picks" id="jobs"></div></fieldset>
       <fieldset><legend data-t="tall">How tall is the tree?</legend><div class="picks" id="tall"></div></fieldset>
       <fieldset><legend data-t="near">What is it close to?</legend><div class="picks" id="near"></div></fieldset>
-      <p class="warn" id="hydro" hidden data-t="hydro">Stay well away from branches near a power line, and call Manitoba Hydro first.</p>
+      <p class="warn" id="hydro" hidden data-t="hydro"></p>
       <label><span data-t="where">Your street or neighbourhood</span><input id="where" type="text" autocomplete="street-address" maxlength="80"></label>
     </div>
     <div class="phone">
-      <p class="to">204-795-5700</p>
+      <p class="to" data-t="yours">Your message</p>
       <p class="bubble" id="msg" aria-live="polite"></p>
       <div class="acts"><a class="btn" id="sms" data-t="sms">Text it</a><a class="btn line" id="mail" data-t="mail">Email it</a></div>
-      <p class="small" data-t="nothing">Nothing goes out until you press send in your own app. Add a photo there if you have one.</p>
+      <p class="small" data-t="nothing"></p>
     </div>
   </div>
 </section>
@@ -54,23 +64,20 @@
 <section class="elm" id="elm">
   <div class="in">
     <h2 id="eq"></h2>
-    <p class="ans" id="ea" aria-live="polite"></p>
-    <div class="year" role="group" id="year"></div>
-    <p><span data-t="ew">Elms can’t be pruned in Winnipeg from April 1 to July 31. The rule slows Dutch elm disease.</span> <a href="https://www.winnipeg.ca/services-programs/trees-environment/trees/tree-protection/dutch-elm-disease" target="_blank" rel="noopener" data-t="es">City of Winnipeg</a></p>
+    <p><span data-t="ew"></span> <a href="https://www.winnipeg.ca/services-programs/trees-environment/trees/tree-protection/dutch-elm-disease" target="_blank" rel="noopener" data-t="es">City of Winnipeg</a></p>
   </div>
 </section>
 
 <section class="reach" id="reach">
   <div class="in">
-    <h2 id="open"></h2>
+    <h2 data-t="ch">Call or write</h2>
     <a class="big" href="tel:+12047955700">204-795-5700</a>
     <dl>
-      <div><dt data-t="hours">Hours</dt><dd data-t="hoursv">Every day, 7:30 am to 9 pm. Holidays can differ.</dd></div>
+      <div><dt data-t="hours">Hours</dt><dd data-t="hoursv"></dd></div>
       <div><dt data-t="email">Email</dt><dd><a href="mailto:anuratreecare@gmail.com">anuratreecare@gmail.com</a></dd></div>
       <div><dt data-t="post">Mail</dt><dd>363 Broadway, <span data-t="office">Office 3, PO Box 110</span>, Winnipeg, Manitoba R3C 3N9</dd></div>
-      <div><dt data-t="work">Work</dt><dd data-t="workv">Pruning, hedging, planting, tree removals, emergency removals, storm damage assessment and project advice. Manitoba certified and insured.</dd></div>
     </dl>
-    <footer data-t="foot">Website concept by Falcon Builds. Business details come from public directory listings. The yard and the frog are drawn in code, not photos of the company’s work.</footer>
+    <footer data-t="foot"></footer>
   </div>
 </section>
 </main>
