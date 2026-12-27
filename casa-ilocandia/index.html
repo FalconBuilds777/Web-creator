@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Casa Ilocandia concept</title>
+<meta name="description" content="Ilocano and Filipino restaurant at 1069 Sargent Avenue, Winnipeg. See the menu and prices, ask about party food or a table, or call 204-632-4473.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d0f63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239a45d6'/%3E%3Cpath d='M0 23h64v41H0z' fill='%23fff6e4'/%3E%3Cpath d='M0 43h64v9a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%23ffbe2e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/calistoga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="name" href="#top">Casa Ilocandia</a>
+    <nav><a href="#menu">Menu</a><a href="#sweets">Sweets</a><a href="#party">Parties</a><a href="#visit">Visit</a></nav>
+    <a class="btn yellow" href="tel:+12046324473"><span class="long">204-632-4473</span><span class="short">Call</span></a>
+  </div>
+  <div class="words">
+    <h1>Ilocano cooking and Filipino sweets</h1>
+    <p>Silog breakfasts, dinakdakan, pakbet and kare-kare on Sargent Avenue, with rice cakes to finish.</p>
+    <div class="row"><a class="btn yellow" href="#menu">See the menu</a><a class="btn ring" href="#party">Order for a party</a></div>
+    <a class="open" id="status" href="#visit">Hours and directions</a>
+  </div>
+  <picture>
+    <source media="(min-width:1024px)" srcset="cakes-wide.webp" width="2400" height="1200">
+    <img src="cakes.webp" width="1300" height="924" alt="Squares of sapin-sapin, a purple, white and yellow layered rice cake, on banana leaves">
+  </picture>
+</header>
+
+<main>
+<section class="menu" id="menu">
+  <div class="in">
+    <h2>Menu</h2>
+    <div class="cols" id="dishes"></div>
+    <p class="note">Prices are from the restaurant’s Uber Eats page on December 27, 2026, before tax. Prices at the counter may be different. Kare-kare is made with peanuts, so tell the staff about any allergy. For delivery, <a href="https://www.ubereats.com/ca/store/casa-ilocandia/VRQoGn3HVm-N6xSsDvBGyQ" target="_blank" rel="noopener">order on Uber Eats</a>.</p>
+  </div>
+</section>
+
+<section class="sweets" id="sweets">
+  <div class="in">
+    <div>
+      <h2>Dessert came first</h2>
+      <p>The family started in 2016 by making Filipino desserts for other restaurants. The kitchen on Sargent was set up with its own space for them.</p>
+      <p>Call to ask what’s ready today and how much it is.</p>
+      <a class="btn plum" href="tel:+12046324473">Call 204-632-4473</a>
+    </div>
+    <dl id="cakes"></dl>
+  </div>
+</section>
+
+<section class="party" id="party">
+  <form class="in" id="form">
+    <div class="intro">
+      <h2>Order for a party</h2>
+      <p>Tell the kitchen what you need. They’ll answer with a price.</p>
+      <p>Is it for this week? Call <a class="num" href="tel:+12046324473">204-632-4473</a> instead.</p>
+    </div>
+    <div class="fields">
+      <fieldset class="all kind"><legend>What do you need?</legend>
+        <label><input type="radio" name="kind" value="party food" checked><span>Party food</span></label>
+        <label><input type="radio" name="kind" value="rice cakes and desserts"><span>Desserts</span></label>
+        <label><input type="radio" name="kind" value="a table"><span>A table</span></label>
+      </fieldset>
+      <label>People<input id="people" type="number" min="1" inputmode="numeric"></label>
+      <label>Day<input id="date" type="date"></label>
+      <fieldset class="all picks" id="picks"><legend>What would you like?</legend><div id="chips"></div></fieldset>
+      <label>Your name<input id="who" type="text" autocomplete="name"></label>
+      <label>Your phone number<input id="phone" type="tel" autocomplete="tel"></label>
+      <div class="all row"><a class="btn plum" id="mail">Email this request</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+      <p class="all small">The button opens your email app with the request written for you. Nothing is booked until the restaurant answers.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="visit" id="visit">
+  <div class="in">
+    <div>
+      <h2>1069 Sargent Avenue</h2>
+      <p>Winnipeg, Manitoba R3E 0E6</p>
+      <div class="row"><a class="btn yellow" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Ilocandia+1069+Sargent+Ave+Winnipeg" target="_blank" rel="noopener">Get directions</a><a class="btn ring" href="tel:+12046324473">Call 204-632-4473</a></div>
+    </div>
+    <div>
+      <p class="big">Every day, 7 am to 7 pm</p>
+      <p>Eat in or take out. Holiday hours may be different, so call first.</p>
+      <p>Rated 4.7 out of 5 from more than 430 ratings on Uber Eats, December 2026.</p>
+      <p><a href="https://www.facebook.com/charmainelerry/" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/casailocandia/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <p class="fine">Website idea by Falcon Builds, made from public listings. The restaurant hasn’t confirmed the menu, prices or hours yet. The rice cakes are drawn by computer.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
