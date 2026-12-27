@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Carvalho Creations concept</title>
-<meta name="description" content="Personalized pins, shirts, glasses, jewelry and photo slates, made just outside Winnipeg. Add a name, a drawing or a photo and see it on each one.">
+<meta name="description" content="Personalized pins, shirts, glasses, jewelry and photo slates, made just outside Winnipeg. Ask Stephanie for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff9fc6">
@@ -13,77 +13,83 @@
 </head>
 <body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
+<header>
+  <a class="name" href="#top">Carvalho Creations</a>
+  <nav><a class="hide" href="#makes">What she makes</a><a class="hide" href="#memorial">Memorial pieces</a><a href="tel:+12042304754">204-230-4754</a></nav>
+</header>
 <main>
 <section class="hero" id="top">
-  <header>
-    <a class="name" href="#top">Carvalho Creations</a>
-    <nav><a class="hide" href="#memorial">Memorial pieces</a><a class="btn" href="#ask">Ask for one</a></nav>
-  </header>
   <div class="intro">
-    <h1>Make it theirs.</h1>
-    <p>Personalized pins, shirts, glasses, jewelry and photo slates, made just outside Winnipeg. Add a name, drawing or photo and see it on each.</p>
+    <h1>Personalized gifts, made just outside Winnipeg</h1>
+    <p>Custom clothing, glassware, jewelry, button pins, photo slates and memorial pieces. Tell Stephanie what you have in mind and she’ll bring it to life.</p>
+    <div class="acts"><a class="btn" href="#ask">Ask for a price</a><a class="btn line" href="tel:+12042304754">Call Stephanie</a></div>
   </div>
-  <div class="stage" id="stage"><canvas id="gl" role="img" aria-label="Your design shown on the chosen piece"></canvas><p id="hint" aria-live="polite"></p></div>
-  <div class="panel">
-    <div class="tabs" id="tabs" role="group" aria-label="Choose a piece"></div>
-    <div class="tools">
-      <label class="write"><span class="sr">Words to put on it</span><input id="words" maxlength="42" autocomplete="off" placeholder="Type a name" enterkeyhint="done"></label>
-      <button type="button" class="tool" id="draw" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>Draw</button>
-      <button type="button" class="tool" id="photo"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.500" cy="9" r="1.400"/></svg>Photo</button>
-      <input type="file" id="file" accept="image/*" hidden>
-    </div>
-    <div class="extra">
-      <div class="set" id="letters" role="group" aria-label="Lettering">
-        <button type="button" data-f="Script" aria-pressed="true" style="font-family:Oleo">Script</button><button type="button" data-f="Bold" aria-pressed="false" style="font-family:Corben">Bold</button><button type="button" data-f="Brush" aria-pressed="false" style="font-family:Brush">Brush</button>
-      </div>
-      <div class="set pens" id="pens" role="group" aria-label="Pen colour" hidden></div>
-      <button type="button" class="plain" id="undo" hidden>Undo</button>
-      <button type="button" class="plain" id="tint">Colour</button>
-      <button type="button" class="plain" id="clear">Clear</button>
-      <a class="btn go" href="#ask">Ask Stephanie to make it</a>
-    </div>
-  </div>
+  <img src="img/hero.webp" alt="A personalized shirt, glass, photo slate, pendant and button pin" width="1500" height="1050" fetchpriority="high">
+</section>
+
+<section class="makes" id="makes">
+  <h2>What she makes</h2>
+  <ul>
+    <li><a href="#ask" data-pick="shirt"><img src="img/shirt.webp" alt="White shirt with a drawing of a dog and the name Biscuit" width="900" height="760" loading="lazy"><h3>Clothing</h3><p>Your words, picture or drawing on a shirt.</p><span>Ask about clothing</span></a></li>
+    <li><a href="#ask" data-pick="glass"><img src="img/glass.webp" alt="Glass with the names Ana and João" width="900" height="760" loading="lazy"><h3>Glassware</h3><p>A name, a date or a message on a glass.</p><span>Ask about glassware</span></a></li>
+    <li><a href="#ask" data-pick="slate"><img src="img/slate.webp" alt="Slate with a prairie sunset picture" width="900" height="760" loading="lazy"><h3>Photo slates</h3><p>A favourite photo on natural stone.</p><span>Ask about a photo slate</span></a></li>
+    <li><a href="#ask" data-pick="pin"><img src="img/pin.webp" alt="Yellow button pin that says Best Coach Ever" width="900" height="760" loading="lazy"><h3>Button pins</h3><p>One for a friend, or a set for a group.</p><span>Ask about button pins</span></a></li>
+    <li><a href="#ask" data-pick="pendant"><img src="img/pendant.webp" alt="Gold pendant with the name Mia" width="900" height="760" loading="lazy"><h3>Jewelry</h3><p>Something small with their name on it.</p><span>Ask about jewelry</span></a></li>
+  </ul>
+  <p class="fine">The designs shown are examples made for this concept. Photos of Stephanie’s own work would go here.</p>
 </section>
 
 <section class="memorial" id="memorial">
-  <canvas id="night" aria-hidden="true"></canvas>
-  <div class="mtext">
-    <h2>For someone you miss</h2>
-    <p>Stephanie makes memorial pieces too. Move the candle to light the slate, and write a name if you’d like to see it there.</p>
-    <label><span>Their name</span><input id="mname" maxlength="26" autocomplete="off"></label>
-    <a class="under" href="#ask" id="mask">Ask about a memorial piece</a>
+  <div>
+    <h2>Memorial pieces</h2>
+    <p>Stephanie also makes pieces to remember someone by. Tell her about them and what you’d like it to say.</p>
+    <a class="btn pale" href="#ask" data-pick="memorial">Ask about a memorial piece</a>
   </div>
+  <img src="img/memorial.webp" alt="A slate that reads In loving memory, lit by a candle" width="1100" height="900" loading="lazy">
+</section>
+
+<section class="who">
+  <blockquote>“I love working with people to have their vision come to life with what they want!”<cite>Stephanie, Carvalho Creations</cite></blockquote>
+  <p>Stephanie is based in St. François Xavier, just outside Winnipeg, and is in the city several times a week.</p>
 </section>
 
 <section class="ask" id="ask">
-  <blockquote>“I love working with people to have their vision come to life with what they want!”<cite>Stephanie, Carvalho Creations</cite></blockquote>
-  <div class="order">
-    <form id="form" onsubmit="return false">
-      <h2>Tell her your idea</h2>
+  <form id="form" class="order" onsubmit="return false">
+    <div class="a">
+      <h2>Ask for a price</h2>
+      <p>Fill in what you know. It writes the email to Stephanie for you.</p>
       <fieldset><legend>What would you like?</legend><div class="chips" id="chips"></div></fieldset>
-      <div class="two">
-        <div class="count"><span id="hml">How many?</span><div><button type="button" id="less" aria-label="One fewer">−</button><output id="n" aria-labelledby="hml">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
-        <label>Needed by<input type="date" id="by"></label>
-      </div>
-      <label>Anything she should know?<textarea id="note" rows="3"></textarea></label>
-      <label>Your name<input id="who" autocomplete="name"></label>
-    </form>
-    <div class="letter">
-      <img id="shot" alt="Your design on the piece you chose" width="900" height="900">
-      <div>
-        <p id="msg"></p>
-        <div class="acts"><a class="btn" id="mail" href="mailto:carvalhocreations@hotmail.com">Email this to Stephanie</a><button type="button" class="btn line" id="save">Save the picture</button><button type="button" class="btn line" id="copy">Copy the message</button></div>
-        <p class="fine" id="note2">Save the picture first and attach it to your email, so she sees exactly what you mean. It is only a preview. She will tell you what works on the real piece, and the price.</p>
-      </div>
     </div>
-  </div>
+    <div class="p" id="preview">
+      <div class="stage" id="stage"><canvas id="gl" role="img" aria-label="Preview of your design"></canvas></div>
+      <p class="fine" id="cap">A rough preview. Stephanie will tell you what works on the real piece.</p>
+    </div>
+    <div class="f">
+      <div id="design">
+        <label><span id="wl">Words to put on it</span><input id="words" maxlength="42" autocomplete="off"></label>
+        <div class="row" id="letters" role="group" aria-label="Lettering"><button type="button" data-f="Script" aria-pressed="true" style="font-family:Oleo">Script</button><button type="button" data-f="Bold" aria-pressed="false" style="font-family:Corben">Bold</button><button type="button" data-f="Brush" aria-pressed="false" style="font-family:Brush">Brush</button></div>
+        <div class="row" id="tints" role="group"></div>
+        <div class="row"><button type="button" class="btn soft" id="photo">Add a photo</button><button type="button" class="btn soft" id="draw" aria-pressed="false">Add a drawing</button><button type="button" class="plain" id="clear" hidden>Remove</button><input type="file" id="file" accept="image/*" hidden></div>
+        <div class="row" id="pens" role="group" aria-label="Pen colour" hidden></div>
+        <p id="hint" class="fine" role="status"></p>
+      </div>
+      <div class="two"><label>How many?<input type="number" id="n" min="1" max="999" value="1" inputmode="numeric"></label><label>Needed by<input type="date" id="by"></label></div>
+      <label>Anything else she should know?<textarea id="note" rows="3"></textarea></label>
+      <label>Your name<input id="who" autocomplete="name"></label>
+    </div>
+    <div class="m">
+      <h3>Your email to Stephanie</h3>
+      <p id="msg"></p>
+      <div class="acts"><a class="btn" id="mail" href="mailto:carvalhocreations@hotmail.com">Open in my email</a><button type="button" class="btn line" id="copy">Copy the text</button><button type="button" class="btn line" id="save" hidden>Save the preview</button></div>
+      <p class="fine" id="attach" hidden>Save the preview and attach it to your email, so she can see your idea. If you added a photo, attach the original too.</p>
+    </div>
+  </form>
 </section>
 </main>
 <footer>
-  <h2>Rather talk it through?</h2>
+  <h2>Call or email Stephanie</h2>
   <a class="num" href="tel:+12042304754">204-230-4754</a>
   <a href="mailto:carvalhocreations@hotmail.com">carvalhocreations@hotmail.com</a>
-  <p>Based in St. François Xavier, just outside Winnipeg, and in the city several times a week.</p>
   <p class="soc"><a href="https://www.instagram.com/carvalho.creations/">Instagram</a><a href="https://www.facebook.com/carvalhocreations">Facebook</a></p>
   <p class="fine">This page is a website concept made by Falcon Builds. It is not the official site of Carvalho Creations.</p>
 </footer>

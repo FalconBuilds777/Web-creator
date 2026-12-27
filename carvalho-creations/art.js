@@ -1,32 +1,12 @@
 // The visitor's design: words, pen strokes and a photo, drawn once and reused on every piece.
 export const S = 1024;
-export const art = { words: '', font: 'Script', ink: '#520b2d', strokes: [], photo: null, example: true };
+export const art = { words: '', font: 'Script', ink: '#520b2d', strokes: [], photo: null, heading: '' };
 const FONT = { Script: 'Oleo', Bold: 'Corben', Brush: 'Brush' };
 const make = () => Object.assign(document.createElement('canvas'), { width: S, height: S });
 const ink = make(), white = make(), dark = make(), photo = make(), light = make(), shade = make(), bare = make(), cut = make();
 
-const ring = (cx, cy, rx, ry, a, b, n = 26) => Array.from({ length: n + 1 }, (_, i) => {
-  const t = a + (b - a) * i / n, w = 1 + .018 * Math.sin(t * 5 + cx);
-  return [cx + Math.cos(t) * rx * w, cy + Math.sin(t) * ry * w];
-});
-const curve = (...p) => Array.from({ length: 17 }, (_, i) => {
-  const t = i / 16, u = 1 - t;
-  return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]);
-});
-const D = '#520b2d';
-export const DOG = [
-  { c: D, w: 22, p: ring(512, 380, 172, 186, -2.5, 3.85) },
-  { c: D, w: 22, p: [...curve([390, 240], [270, 170], [215, 330], [268, 455]), ...curve([268, 455], [320, 480], [345, 400], [350, 330])] },
-  { c: D, w: 22, p: [...curve([634, 240], [754, 170], [809, 330], [756, 455]), ...curve([756, 455], [704, 480], [679, 400], [674, 330])] },
-  { c: D, w: 40, p: [[442, 345], [443, 352]] },
-  { c: D, w: 40, p: [[582, 345], [581, 352]] },
-  { c: D, w: 46, p: curve([484, 418], [500, 412], [524, 412], [540, 418]) },
-  { c: D, w: 20, p: [...curve([425, 470], [440, 520], [505, 520], [512, 440]), ...curve([512, 440], [519, 520], [584, 520], [599, 470])] },
-  { c: '#e5203f', w: 34, p: curve([490, 528], [488, 585], [540, 585], [536, 528]) },
-];
-
-function stroke(g, s, upto = s.p.length) {
-  const p = s.p.slice(0, Math.max(2, upto));
+function stroke(g, s) {
+  const p = s.p.length > 1 ? s.p : [s.p[0], s.p[0]];
   g.strokeStyle = s.c; g.lineWidth = s.w; g.lineCap = g.lineJoin = 'round';
   g.beginPath(); g.moveTo(...p[0]);
   if (p.length < 3) g.lineTo(p[p.length - 1][0] + .1, p[p.length - 1][1]);
@@ -54,10 +34,15 @@ function wrap(g, text, w, rows) {
 }
 
 function words(g, outline = art.photo) {
-  if (!art.words.trim()) return;
   const busy = art.photo || art.strokes.length, f = FONT[art.font];
+  if (art.heading) { // Memorial pieces carry a small first line above the name.
+    g.font = '78px Oleo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const y = busy ? 610 : 330;
+    if (outline) { g.strokeStyle = '#fff'; g.lineWidth = 18; g.strokeText(art.heading, 512, y); }
+    g.fillStyle = art.ink; g.fillText(art.heading, 512, y);
+  }
+  if (!art.words.trim()) return;
   g.font = `100px ${f}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const box = busy ? [640, 190] : [760, 560], cy = busy ? 752 : 512;
+  const box = busy ? [640, 190] : [760, art.heading ? 300 : 560], cy = busy ? 752 : art.heading ? 540 : 512;
   const { size, lines } = wrap(g, art.words, box, busy ? 2 : 4), px = Math.min(size, busy ? 190 : 330);
   g.font = `${px}px ${f}`; g.lineJoin = 'round';
   lines.forEach((l, i) => {
@@ -69,12 +54,10 @@ function words(g, outline = art.photo) {
 
 const tint = (out, src, c) => { const g = out.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = c; g.fillRect(0, 0, S, S); g.globalCompositeOperation = 'source-over'; };
 
-export function redraw(reveal = Infinity) {
-  const g = ink.getContext('2d'); g.clearRect(0, 0, S, S);
-  let left = reveal;
-  for (const s of art.strokes) { if (left <= 0) break; stroke(g, s, Math.ceil(left)); left -= s.p.length; }
-  const b = bare.getContext('2d'); b.clearRect(0, 0, S, S); b.drawImage(ink, 0, 0);
-  if (left > 0) { words(g); words(b, false); }
+export function redraw() {
+  const g = ink.getContext('2d'), b = bare.getContext('2d'); g.clearRect(0, 0, S, S); b.clearRect(0, 0, S, S);
+  for (const s of art.strokes) stroke(g, s);
+  b.drawImage(ink, 0, 0); words(g); words(b, false);
   tint(white, bare, '#fff'); tint(dark, bare, '#1c0710');
 }
 
