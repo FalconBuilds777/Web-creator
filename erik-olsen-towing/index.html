@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Erik Olsen Towing concept</title>
+<meta name="description" content="Flat deck towing and hauling in Winnipeg and rural Manitoba. Vehicles, construction supplies and pipe. Call 204-771-5888.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#251e5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238fe0d0'/%3E%3Cpath d='M4 40h36v6H4z' fill='%23251e5c'/%3E%3Cpath d='M40 46V22h11l5 11 5 2v11z' fill='%23ff6a2b'/%3E%3Ccircle cx='15' cy='48' r='6' fill='%23251e5c'/%3E%3Ccircle cx='50' cy='48' r='6' fill='%23251e5c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <canvas id="road" aria-hidden="true"></canvas>
+  <header>
+    <a class="name" href="#top">Erik Olsen Towing <span>&amp; Hauling</span></a>
+    <a class="btn" href="tel:+12047715888">Call</a>
+  </header>
+  <div class="say" aria-live="polite">
+    <h1 id="h">What needs moving?</h1>
+    <p id="sub">Tap it and watch it load.</p>
+  </div>
+  <div class="panel" id="panel">
+    <div id="pick" class="loads" role="group" aria-label="What needs moving?"></div>
+    <div id="drive" hidden>
+      <div class="bar">
+        <div class="roads" id="roads" role="group" aria-label="Which way?"></div>
+        <button type="button" class="plain" id="back">Change load</button>
+      </div>
+      <div class="track">
+        <input type="range" id="km" min="0" max="750" value="0" step="1" aria-label="Distance from Winnipeg">
+        <div id="towns"></div>
+      </div>
+      <a class="btn wide" href="#ask" id="go">Ask Erik to move it</a>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="in">
+    <h2>Fill in the blanks and send it to Erik.</h2>
+    <form id="f" autocomplete="on">
+      <p>Hi Erik. I need <select id="what" aria-label="What needs moving"></select>
+      <span class="g">moved from <input id="from" aria-label="Where it is now" placeholder="where it is now" maxlength="90"></span>
+      <span class="g">to <input id="to" aria-label="Where it is going" placeholder="where it’s going" maxlength="90" list="places">.</span>
+      <span id="rollWrap"><select id="roll" aria-label="Does it roll?"><option>It rolls and steers.</option><option>It won’t roll.</option><option>I’m not sure if it rolls.</option></select></span>
+      <span id="longWrap" hidden>The longest piece is <span class="g"><input id="long" class="short" aria-label="Longest piece" placeholder="how long" maxlength="20">.</span></span>
+      I need it <span class="g"><select id="when" aria-label="When"><option>as soon as you can</option><option>this week</option><option>sometime this month</option></select>.</span>
+      <span class="g">My name is <input id="who" class="short" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="50">.</span></p>
+      <datalist id="places"></datalist>
+    </form>
+    <button type="button" class="plain" id="here">Stuck on the road? Add my location</button>
+    <p class="note" id="hereNote" role="status"></p>
+    <div class="acts"><a class="btn hot" id="sms">Text it</a><a class="btn" id="mail">Email it</a></div>
+    <p class="note">It opens in your own app. Nothing is sent until you press send.</p>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="in">
+    <h2>Rather talk?</h2>
+    <a class="big" href="tel:+12047715888">204-771-5888</a>
+    <p class="mailto"><a href="mailto:erikolsentowing@outlook.com">erikolsentowing@outlook.com</a></p>
+    <p class="does">All types of vehicles, construction supplies and pipe, on a flat deck. Winnipeg and rural Manitoba, with long distance trips across the province.</p>
+    <canvas id="end" aria-hidden="true"></canvas>
+    <footer>Website concept by Falcon Builds. Business details come from a public Manitoba government directory. The truck and loads are drawings, not Erik’s own equipment. Distances are approximate, from central Winnipeg.</footer>
+  </div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
