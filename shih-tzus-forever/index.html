@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Shih Tzu's Forever Grooming concept</title>
-<meta name="description" content="Dog and cat grooming at 103 Regent Ave W in Transcona, Winnipeg. Try a haircut on the dog, then send one clear booking request.">
+<meta name="description" content="Dog and cat grooming at 103 Regent Ave W in Transcona, Winnipeg. Baths, haircuts and nail trims. Book in one message.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd55c">
@@ -15,7 +15,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;color:var(--ink);background:#fff;font:17px/1.5 Bri,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
 h1,h2{font-stretch:75%;font-weight:800;line-height:.96;letter-spacing:-.008em;text-wrap:balance}
-h1{font-size:clamp(50px,7.4vw,112px)}h2{font-size:clamp(44px,6vw,84px)}h3{font-size:22px;line-height:1.15}
+h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(44px,6vw,84px)}h3{font-size:22px;line-height:1.15}
 a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .w{max-width:1360px;margin:auto;padding-inline:var(--pad)}
@@ -27,33 +27,22 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;bo
 .hero{background:var(--butter);position:relative}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 header a:first-child{font-weight:800;font-stretch:75%;font-size:24px;line-height:.95;text-decoration:none;letter-spacing:-.01em}
-header .btn{min-height:46px;padding:0 20px}
-.say{padding-top:10px}.say p{font-size:18px;max-width:34ch;margin-top:12px}
-.stage{position:relative;height:clamp(300px,80vw,420px);margin-top:4px}
-#cv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-#cut{position:absolute;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;touch-action:none;cursor:ns-resize;display:grid;place-items:center;box-shadow:0 6px 16px #7a4a0066}
-#cut:active{background:var(--sky)}
-.panel{background:#fff;border-radius:28px 28px 0 0;padding:18px var(--pad) 8px;position:relative}
-#len{font-weight:800;font-stretch:75%;font-size:34px;line-height:1;letter-spacing:-.005em}
-#care{color:var(--mid);margin-top:6px;min-height:3em}
-.tabs{display:flex;margin:14px 0 14px;border-bottom:2px solid var(--line)}
-.tabs button{flex:1;min-height:46px;font-weight:600;color:var(--mid);border-bottom:4px solid transparent;margin-bottom:-2px}
-.tabs [aria-selected=true]{color:var(--ink);border-color:var(--deep)}
-.opts{display:flex;flex-wrap:wrap;gap:9px;min-height:104px;align-content:flex-start}
+header .btn{min-height:46px;padding:0 18px;white-space:nowrap}
 .chip{min-height:47px;padding:0 17px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px #c9b8ab;font-weight:560;transition:transform .12s}
 .chip:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.sw{display:grid;justify-items:center;gap:5px;font-size:14px;width:62px;line-height:1.15;align-content:start;transition:transform .12s}
-.sw i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3d231433}
-.sw[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
-.go{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
-
+.top{display:grid;gap:20px;padding-top:10px}
+.top p{font-size:19px;max-width:38ch;margin-top:14px}
+.top .row{margin-top:20px}
+.top .facts{font-size:17px;margin-top:20px}.top .facts b{display:block;font-weight:750}
+#dog{display:block;width:100%;height:clamp(190px,56vw,300px)}
 section{padding-block:clamp(64px,9vw,120px)}
 .lead{font-size:19px;max-width:46ch;margin-top:16px;color:var(--mid)}
 .does{display:grid;gap:44px}
 .does ul{list-style:none;display:grid}
 .does li{padding:22px 0;border-top:2px solid var(--ink);display:grid;gap:6px}
 .does li:last-child{border-bottom:2px solid var(--ink)}
+.does li a{justify-self:start;padding:9px 0;font-weight:650;text-underline-offset:4px;text-decoration-thickness:2px}
 .does li p{color:var(--mid);max-width:52ch}
 .does h3{font-weight:800;font-stretch:75%;font-size:36px;letter-spacing:-.005em;line-height:1}
 
@@ -63,18 +52,19 @@ fieldset+fieldset,.fld{margin-top:28px}legend,.lab{font-weight:750;font-size:19p
 .chips{display:flex;flex-wrap:wrap;gap:9px}.chips+.chips{margin-top:10px}
 .hint{font-size:16px;color:#4b4038;margin-top:10px}
 input[type=text]{width:100%;max-width:420px;height:52px;border-radius:16px;border:1.5px solid #8b7466;background:#fff;padding:0 16px;font-size:17px}
+.cutbox{background:#fff;border-radius:24px;padding:20px;margin-top:28px}.cutbox h3{font-weight:750;font-size:17px;margin:20px 0 10px}.cutbox canvas{display:block;width:100%;height:230px;background:var(--butter);border-radius:16px;margin-top:18px}
+[hidden]{display:none!important}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .days .chip{padding:0;border-radius:16px;min-height:52px}
 .card{background:#fff;border-radius:28px;overflow:hidden;align-self:start}
-.card figure{margin:0;background:var(--butter);height:210px;position:relative}
-.card img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
-.card .in{padding:22px 22px 24px}
+.card .in{padding:24px 22px}
 .card h3{font-weight:800;font-stretch:75%;font-size:32px;letter-spacing:-.005em;margin-bottom:12px}
 .card dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-top:1.5px solid var(--line)}
 dt{color:var(--mid)}dd{font-weight:600;overflow-wrap:anywhere}
 .acts{display:grid;gap:10px;margin-top:18px}
 #done{font-size:16px;margin-top:12px;color:var(--mid);min-height:1.5em}
 
+.bar{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .visit{background:var(--ink);color:#fff}
 .visit .lead{color:#ecdccf}
 .visit .g{display:grid;gap:44px}
@@ -82,18 +72,15 @@ dt{color:var(--mid)}dd{font-weight:600;overflow-wrap:anywhere}
 .visit .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .visit :focus-visible{outline-color:var(--butter)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-#open{font-size:26px;font-weight:750;line-height:1.2;color:var(--butter);margin-bottom:16px}
+
 .hrs div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1.5px solid #75543f}
 .hrs dt{color:#ecdccf}
-footer{color:#d6c2b3;font-size:15px;margin-top:64px}footer p{max-width:80ch}
+footer{color:#d6c2b3;font-size:15px;margin-top:64px;padding-bottom:60px}footer p{max-width:80ch}
 
-@media(max-width:959px){.say{padding-inline:var(--pad)}}
 @media(min-width:960px){
  
- .hero .g{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:32px;max-width:1360px;margin:auto;padding:0 var(--pad) 40px;min-height:min(780px,calc(100vh - 110px))}
- .say{padding:14px 0 0;grid-column:1}.stage{grid-column:1;height:auto;min-height:430px;margin:0 0 -40px -20px}
- .panel{grid-column:2;grid-row:1/3;border-radius:28px;padding:28px;align-self:center}
- .opts{min-height:168px}.go{grid-template-columns:1fr}
+ .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:0 48px;padding-top:28px;min-height:min(600px,calc(100vh - 130px))}
+ .copy{padding-bottom:64px;align-self:center}#dog{height:min(480px,38vw)}.bar{display:none}footer{padding-bottom:0}
  .does{grid-template-columns:5fr 6fr;gap:80px}
  .form{grid-template-columns:1fr 420px;gap:72px}.card{position:sticky;top:24px}
  .visit .g{grid-template-columns:6fr 5fr;gap:80px;align-items:end}
@@ -102,52 +89,46 @@ footer{color:#d6c2b3;font-size:15px;margin-top:64px}footer p{max-width:80ch}
 </style></head><body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
 <main>
-<div class="hero">
- <header class="w"><a href="#top" id="top">Shih Tzu's Forever<br>Grooming</a><a class="btn" href="#book">Book</a></header>
- <div class="g">
-  <div class="say"><h1>Show us the haircut.</h1><p>Slide the scissors up to trim the coat. Tap the dog for a shake.</p></div>
-  <div class="stage"><canvas id="cv" role="img" aria-label="A drawing of a shih tzu wearing the haircut you chose"></canvas>
-   <button id="cut" role="slider" aria-label="Coat length" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#3d2314" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23" cy="8" r="4"/><circle cx="23" cy="22" r="4"/><path d="M19.6 10.2 3 21M19.6 19.8 3 9"/></svg></button></div>
-  <div class="panel">
-   <p id="len" aria-live="polite"></p><p id="care"></p>
-   <div class="tabs" role="tablist" aria-label="Parts of the haircut"></div>
-   <div class="opts" id="opts" role="tabpanel"></div>
-   <div class="go"><a class="btn" href="#book" id="use">Book this haircut</a><button class="btn line" id="save">Save picture</button></div>
-  </div>
- </div>
-</div>
+<div class="hero"><header class="w"><a href="#top" id="top">Shih Tzu's Forever<br>Grooming</a><a class="btn" href="tel:+12042212811">(204) 221-2811</a></header>
+ <div class="w top"><div class="copy"><h1>Dog and cat grooming in Transcona</h1><p>Baths, haircuts and nail trims for pets of every size, at 103 Regent Ave W.</p>
+  <div class="row"><a class="btn" href="#book">Book an appointment</a><a class="btn line" href="#visit">Hours and directions</a></div>
+  <p class="facts"><b id="open"></b>Treating pets like family since 2006.</p></div>
+  <canvas id="dog" role="img" aria-label="Drawing of a freshly groomed shih tzu with a blue bow"></canvas></div></div>
 
 <section><div class="w does">
- <div><h2>Where your pet is treated like family</h2><p class="lead">A neighbourhood grooming shop on Regent Avenue in Transcona, in business since 2006. Dogs of every size are welcome, and so are cats.</p></div>
+ <div><h2>What we do</h2><p class="lead">Small, medium and large dogs, and cats too. If your pet is nervous, older or has never been groomed, tell us when you book so we can plan for it.</p></div>
  <ul>
-  <li><h3>Bath</h3><p>Washed, dried and brushed out, so they come home soft.</p></li>
-  <li><h3>Haircut</h3><p>From a light tidy to a whole new look. Bring the picture you made above, or a photo you love.</p></li>
-  <li><h3>Nails</h3><p>A trim to keep them comfortable. Add a little polish if your pet is the type.</p></li>
+  <li><h3>Bath</h3><p>Washed, dried and brushed out.</p><a href="#book" data-add="Bath">Book a bath</a></li>
+  <li><h3>Haircut</h3><p>From a light tidy to a full restyle. You can pick the length when you book, or bring a photo.</p><a href="#book" data-add="Haircut">Book a haircut</a></li>
+  <li><h3>Nail trim</h3><p>On its own or together with a bath or haircut.</p><a href="#book" data-add="Nail trim">Book a nail trim</a></li>
  </ul></div></section>
 
-<section class="book" id="book"><div class="w"><h2>One message, nothing forgotten</h2><p class="lead">Tap what fits. The card fills itself in, and the shop gets everything it needs to offer you a time.</p>
+<section class="book" id="book"><div class="w"><h2>Book an appointment</h2><p class="lead">Answer a few questions and send them as one message. The shop replies with a time. Prefer to talk? Call <a href="tel:+12042212811">(204) 221-2811</a>.</p>
  <div class="form"><div>
   <fieldset><legend>Who is coming in?</legend><div class="chips" data-g="kind"></div><div class="chips" data-g="size" id="sizes"></div></fieldset>
   <div class="fld"><label class="lab" for="pet">Your pet's name</label><input type="text" id="pet" maxlength="30" autocomplete="off"></div>
-  <fieldset class="fld"><legend>What do they need?</legend><div class="chips" data-m="need"></div></fieldset>
+  <fieldset class="fld"><legend>What do they need?</legend><div class="chips" data-m="need"></div>
+   <div class="cutbox" id="hair" hidden><b class="lab" style="margin:0 0 12px">How long should the coat be?</b><div class="chips" data-g="len"></div><p class="hint" id="lenhint"></p>
+    <div id="shape" hidden><canvas id="cutpic" role="img" aria-label="Drawing of the haircut you chose on a shih tzu"></canvas><p class="hint">Shown on a shih tzu. It will look a little different on other breeds, and a matted coat may need to go shorter.</p><h3>Face</h3><div class="chips" data-g="face"></div><h3>Ears</h3><div class="chips" data-g="ears"></div></div></div></fieldset>
   <fieldset class="fld"><legend>Anything we should know first?</legend><div class="chips" data-m="know"></div></fieldset>
   <fieldset class="fld"><legend>Which days work?</legend><div class="days" data-m="day"></div><div class="chips" data-g="time" style="margin-top:10px"></div><p class="hint" id="dayhint"></p></fieldset>
   <fieldset class="fld"><legend>How should we remind you?</legend><div class="chips" data-g="remind"></div></fieldset>
   <div class="fld"><label class="lab" for="you">Your name</label><input type="text" id="you" maxlength="40" autocomplete="name"></div>
  </div>
- <div class="card"><figure id="fig"><img id="pic" alt="The haircut you chose"></figure><div class="in"><h3 id="ct"></h3><dl id="sum"></dl>
+ <div class="card"><div class="in"><h3>Your request</h3><dl id="sum"></dl>
   <div class="acts"><a class="btn" id="sms">Send as a text</a><button class="btn line" id="copy">Copy the request</button></div>
   <p id="done" role="status">In this concept the text opens without a number, so nothing reaches the shop by accident.</p></div></div>
  </div></div></section>
 
-<section class="visit"><div class="w"><div class="g"><div><h2>103 Regent Ave W</h2><p class="lead">Transcona, Winnipeg, MB R2C 1R1</p>
+<section class="visit" id="visit"><div class="w"><div class="g"><div><h2>103 Regent Ave W</h2><p class="lead">Transcona, Winnipeg, MB R2C 1R1</p>
  <div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=103+Regent+Ave+W+Winnipeg+MB+R2C+1R1" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="tel:+12042212811">Call (204) 221-2811</a><a class="btn line" href="https://www.facebook.com/thegroomingmachine/" target="_blank" rel="noopener">See dogs on Facebook</a></div></div>
- <div><p id="open"></p><dl class="hrs"><div><dt>Monday to Thursday</dt><dd>10 am to 6 pm</dd></div><div><dt>Friday</dt><dd>9 am to 5 pm</dd></div><div><dt>Saturday and Sunday</dt><dd>9 am to 3 pm</dd></div></dl></div></div>
+ <div><dl class="hrs"><div><dt>Monday to Thursday</dt><dd>10 am to 6 pm</dd></div><div><dt>Friday</dt><dd>9 am to 5 pm</dd></div><div><dt>Saturday and Sunday</dt><dd>9 am to 3 pm</dd></div></dl></div></div>
  <footer><p>Holiday hours can differ, so check before you come. This page is a design concept by Falcon Builds and is not run by the shop. Details come from public listings and the shop's Facebook page, December 2026.</p></footer></div></section>
 </main>
+<nav class="bar" aria-label="Contact"><a class="btn" href="#book">Book</a><a class="btn line" href="tel:+12042212811">Call</a></nav>
 <script>
 {
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i);
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -156,16 +137,9 @@ const mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return'#'+p.map((v,i)=>Math.round(v+
 /* ---------- the dog ---------- */
 // a: main coat, b: patches. Four tones each, dark to light.
 const tones=(d,l)=>[0,.34,.68,1].map(t=>mix(d,l,t));
-const COATS={gold:{n:'Gold and white',a:tones('#e2cfc0','#fffaf3'),b:tones('#a8622a','#e2a052'),s:['#d98f45','#fffaf3']},
- black:{n:'Black and white',a:tones('#d3d4dc','#ffffff'),b:tones('#201c22','#4d454e'),s:['#2c272e','#ffffff']},
- grey:{n:'Silver and white',a:tones('#d4d6dc','#ffffff'),b:tones('#767985','#b2b6c1'),s:['#969aa7','#ffffff']},
- choc:{n:'Chocolate',a:tones('#5c3420','#94603f'),b:tones('#4a2817','#7a4a2f'),s:['#5c3420','#86553a']},
- white:{n:'All white',a:tones('#dfd3ca','#ffffff'),b:tones('#dccdc1','#fff8ef'),s:['#ffffff','#f4ece5']}};
-const BOWS={none:['No bow',''],blue:['Blue','#2f86c5'],pink:['Pink','#ec6f9e'],lilac:['Lilac','#9a7fd6'],orange:['Orange','#f0712b']};
-const NAILS={none:['Natural',''],pink:['Pink','#ec6f9e'],blue:['Blue','#3f9bdc'],lilac:['Lilac','#9a7fd6'],orange:['Orange','#f0712b']};
-const S={t:.36,face:'round',ears:'bob',bow:'blue',nails:'none',coat:'gold'};
+const COAT={a:tones('#e2cfc0','#fffaf3'),b:tones('#a8622a','#e2a052')};
 const FACE={short:20,round:46,long:118},EARS={short:20,bob:62,long:178};
-const A={t:S.t,f:FACE.round,e:EARS.bob}; // animated values
+const A={}; // the cut being drawn
 const GY=640; // floor
 const L=[]; // body locks
 const body=[],legs=[],tail=[],ears=[],head=[],knot=[],stache=[];
@@ -184,139 +158,93 @@ for(let r=9;r>=0;r--){const q=.16+r*.093,n=Math.round(9+r*5.2);for(let i=0;i<n;i
 for(let i=0;i<26;i++)knot.push({v:(i/25-.5)*2,w:rr(8,11),c:R(),p:R(),k:rr(.85,1.1),z:Math.abs(i/25-.5)>.17?1:0});
 knot.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
 
-let sh=0,time=0,wind=0,windV=0,blink=0,clip=[],c,PAL;
+let c,PAL;
 const lenOf=t=>13+Math.pow(t,1.7)*330;
 const tone=(o,z,dk=0)=>{const p=PAL[z?'b':'a'];return p[cl(Math.floor(A.t<.2&&!dk?1+o.c*2.4:o.c*4)-dk,0,3)]};
 // one lock of hair: root, tip, half width, sideways bend
 const lock=(x,y,tx,ty,w,f,b=0)=>{const mx=(x+tx)/2+b,my=(y+ty)/2,dx=tx-x,dy=ty-y,m=Math.hypot(dx,dy)||1,q=.3+.6*cl((40-m)/28),nx=-dy/m*w,ny=dx/m*w;
  c.fillStyle=f;c.beginPath();c.moveTo(x-nx*q,y-ny*q);c.quadraticCurveTo(mx-nx*1.25,my-ny*1.25,tx,ty);c.quadraticCurveTo(mx+nx*1.25,my+ny*1.25,x+nx*q,y+ny*q);c.closePath();c.fill()};
-const sway=(o,l)=>(wind*(.6+o.p*.6)+(sh?Math.sin(time*27+o.p*1.4+(o.x||300)*.006)*sh*.34:0))*l;
 const ell=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()};
 
 function leg(g,l){const far=g.far;c.fillStyle=PAL.a[far?0:1];c.beginPath();c.roundRect(g.x-27,450,54,180,24);c.fill();
  const py=GY-14;ell(g.x-5,py,40,20,PAL.a[far?0:2]);
  if(!far)for(let i=0;i<3;i++){const nx=g.x-27+i*18;c.strokeStyle=PAL.a[0];c.lineWidth=3;c.lineCap='round';if(i){c.beginPath();c.moveTo(nx-8,py-3);c.lineTo(nx-9,py+11);c.stroke()}
-  ell(nx-1,py+11,6.5,6,S.nails=='none'?mix(PAL.a[0],'#3d2314',.42):NAILS[S.nails][1])}
- const q=cl(l*.34,11,62);for(const o of g.l){const k=q*o.k,ty=Math.min(GY-20,o.y+k);lock(o.x,o.y,o.x+o.d*k*.4+sway(o,k),ty,o.w,tone(o,0,far?2:0))}}
+  ell(nx-1,py+11,6.5,6,mix(PAL.a[0],'#3d2314',.42))}
+ const q=cl(l*.34,11,62);for(const o of g.l){const k=q*o.k,ty=Math.min(GY-20,o.y+k);lock(o.x,o.y,o.x+o.d*k*.4,ty,o.w,tone(o,0,far?2:0))}}
 
-function dog(ctx,opt={}){c=ctx;PAL=COATS[S.coat];const l=lenOf(A.t),jx=sh?Math.sin(time*27)*sh*9:0;
+function dog(ctx){c=ctx;PAL=COAT;const l=lenOf(A.t);
  // tail
- const tl=22+Math.min(l,240)*.42;for(const o of tail){const k=tl*o.k*(1-Math.abs(o.t-.6)*.6),dx=.55-o.t*1.2+o.s*.35;lock(o.x,o.y,o.x+dx*k+sway(o,k),o.y+k*(.55+o.t*.5)*(o.s>-.2?1:-.35),o.w,tone(o,o.z),dx*8)}
+ const tl=22+Math.min(l,240)*.42;for(const o of tail){const k=tl*o.k*(1-Math.abs(o.t-.6)*.6),dx=.55-o.t*1.2+o.s*.35;lock(o.x,o.y,o.x+dx*k,o.y+k*(.55+o.t*.5)*(o.s>-.2?1:-.35),o.w,tone(o,o.z),dx*8)}
  legs.filter(g=>g.far).forEach(g=>leg(g,l));
  c.fillStyle=PAL.a[0];c.beginPath();c.ellipse(572,392,232,92,0,0,TAU);c.fill();
  legs.filter(g=>!g.far).forEach(g=>leg(g,l));
  for(const o of body){const k=l*o.k,top=cl((430-o.y)/130),out=o.d*Math.min(k*.24,34);let ty=o.y+k*(1-.12*top);if(ty>GY-6)ty=GY-6-o.p*9;
-  lock(o.x,o.y,o.x+out+(A.t<.3?5:0)+sway(o,Math.min(k,170)),ty,o.w,tone(o,o.z,l>60&&o.y>430?1:0),out*.5)}
- for(const o of spine){const k=Math.min(l,60)*.5+12;lock(o.x-6,o.y+4,o.x+k*.75+sway(o,k),o.y-3+k*.24,o.w,tone(o,o.z),2)}
+  lock(o.x,o.y,o.x+out+(A.t<.3?5:0),ty,o.w,tone(o,o.z,l>60&&o.y>430?1:0),out*.5)}
+ for(const o of spine){const k=Math.min(l,60)*.5+12;lock(o.x-6,o.y+4,o.x+k*.75,o.y-3+k*.24,o.w,tone(o,o.z),2)}
  // head
- c.save();c.translate(300+jx,300);c.rotate((sh?Math.sin(time*27+.7)*sh*.2:0)+(opt.tilt||0));c.translate(-300,-300);
- for(const o of ears){const k=A.e*o.k;lock(o.x,o.y,o.x+o.s*(4+k*.1)+sway(o,k),o.y+k*(1-o.i*.03),o.w,tone(o,1),o.s*Math.min(12,k*.13))}
+ c.save();
+ for(const o of ears){const k=A.e*o.k;lock(o.x,o.y,o.x+o.s*(4+k*.1),o.y+k*(1-o.i*.03),o.w,tone(o,1),o.s*Math.min(12,k*.13))}
  ell(300,280,104,98,PAL.b[1]);
  const f=A.f,rl=Math.min(f,54);
  for(const o of head){const cx=Math.cos(o.a),sy=Math.sin(o.a),lo=cl((sy+.25)/1.1),k=(rl+(f-rl)*lo)*o.k*(.5+o.q*.55),dr=cl((f-54)/64)*lo;
-  lock(o.x,o.y,o.x+cx*k*(1-dr*.72)+sway(o,k*.5),o.y+(sy*(1-dr)+dr*1.05)*k,o.w,tone(o,o.z),cx*dr*12)}
+  lock(o.x,o.y,o.x+cx*k*(1-dr*.72),o.y+(sy*(1-dr)+dr*1.05)*k,o.w,tone(o,o.z),cx*dr*12)}
  // top knot, only with a long face
- const kn=cl((f-60)/50);if(kn>0){for(const o of knot){const k=88*kn*o.k,a=o.v*1.25;lock(300+o.v*9,194,300+Math.sin(a)*k*1.05+sway(o,k),194-Math.cos(a)*k*.8+Math.abs(o.v)*k*.5,o.w,tone(o,o.z),o.v*16)}}
+ const kn=cl((f-60)/50);if(kn>0){for(const o of knot){const k=88*kn*o.k,a=o.v*1.25;lock(300+o.v*9,194,300+Math.sin(a)*k*1.05,194-Math.cos(a)*k*.8+Math.abs(o.v)*k*.5,o.w,tone(o,o.z),o.v*16)}}
  // muzzle
  ell(300,322,44,27,PAL.a[2]);
  if(f<80){c.strokeStyle='#4a2a1c';c.lineWidth=5;c.lineCap='round';ell(300,344,13,14,'#ee8296');c.beginPath();c.moveTo(273,336);c.quadraticCurveTo(287,350,300,336);c.quadraticCurveTo(313,350,327,336);c.stroke()}
- const ml=f<30?13:f<80?25:92;for(const o of stache){const k=(f<80?ml:ml*cl(f/118))*o.k,dn=cl((f-46)/60);lock(o.x,o.y-7,o.x+o.s*k*(.85-dn*.55)*(.35+o.v*.75)+sway(o,k*.4),o.y+k*(.28+dn*.72)-(f<80?6:0),o.w,tone(o,0),o.s*8)}
+ const ml=f<30?13:f<80?25:92;for(const o of stache){const k=(f<80?ml:ml*cl(f/118))*o.k,dn=cl((f-46)/60);lock(o.x,o.y-7,o.x+o.s*k*(.85-dn*.55)*(.35+o.v*.75),o.y+k*(.28+dn*.72)-(f<80?6:0),o.w,tone(o,0),o.s*8)}
  // eyes and nose
- const ec=S.coat=='choc'||S.coat=='black'?'#0f0b0c':'#2a1710';[-1,1].forEach(s=>{const x=300+s*47,y=272;ell(x,y+1,25,24,mix(PAL.b[0],'#2a1710',.45));
-  if(blink>.5){c.strokeStyle='#1c0f0a';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(x-17,y+3);c.quadraticCurveTo(x,y+15,x+17,y+3);c.stroke()}
-  else{ell(x,y,21,21.5,ec);ell(x,y+7,14,11,'#6b3c22');ell(x,y,12,13,ec);ell(x-7,y-8,6.5,7,'#fff');ell(x+7,y+7,3,3,'#ffffffaa')}});
+ const ec='#2a1710';[-1,1].forEach(s=>{const x=300+s*47,y=272;ell(x,y+1,25,24,mix(PAL.b[0],'#2a1710',.45));
+  ell(x,y,21,21.5,ec);ell(x,y+7,14,11,'#6b3c22');ell(x,y,12,13,ec);ell(x-7,y-8,6.5,7,'#fff');ell(x+7,y+7,3,3,'#ffffffaa')});
  c.fillStyle='#24140e';c.beginPath();c.moveTo(278,299);c.quadraticCurveTo(300,288,322,299);c.quadraticCurveTo(325,313,300,324);c.quadraticCurveTo(275,313,278,299);c.fill();ell(292,299,7,3.2,'#ffffff66',-.2);
- if(S.bow!='none'){const b=BOWS[S.bow][1],top=kn>.4;c.save();c.translate(top?300:386,top?196:200);c.rotate(top?0:.5);c.scale(1.05,1.05);
+ if(A.bow){const b='#2f86c5',top=kn>.4;c.save();c.translate(top?300:386,top?196:200);c.rotate(top?0:.5);c.scale(1.05,1.05);
   [-1,1].forEach(s=>{c.fillStyle=mix(b,'#24140e',.16);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(s*14,26,s*31,35);c.lineTo(s*36,20);c.quadraticCurveTo(s*18,12,0,0);c.fill();
    c.fillStyle=b;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(s*18,-30,s*52,-34,s*50,-4);c.bezierCurveTo(s*52,24,s*20,20,0,0);c.fill();c.fillStyle=mix(b,'#24140e',.22);c.beginPath();c.moveTo(s*4,0);c.quadraticCurveTo(s*20,-11,s*33,-8);c.quadraticCurveTo(s*20,2,s*4,0);c.fill()});
   ell(0,0,10.5,12,mix(b,'#ffffff',.25));c.restore()}
  c.restore()}
 
-const cv=$('cv'),cx=cv.getContext('2d');let V={};
-const hero=document.querySelector('.hero');let fl0=0;const floor=()=>{const f=Math.round(hero.getBoundingClientRect().bottom-cv.getBoundingClientRect().top-V.oy-V.s*600);if(f!=fl0){fl0=f;hero.style.background=`linear-gradient(to top,var(--deep) ${f}px,var(--butter) ${f}px)`}};
-function frame(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const s=Math.min(w/880,h/620),ox=(w-s*880)/2-s*112,oy=h-s*690;V={s,ox,oy,w,h};
- cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);floor();
- cx.setTransform(d*s,0,0,d*s,d*ox,d*oy);ell2(cx,560,GY-2,330,22,'#d9981599');
- // length scale beside the dog
- cx.strokeStyle='#3d231466';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(RX,Y1);cx.lineTo(RX,Y0);cx.stroke();for(let i=0;i<=6;i++){const y=Y0+(Y1-Y0)*i/6;cx.beginPath();cx.moveTo(RX-10,y);cx.lineTo(RX+10,y);cx.stroke()}
- for(const p of clip)if(p.y>=GY-14)tuft(p);dog(cx);for(const p of clip)if(p.y<GY-14)tuft(p);
- const b=$('cut');b.style.left=ox+s*RX+'px';b.style.top=oy+s*(Y0+(Y1-Y0)*A.t)+'px'}
-const RX=905,Y0=300,Y1=610;
-const ell2=(x,a,b,r,q,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,q,0,0,TAU);x.fill()};
-const tuft=p=>{c=cx;c.globalAlpha=cl(p.life);lock(p.x,p.y,p.x+Math.cos(p.a)*p.l,p.y+Math.sin(p.a)*p.l*.6,6,p.f,8);c.globalAlpha=1};
 
-let raf=0,last=0,trimFrom=S.t;
-function tick(n){const dt=Math.min(.033,(n-last)/1000||.016);last=n;time+=dt;let busy=false;
- const go=(k,to,sp)=>{const d=to-A[k];if(Math.abs(d)>(k=='t'?.002:.4)){A[k]+=d*Math.min(1,dt*sp);busy=true}else A[k]=to};
- const b4=A.t;go('t',S.t,13);go('f',FACE[S.face],10);go('e',EARS[S.ears],10);
- if(A.t<b4-.002&&!still){const m=Math.min(7,Math.ceil((b4-A.t)*130));for(let i=0;i<m&&clip.length<90;i++){const x=rr(360,790);clip.push({x,y:Math.min(GY-30,rr(440,470)+lenOf(A.t)),vx:rr(-50,50),vy:rr(-40,30),a:rr(0,6),va:rr(-5,5),l:rr(16,34),f:COATS[S.coat][zoneB(x,rr(340,440))?'b':'a'][Math.floor(rr(1,4))],life:2.6})}}
- windV+=((b4-A.t)*-9-wind*70-windV*7)*dt;wind+=windV*dt;if(Math.abs(wind)+Math.abs(windV)*.1>.002)busy=true;else wind=windV=0;
- if(sh>0){sh=Math.max(0,sh-dt*.95);busy=true}
- for(const p of clip){if(p.y<GY-12){p.vy+=430*dt;p.vx*=.985;p.vy=Math.min(p.vy,250);p.x+=(p.vx+Math.sin(time*6+p.a)*22)*dt;p.y+=p.vy*dt;p.a+=p.va*dt}else p.life-=dt}clip=clip.filter(p=>p.life>0);if(clip.length)busy=true;
- frame();if(busy)raf=requestAnimationFrame(tick);else{raf=0;snap()}}
-const wake=()=>{if(still){A.t=S.t;A.f=FACE[S.face];A.e=EARS[S.ears];sh=0;frame();snap();return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-const shot=(w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d'),s=Math.min(w/800,h/640);x.fillStyle='#ffd55c';x.fillRect(0,0,w,h);x.fillStyle='#f7bd2c';x.fillRect(0,h-s*70,w,s*70);x.setTransform(s,0,0,s,(w-s*800)/2-s*130,h-s*668);const q=[sh,wind];sh=wind=0;ell2(x,560,GY-2,320,20,'#d9981599');dog(x);[sh,wind]=q;return o};
-let snT;const snap=()=>{clearTimeout(snT);snT=setTimeout(()=>{$('pic').src=shot(760,420).toDataURL('image/jpeg',.88)},120)};
-
-/* ---------- choosing the cut ---------- */
-const LENS=[['Quarter inch','Very short and smooth. The least brushing at home.'],['Half inch','Short and tidy. A quick brush now and then keeps it neat.'],['One inch','The classic puppy cut. Soft all over and easy to look after.'],['Two inches','Fluffy, with a rounder shape. Brush every few days.'],['Three inches','Long enough to swing. Plan to brush most days.'],['Long, off the floor','A full coat without the mop. Needs a brush every day.'],['Floor length','The full show coat. Beautiful, and a daily job.']];
-const li=()=>Math.round(S.t*6);
-const PRE={puppy:['Puppy cut',{t:2/6,face:'round',ears:'bob'}],summer:['Summer short',{t:0,face:'short',ears:'short'}],teddy:['Teddy bear',{t:.5,face:'round',ears:'short'}],show:['Show coat',{t:1,face:'long',ears:'long'}]};
-const TABS={cut:'Cut',face:'Face',ears:'Ears',extra:'Extras',coat:'Colour'};let tab='cut';
-const chip=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',!!on);b.onclick=f;return b};
-const sw=(t,bg,on,f,al)=>{const b=document.createElement('button');b.type='button';b.className='sw';b.setAttribute('aria-pressed',!!on);if(al)b.setAttribute('aria-label',al);b.innerHTML=`<i style="background:${bg}"></i>`;b.append(t);b.onclick=f;return b};
-const set=o=>{Object.assign(S,o);wind+=.02;ui();wake()};
-function opts(){const o=$('opts'),kids=[];
- if(tab=='cut')for(const k in PRE){const v=PRE[k][1];kids.push(chip(PRE[k][0],Math.abs(v.t-S.t)<.03&&v.face==S.face&&v.ears==S.ears,()=>set(v)))}
- if(tab=='face')[['short','Short and clean'],['round','Round teddy'],['long','Long with a top knot']].forEach(([k,n])=>kids.push(chip(n,S.face==k,()=>set({face:k}))));
- if(tab=='ears')[['short','Short'],['bob','Bobbed'],['long','Long']].forEach(([k,n])=>kids.push(chip(n,S.ears==k,()=>set({ears:k}))));
- if(tab=='coat')for(const k in COATS){const[a,b]=COATS[k].s;kids.push(sw(COATS[k].n,`linear-gradient(135deg,${a} 50%,${b} 50%)`,S.coat==k,()=>set({coat:k})))}
- if(tab=='extra'){for(const[key,T,l]of[['bow',BOWS,'Bow'],['nails',NAILS,'Nail polish']]){const d=document.createElement('div');d.setAttribute('role','group');d.setAttribute('aria-label',l);d.style.cssText='display:flex;gap:6px;align-items:start;width:100%';const s=document.createElement('b');s.textContent=l;s.style.cssText='width:52px;line-height:1.15;padding-top:4px;font-size:15px';d.append(s);for(const k in T)d.append(sw('',T[k][1]||'linear-gradient(135deg,#fff 46%,#b9a598 47% 53%,#fff 54%)',S[key]==k,()=>set({[key]:k}),l+': '+T[k][0]));d.querySelectorAll('.sw').forEach(b=>b.style.width='46px');kids.push(d)}}
- const i=[...o.querySelectorAll('button')].indexOf(document.activeElement);o.replaceChildren(...kids);if(i>=0)o.querySelectorAll('button')[i]?.focus({preventScroll:true})}
-const tb=document.querySelector('.tabs');for(const k in TABS){const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=TABS[k];b.dataset.k=k;b.onclick=()=>{tab=k;ui()};tb.append(b)}
-tb.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const K=Object.keys(TABS);tab=K[(K.indexOf(tab)+d+K.length)%K.length];ui();tb.querySelector(`[data-k=${tab}]`).focus()};
-function ui(){const i=li();$('len').textContent=LENS[i][0];$('care').textContent=LENS[i][1];const b=$('cut');b.setAttribute('aria-valuenow',Math.round(S.t*100));b.setAttribute('aria-valuetext',LENS[i][0]);
- for(const x of tb.children){x.setAttribute('aria-selected',x.dataset.k==tab);x.tabIndex=x.dataset.k==tab?0:-1}opts();sum()}
-const cut=$('cut');let grab=null;
-cut.onpointerdown=e=>{grab=e.clientY-cut.getBoundingClientRect().top-28;cut.setPointerCapture(e.pointerId)};
-cut.onpointermove=e=>{if(grab===null)return;const y=(e.clientY-grab-cv.getBoundingClientRect().top-V.oy)/V.s;S.t=cl((y-Y0)/(Y1-Y0));ui();wake()};
-cut.onpointerup=cut.onpointercancel=()=>grab=null;
-cut.onkeydown=e=>{const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!d&&e.key!='Home'&&e.key!='End')return;e.preventDefault();set({t:e.key=='Home'?0:e.key=='End'?1:cl((li()+d)/6)})};
-cv.onclick=()=>{if(!still){sh=1;wake()}};
-const styleText=()=>`${LENS[li()][0].toLowerCase()} on the body, ${{short:'short clean face',round:'round teddy face',long:'long face with a top knot'}[S.face]}, ${{short:'short',bob:'bobbed',long:'long'}[S.ears]} ears`+(S.bow!='none'?`, ${BOWS[S.bow][0].toLowerCase()} bow`:'')+(S.nails!='none'?`, ${NAILS[S.nails][0].toLowerCase()} nail polish`:'');
-$('save').onclick=()=>{const a=document.createElement('a');shot(1400,1050).toBlob(b=>{a.href=URL.createObjectURL(b);a.download='my-dogs-haircut.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('save').textContent='Saved';setTimeout(()=>$('save').textContent='Save picture',1800)},'image/jpeg',.92)};
-$('use').onclick=()=>{F.kind='Dog';F.need.add('Haircut');F.cut=true;form()};
+// paint one still picture of the dog, standing on the bottom edge of its canvas
+function paint(cv,cut){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d'),s=Math.min(w/800,h/590);
+ x.setTransform(d*s,0,0,d*s,d*((w-s*740)/2-s*145),d*(h-s*668));x.fillStyle='#d9981588';x.beginPath();x.ellipse(550,GY-2,310,18,0,0,TAU);x.fill();
+ A.t=cut.t;A.f=FACE[cut.face];A.e=EARS[cut.ears];A.bow=cut.bow;dog(x)}
 
 /* ---------- booking request ---------- */
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const F={kind:'Dog',size:'Small',need:new Set(['Haircut']),know:new Set(),day:new Set(),time:'Any time',remind:'Text',cut:true};
-const G={kind:['Dog','Cat'],size:['Small','Medium','Large'],time:['Morning','Afternoon','Any time'],remind:['Text','Phone call','Email']};
+const LEN={'Not sure yet':[.36,'Leave it open and the groomer can suggest a length when you arrive.'],'Very short':[0,'About a quarter inch. The least brushing at home.'],'Short':[2/6,'About one inch. The classic puppy cut, easy to look after.'],'Medium':[.5,'About two inches. Fluffy, and needs a brush every few days.'],'Long':[1,'Full length. Needs a brush every day.']};
+const FC={'Short and clean':'short','Round':'round','Long':'long'},ER={'Short':'short','Medium':'bob','Long':'long'};
+const F={kind:'Dog',size:'',need:new Set(),know:new Set(),day:new Set(),time:'Any time',remind:'Text',len:'Not sure yet',face:'Round',ears:'Medium'};
+const G={kind:['Dog','Cat'],size:['Small','Medium','Large'],time:['Morning','Afternoon','Any time'],remind:['Text','Phone call','Email'],len:Object.keys(LEN),face:Object.keys(FC),ears:Object.keys(ER)};
 const M={need:['Bath','Haircut','Nail trim'],know:['First visit','Nervous','Older pet','Puppy or kitten','Matted coat','Sore spots','Wary of other dogs'],day:DAYS};
+const chip=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',!!on);b.onclick=f;return b};
+const dogCut=()=>F.kind=='Dog'&&F.need.has('Haircut'),chosen=()=>dogCut()&&F.len!='Not sure yet';
 function form(){document.querySelectorAll('[data-g],[data-m]').forEach(el=>{const g=el.dataset.g,m=el.dataset.m,ix=[...el.children].indexOf(document.activeElement);
   el.replaceChildren(...(g?G[g].map(v=>chip(v,F[g]==v,()=>{F[g]=v;form()})):M[m].map(v=>chip(v,F[m].has(v),()=>{F[m].has(v)?F[m].delete(v):F[m].add(v);form()}))));if(ix>=0)el.children[ix].focus({preventScroll:true})});
- $('sizes').style.display=F.kind=='Cat'?'none':'';
- const d=[...F.day],n=[];if(!d.length||d.some(x=>DAYS.indexOf(x)<4))n.push('Monday to Thursday 10 to 6');if(!d.length||d.includes('Fri'))n.push('Friday 9 to 5');if(!d.length||d.some(x=>DAYS.indexOf(x)>4))n.push('weekends 9 to 3');const s=n.join(', ');$('dayhint').textContent='Open '+s+'.';sum()}
-const withCut=()=>F.kind=='Dog'&&F.need.has('Haircut');
-const rows=()=>{const pet=$('pet').value.trim(),r=[];r.push(['Pet',[pet,(F.kind=='Dog'?F.size.toLowerCase()+' dog':'cat')].filter(Boolean).join(', ').replace(/^./,x=>x.toUpperCase())]);
- r.push(['Needs',M.need.filter(v=>F.need.has(v)).join(', ')||'Not chosen yet']);if(withCut())r.push(['Haircut',styleText().replace(/^./,x=>x.toUpperCase())]);
+ $('sizes').hidden=F.kind=='Cat';$('hair').hidden=!dogCut();$('shape').hidden=!chosen();$('lenhint').textContent=LEN[F.len][1];
+ if(chosen())paint($('cutpic'),{t:LEN[F.len][0],face:FC[F.face],ears:ER[F.ears]});
+ const d=[...F.day],n=[];if(!d.length||d.some(x=>DAYS.indexOf(x)<4))n.push('Monday to Thursday 10 to 6');if(!d.length||d.includes('Fri'))n.push('Friday 9 to 5');if(!d.length||d.some(x=>DAYS.indexOf(x)>4))n.push('weekends 9 to 3');$('dayhint').textContent='Open '+n.join(', ')+'.';sum()}
+const up=s=>s.replace(/^./,x=>x.toUpperCase());
+const rows=()=>{const r=[['Pet',up([$('pet').value.trim(),F.kind=='Dog'?(F.size.toLowerCase()+' dog').trim():'cat'].filter(Boolean).join(', '))]];
+ r.push(['Needs',M.need.filter(v=>F.need.has(v)).join(', ')||'Not chosen yet']);
+ if(dogCut())r.push(['Haircut',chosen()?`${F.len} on the body, ${F.face.toLowerCase()} face, ${F.ears.toLowerCase()} ears`:'Please suggest a length']);
  if(F.know.size)r.push(['Please note',M.know.filter(v=>F.know.has(v)).join(', ')]);
  r.push(['Days',(DAYS.filter(v=>F.day.has(v)).join(', ')||'Any day')+', '+F.time.toLowerCase()]);r.push(['Reminder',F.remind]);const y=$('you').value.trim();if(y)r.push(['Owner',y]);return r};
 const text=()=>'Hi! I would like to book a grooming appointment.\n'+rows().map(r=>r.join(': ')).join('\n');
-function sum(){const p=$('pet').value.trim();$('ct').textContent=p?p+(/s$/i.test(p)?"' visit":"'s visit"):'Your visit';$('fig').hidden=!withCut();
- $('sum').replaceChildren(...rows().map(([a,b])=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);return d}));$('sms').href='sms:?&body='+encodeURIComponent(text())}
+function sum(){$('sum').replaceChildren(...rows().map(([a,b])=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);return d}));$('sms').href='sms:?&body='+encodeURIComponent(text())}
 $('pet').oninput=$('you').oninput=sum;
+document.querySelectorAll('[data-add]').forEach(a=>a.onclick=()=>{F.need.add(a.dataset.add);form()});
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text())}catch{const t=document.createElement('textarea');t.value=text();document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}$('done').textContent=ok?'Copied. Paste it into a text, an email or Messenger.':'Copying is blocked here. Press and hold the card to copy it.'};
 
 /* ---------- open now, in Winnipeg time ---------- */
 const H={Mon:[10,18],Tue:[10,18],Wed:[10,18],Thu:[10,18],Fri:[9,17],Sat:[9,15],Sun:[9,15]};
 function open(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Winnipeg',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
  const h=+p.hour+p.minute/60,[a,b]=H[p.weekday],nx=DAYS[(DAYS.indexOf(p.weekday)+1)%7],f=v=>v>12?v-12+' pm':v+' am';
- $('open').textContent=h<a?`Usually opens today at ${f(a)}`:h<b?`Usually open now, until ${f(b)}`:`Closed for today. Usually opens tomorrow at ${f(H[nx][0])}`}
+ $('open').textContent=h<a?`Usually opens today at ${f(a)}`:h<b?`Usually open now, until ${f(b)}`:`Closed now. Opens tomorrow at ${f(H[nx][0])}`}
 open();setInterval(open,6e4);
-form();ui();frame();snap();
-addEventListener('resize',()=>frame());document.addEventListener('visibilitychange',()=>{if(!document.hidden)frame()});
-if(!still)setInterval(()=>{if(document.hidden||raf||cv.getBoundingClientRect().bottom<0)return;blink=1;frame();setTimeout(()=>{blink=0;if(!raf)frame()},130)},4200);
+form();
+const heroDog=()=>paint($('dog'),{t:2/6,face:'round',ears:'bob',bow:1});heroDog();
+addEventListener('resize',()=>{heroDog();if(chosen())form()});
 }
 
 </script></body></html>
