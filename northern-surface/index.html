@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northern Surface concept</title>
+<meta name="description" content="Vinyl plank, vinyl tile, rubber flooring and soundproofing for homes and businesses in Winnipeg. Drop something on each floor and see who it wakes up.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1a40">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c73a2e'/%3E%3Cpath d='M0 36h64v10H0z' fill='%23f2c98c'/%3E%3Cpath d='M0 46h64v7H0z' fill='%232fb893'/%3E%3Ccircle cx='32' cy='22' r='13' fill='%231b1a40'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <div class="stage" id="stage"><canvas id="room" role="img" aria-label="A house cut in half. Things drop on the floor upstairs while a neighbour sleeps downstairs."></canvas></div>
+  <header>
+    <a class="name" href="#top">Northern Surface</a>
+    <nav><a class="hide" href="#layers">What goes under</a><a class="hide" href="#order">Measure a room</a><a class="btn light" href="tel:+12042931660">Call</a></nav>
+  </header>
+  <div class="intro">
+    <h1>Drop something.</h1>
+    <p>Someone is asleep downstairs. Find the floor that lets them stay that way.</p>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="panel">
+    <div class="group"><span id="l1">Floor</span><div class="seg" id="floors" role="group" aria-labelledby="l1"></div></div>
+    <button type="button" class="switch" id="mat" aria-pressed="false"><i></i>Soundproofing</button>
+    <div class="group"><span id="l2">Drop</span><div class="seg items" id="items" role="group" aria-labelledby="l2"></div></div>
+    <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+  </div>
+</section>
+
+<section class="layers" id="layers">
+  <div class="lead">
+    <h2>The floor is only the top part.</h2>
+    <p>Northern Surface supplies what you walk on and what goes underneath, for homes and businesses. Tap a layer to pull it out.</p>
+  </div>
+  <div class="stack">
+    <div class="cake"><canvas id="cake" aria-hidden="true"></canvas></div>
+    <div class="rows" id="rows" role="group" aria-label="Layers of a floor"></div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="lead">
+    <h2>Measure your room.</h2>
+    <p>Put in the size, pick a floor, and send BJ a request that already has the numbers in it.</p>
+  </div>
+  <div class="work">
+    <form id="form">
+      <fieldset><legend>Where is it going?</legend><div class="chips" id="where"></div><p class="tip" id="tip"></p></fieldset>
+      <div class="two">
+        <label for="len">Length, feet<span class="range"><input type="range" id="lenr" min="4" max="60" aria-label="Length slider"><input type="number" id="len" min="1" max="999" step="0.5" inputmode="decimal"></span></label>
+        <label for="wid">Width, feet<span class="range"><input type="range" id="widr" min="4" max="60" aria-label="Width slider"><input type="number" id="wid" min="1" max="999" step="0.5" inputmode="decimal"></span></label>
+      </div>
+      <fieldset><legend>Floor</legend><div class="chips" id="pick"></div></fieldset>
+      <fieldset><legend>Also needed</legend><div class="chips" id="also"></div></fieldset>
+      <label for="who">Your name<input id="who" autocomplete="name"></label>
+    </form>
+    <div class="result">
+      <canvas id="plan" role="img" aria-label="Your room from above, to scale"></canvas>
+      <p class="sum"><b id="sqft"></b><span id="extra"></span></p>
+      <p id="msg"></p>
+      <div class="acts"><a class="btn" id="mail" href="mailto:northernsurfaceca@gmail.com">Email this to BJ</a><button type="button" class="btn line" id="copy">Copy the message</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <h2>Ask BJ about your floor.</h2>
+  <a class="num" href="tel:+12042931660">204-293-1660</a>
+  <div class="foot">
+    <p><a href="mailto:northernsurfaceca@gmail.com">northernsurfaceca@gmail.com</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=496+Ferry+Road+Winnipeg+MB+R3J+1W6">496 Ferry Road, Winnipeg</a><br>Call before you come by.</p>
+    <p>Listed in Manitoba’s Indigenous Business Directory.</p>
+  </div>
+  <p class="fine">This page is a website concept made by Falcon Builds. It is not the official site of Northern Surface. The dropping game is an illustration, not a sound test. Ask for the sound rating of any product before you buy.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
