@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JJJ Automotive concept</title>
+<meta name="description" content="Auto repair at 611 Lorette Ave, Winnipeg. Tap the warning light you see and find out what to do next.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c3326">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230c3326'/%3E%3Cpath d='M12 44a22 22 0 1 1 40 0' fill='none' stroke='%23fff0cf' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 38l11-15' stroke='%23ff7a2f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="cab" id="cab" aria-label="Find your warning light">
+  <canvas id="view" role="img" aria-label="The view from the driver’s seat: a snowy prairie road at sunset over a green dashboard"></canvas>
+  <header>
+    <strong class="name">JJJ Automotive</strong>
+    <a class="btn small" href="tel:+12049751482"><span class="long">(204) 975-1482</span><span class="short">Call</span></a>
+  </header>
+  <div class="hud" id="hud" aria-live="polite"></div>
+  <div class="cluster">
+    <div class="gauges" id="gauges"></div>
+    <div class="lamps" id="lamps" role="group" aria-label="Warning lights"></div>
+  </div>
+</section>
+
+<section class="rated">
+  <div class="odo" id="odo" aria-hidden="true"></div>
+  <div>
+    <h2>Google reviews, and they average 4.9 out of 5.</h2>
+    <blockquote>“They know what they are doing.”</blockquote>
+    <p>That reviewer has four vehicles and takes them all to JJJ. Others mention fair prices and friendly people.</p>
+    <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=JJJ+Automotive+611+Lorette+Ave+Winnipeg" target="_blank" rel="noopener">Read the reviews on Google</a>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="head">
+    <h2>What JJJ works on</h2>
+    <p>Pull a fuse to see when it’s time to call.</p>
+  </div>
+  <div class="box">
+    <div class="fuses" id="fuses"></div>
+    <p class="tell" id="tell" aria-live="polite"></p>
+  </div>
+  <p class="makes">Toyota, Honda, Ford, BMW, Mercedes and other European cars, plus trucks.</p>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>611 Lorette Ave</h2>
+    <p class="now" id="now"></p>
+    <div class="row">
+      <a class="btn sun" href="tel:+12049751482">Call (204) 975-1482</a>
+      <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=JJJ+Automotive+611+Lorette+Ave+Winnipeg" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+  <dl>
+    <div><dt>Monday to Friday</dt><dd>8 am to 5 pm</dd></div>
+    <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
+    <div><dt>Before you come</dt><dd>Call to book a time. Holiday hours can differ.</dd></div>
+  </dl>
+</section>
+</main>
+<footer>This page is a design concept by Falcon Builds. It is not run by JJJ Automotive. Hours and services come from public listings, to be confirmed with the owner. The light meanings are general advice, so check your owner’s manual too.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
