@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carvalho Creations concept</title>
+<meta name="description" content="Personalized pins, shirts, glasses, jewelry and photo slates, made just outside Winnipeg. Add a name, a drawing or a photo and see it on each one.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff9fc6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff9fc6'/%3E%3Cpath d='M32 50C8 34 16 16 25 18c5 1 7 6 7 6s2-5 7-6c9-2 17 16-7 32z' fill='%23520b2d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/corben.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Carvalho Creations</a>
+    <nav><a class="hide" href="#memorial">Memorial pieces</a><a class="btn" href="#ask">Ask for one</a></nav>
+  </header>
+  <div class="intro">
+    <h1>Make it theirs.</h1>
+    <p>Personalized pins, shirts, glasses, jewelry and photo slates, made just outside Winnipeg. Add a name, drawing or photo and see it on each.</p>
+  </div>
+  <div class="stage" id="stage"><canvas id="gl" role="img" aria-label="Your design shown on the chosen piece"></canvas><p id="hint" aria-live="polite"></p></div>
+  <div class="panel">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a piece"></div>
+    <div class="tools">
+      <label class="write"><span class="sr">Words to put on it</span><input id="words" maxlength="42" autocomplete="off" placeholder="Type a name" enterkeyhint="done"></label>
+      <button type="button" class="tool" id="draw" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>Draw</button>
+      <button type="button" class="tool" id="photo"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.500" cy="9" r="1.400"/></svg>Photo</button>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <div class="extra">
+      <div class="set" id="letters" role="group" aria-label="Lettering">
+        <button type="button" data-f="Script" aria-pressed="true" style="font-family:Oleo">Script</button><button type="button" data-f="Bold" aria-pressed="false" style="font-family:Corben">Bold</button><button type="button" data-f="Brush" aria-pressed="false" style="font-family:Brush">Brush</button>
+      </div>
+      <div class="set pens" id="pens" role="group" aria-label="Pen colour" hidden></div>
+      <button type="button" class="plain" id="undo" hidden>Undo</button>
+      <button type="button" class="plain" id="tint">Colour</button>
+      <button type="button" class="plain" id="clear">Clear</button>
+      <a class="btn go" href="#ask">Ask Stephanie to make it</a>
+    </div>
+  </div>
+</section>
+
+<section class="memorial" id="memorial">
+  <canvas id="night" aria-hidden="true"></canvas>
+  <div class="mtext">
+    <h2>For someone you miss</h2>
+    <p>Stephanie makes memorial pieces too. Move the candle to light the slate, and write a name if you’d like to see it there.</p>
+    <label><span>Their name</span><input id="mname" maxlength="26" autocomplete="off"></label>
+    <a class="under" href="#ask" id="mask">Ask about a memorial piece</a>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <blockquote>“I love working with people to have their vision come to life with what they want!”<cite>Stephanie, Carvalho Creations</cite></blockquote>
+  <div class="order">
+    <form id="form" onsubmit="return false">
+      <h2>Tell her your idea</h2>
+      <fieldset><legend>What would you like?</legend><div class="chips" id="chips"></div></fieldset>
+      <div class="two">
+        <div class="count"><span id="hml">How many?</span><div><button type="button" id="less" aria-label="One fewer">−</button><output id="n" aria-labelledby="hml">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+        <label>Needed by<input type="date" id="by"></label>
+      </div>
+      <label>Anything she should know?<textarea id="note" rows="3"></textarea></label>
+      <label>Your name<input id="who" autocomplete="name"></label>
+    </form>
+    <div class="letter">
+      <img id="shot" alt="Your design on the piece you chose" width="900" height="900">
+      <div>
+        <p id="msg"></p>
+        <div class="acts"><a class="btn" id="mail" href="mailto:carvalhocreations@hotmail.com">Email this to Stephanie</a><button type="button" class="btn line" id="save">Save the picture</button><button type="button" class="btn line" id="copy">Copy the message</button></div>
+        <p class="fine" id="note2">Save the picture first and attach it to your email, so she sees exactly what you mean. It is only a preview. She will tell you what works on the real piece, and the price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <h2>Rather talk it through?</h2>
+  <a class="num" href="tel:+12042304754">204-230-4754</a>
+  <a href="mailto:carvalhocreations@hotmail.com">carvalhocreations@hotmail.com</a>
+  <p>Based in St. François Xavier, just outside Winnipeg, and in the city several times a week.</p>
+  <p class="soc"><a href="https://www.instagram.com/carvalho.creations/">Instagram</a><a href="https://www.facebook.com/carvalhocreations">Facebook</a></p>
+  <p class="fine">This page is a website concept made by Falcon Builds. It is not the official site of Carvalho Creations.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

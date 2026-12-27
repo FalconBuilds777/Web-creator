@@ -1,0 +1,4 @@
+three.js r188, copyright 2010-2026 three.js authors, MIT License: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+Fonts, all SIL Open Font License 1.1 (https://openfontlicense.org):
+Corben, copyright 2010, 2011 Vernon Adams. Instrument Sans, copyright the Instrument Sans Project Authors.
+Oleo Script, copyright 2012 Soytutype. Caveat Brush, copyright 2015 Google Inc.
