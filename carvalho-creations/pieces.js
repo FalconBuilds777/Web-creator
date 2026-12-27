@@ -80,11 +80,11 @@ function glass() {
   const s = canvas(64), sg = s.getContext('2d'); sg.fillStyle = '#fff'; sg.fillRect(0, 0, 64, 64); sg.fillStyle = '#e5203f'; for (let i = -64; i < 128; i += 32) { sg.beginPath(); sg.moveTo(i, 0); sg.lineTo(i + 16, 0); sg.lineTo(i + 80, 64); sg.lineTo(i + 64, 64); sg.fill(); }
   const st = texture(s); st.wrapS = st.wrapT = 1000; st.repeat.set(2, 9); const straw = new T.Mesh(new T.CylinderGeometry(.055, .055, 1.9, 16), new T.MeshStandardMaterial({ map: st, roughness: .4 })); straw.position.set(.3, 1.85, -.12); straw.rotation.z = -.2; g.add(straw);
   const arc = 1.95, etch = new T.Mesh(new T.CylinderGeometry(r(1.6) + .006, r(.36) + .006, 1.24, 48, 1, true, -arc / 2, arc), new T.MeshStandardMaterial({ map, transparent: true, roughness: .8, color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .25, emissiveMap: map, depthWrite: false })); etch.position.y = .98; etch.renderOrder = 4; g.add(etch);
-  const colours = ['#d3164a', '#1f7fd1', '#0d8a63', '#e8590c', '#5b1a7a'];
+  const colours = ['#d3164a'];
   return { g, target: etch, colours, paint(k) { x.clearRect(0, 0, S, S); wear(x, 'white'); map.needsUpdate = true; drink.color.set(colours[k]); } };
 }
 
-function pendant() {
+export function pendant(n = 56) {
   const g = new T.Group(), c = canvas(), x = c.getContext('2d'), map = texture(c);
   const mat = new T.MeshPhysicalMaterial({ map, metalness: .55, roughness: .34, clearcoat: .6, clearcoatRoughness: .15 }), plain = new T.MeshStandardMaterial({ metalness: 1, roughness: .2 });
   const face = flat(new T.CylinderGeometry(.9, .9, .02, 72).rotateX(Math.PI / 2), 1.8, 1.8), disc = new T.Mesh(face, mat); disc.position.z = .05;
@@ -92,20 +92,20 @@ function pendant() {
   const loop = new T.Mesh(new T.TorusGeometry(.11, .035, 12, 30), plain); loop.position.y = 1.05;
   const bail = new T.Mesh(new T.TorusGeometry(.12, .035, 12, 30), plain); bail.position.y = 1.23; bail.rotation.y = Math.PI / 2;
   g.add(body, disc, loop, bail);
-  const n = 56, links = new T.InstancedMesh(new T.TorusGeometry(.062, .019, 8, 18), plain, n * 2), o = new T.Object3D();
+  const links = new T.InstancedMesh(new T.TorusGeometry(.062, .019, 8, 18), plain, n * 2), o = new T.Object3D();
   for (const s of [0, 1]) for (let i = 0; i < n; i++) { const t = i * .088, d = s ? 1 : -1; o.position.set(d * (.03 + t * .42), 1.3 + t * .9, 0); o.rotation.set(0, 0, 0); o.rotateZ(-d * .437); if (i % 2) o.rotateY(1.4); o.scale.set(.82, 1.12, 1); o.updateMatrix(); links.setMatrixAt(s * n + i, o.matrix); }
   g.add(links); g.position.y = 1.12; const colours = ['#f6c667', '#e4e7ee', '#f2ab93'];
-  return { g, target: disc, colours, swing: true, paint(k) { x.fillStyle = colours[k]; x.fillRect(0, 0, S, S);
+  return { g, target: disc, colours, paint(k) { x.fillStyle = colours[k]; x.fillRect(0, 0, S, S);
     // Brushed metal: a soft sheen across the face and fine circular lines.
     const sheen = x.createLinearGradient(0, 0, S, S); [[0, .05], [.3, .5], [.45, .1], [.7, .38], [1, 0]].forEach(([t, a]) => sheen.addColorStop(t, `rgba(255,255,255,${a})`)); x.fillStyle = sheen; x.fillRect(0, 0, S, S);
     x.lineWidth = 1; for (let r = 6; r < 520; r += 5) { x.strokeStyle = `rgba(80,30,0,${.03 + (r % 7) * .008})`; x.beginPath(); x.arc(512, 512, r, 0, 7); x.stroke(); }
     wear(x, 'dark', true); map.needsUpdate = true; plain.color.set(colours[k]); } };
 }
 
-export function stone(w, h, seed = 7, base = 66, band = 1) {
+function stone(w, h, seed = 7, base = 66) {
   // Layered slate: long soft bands, pits and a few pale scratches.
   const c = canvas(w, h), g = c.getContext('2d'), R = mulberry(seed); g.fillStyle = `rgb(${base},${base + 4},${base + 14})`; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 420; i++) { const l = R() > .5 ? 255 : 0; g.fillStyle = `rgba(${l},${l},${l},${(.012 + R() * .025) * band})`; g.beginPath(); g.ellipse(R() * w, R() * h, w * (.04 + R() * .3), h * (.01 + R() * .05), -.25 + R() * .3, 0, 7); g.fill(); }
+  for (let i = 0; i < 420; i++) { const l = R() > .5 ? 255 : 0; g.fillStyle = `rgba(${l},${l},${l},${.012 + R() * .025})`; g.beginPath(); g.ellipse(R() * w, R() * h, w * (.04 + R() * .3), h * (.01 + R() * .05), -.25 + R() * .3, 0, 7); g.fill(); }
   for (let i = 0; i < 9000; i++) { const l = R() > .55 ? 255 : 0; g.fillStyle = `rgba(${l},${l},${l},${R() * .11})`; g.fillRect(R() * w, R() * h, 1 + R() * 3, 1 + R() * 1.6); }
   return c;
 }
@@ -121,10 +121,4 @@ function slate() {
   return { g, target: mesh, colours: ['#444'], paint() { x.drawImage(rock, 0, 0); wear(x, 'slate'); map.needsUpdate = true; } };
 }
 
-export const PIECES = [
-  { id: 'shirt', tab: 'Shirt', say: 'a shirt', many: 'shirts', make: shirt, icon: '<path d="M10 5 4 8.500l2.500 5L9 12.500V23h10V12.500l2.500 1L24 8.500 18 5c-1 3-7 3-8 0z"/>' },
-  { id: 'pin', tab: 'Pin', say: 'a button pin', many: 'button pins', make: pin, icon: '<circle cx="14" cy="14" r="10"/><path d="M9 11c1-2 3-3.500 5-3.500"/>' },
-  { id: 'glass', tab: 'Glass', say: 'a glass', many: 'glasses', make: glass, icon: '<path d="M7 6h14l-1.800 18H8.800zM7.600 12h12.800M16 12l3-9"/>' },
-  { id: 'pendant', tab: 'Jewelry', say: 'a pendant', many: 'pendants', make: pendant, icon: '<circle cx="14" cy="18" r="6.500"/><path d="M5 3l9 8.500L23 3"/>' },
-  { id: 'slate', tab: 'Slate', say: 'a photo slate', many: 'photo slates', make: slate, icon: '<path d="M5 5h18v15H5zM8 24l2-4M20 24l-2-4M5 16l5-4 4 3 3-2 6 4"/>' },
-];
+export const PIECES = { shirt, pin, glass, pendant, slate };
