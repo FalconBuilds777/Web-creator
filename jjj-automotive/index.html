@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>JJJ Automotive concept</title>
-<meta name="description" content="Auto repair at 611 Lorette Ave, Winnipeg. Tap the warning light you see and find out what to do next.">
+<meta name="description" content="Auto repair for cars and trucks at 611 Lorette Ave, Winnipeg. Brakes, oil changes, engines, heat and A/C. Call (204) 975-1482 for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c3326">
@@ -13,59 +13,131 @@
 </head>
 <body>
 <p class="tag">Concept by Falcon Builds, not the official site</p>
+<header>
+  <strong class="name">JJJ Automotive</strong>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#price">Get a price</a><a href="#lights">Warning lights</a><a href="#visit">Hours and address</a></nav>
+</header>
 <main>
-<section class="cab" id="cab" aria-label="Find your warning light">
-  <canvas id="view" role="img" aria-label="The view from the driver’s seat: a snowy prairie road at sunset over a green dashboard"></canvas>
-  <header>
-    <strong class="name">JJJ Automotive</strong>
-    <a class="btn small" href="tel:+12049751482"><span class="long">(204) 975-1482</span><span class="short">Call</span></a>
-  </header>
-  <div class="hud" id="hud" aria-live="polite"></div>
-  <div class="cluster">
-    <div class="gauges" id="gauges"></div>
-    <div class="lamps" id="lamps" role="group" aria-label="Warning lights"></div>
+<section class="hero">
+  <div class="pitch">
+    <h1>Auto repair on Lorette Ave</h1>
+    <p class="lead">Brakes, oil changes, engines, heat and A/C, for cars and trucks in Winnipeg.</p>
+    <div class="row">
+      <a class="btn" href="tel:+12049751482">Call (204) 975-1482</a>
+      <a class="btn line" href="#price">How to get a price</a>
+    </div>
+    <ul class="facts">
+      <li><b>4.9 out of 5</b> from 307 Google reviews</li>
+      <li id="now">Monday to Friday, 8 am to 5 pm</li>
+    </ul>
   </div>
+  <svg class="bay" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An orange car raised on a lift in a repair bay">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffd27d"/><stop offset=".6" stop-color="#ffdca4"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient>
+      <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#2b7154"/><stop offset="1" stop-color="#184f3b"/></linearGradient>
+      <linearGradient id="body" x2="0" y2="1"><stop stop-color="#ff9a55"/><stop offset=".45" stop-color="#f4641f"/><stop offset="1" stop-color="#c23f0c"/></linearGradient>
+      <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#cfe6da"/><stop offset=".5" stop-color="#5f8d7c"/><stop offset="1" stop-color="#1d4336"/></linearGradient>
+      <linearGradient id="steel"><stop stop-color="#ffe9b8"/><stop offset=".35" stop-color="#ffb84d"/><stop offset="1" stop-color="#b8731a"/></linearGradient>
+      <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset=".4" stop-color="#ffb84d"/><stop offset="1" stop-color="#a86512"/></linearGradient>
+      <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#cdb9a3"/><stop offset="1" stop-color="#e9d8bd"/></linearGradient>
+      <linearGradient id="chest" x2="0" y2="1"><stop stop-color="#e2472a"/><stop offset="1" stop-color="#a02410"/></linearGradient>
+      <g id="wh"><circle r="49" fill="#141d19"/><circle r="49" fill="none" stroke="#33413a" stroke-width="3"/><circle r="33" fill="#8f9b95"/><circle r="30" fill="#e3e7e1"/><g stroke="#76847d" stroke-width="7" stroke-linecap="round"><path d="M0-9V-24M8.600-3L22.800-7.400M5.300 7.300L14.100 19.400M-5.300 7.300L-14.100 19.400M-8.600-3L-22.800-7.400"/></g><circle r="8" fill="#4b5a53"/></g>
+    </defs>
+    <rect x="-1000" y="-900" width="2760" height="1500" fill="#2b7154"/><rect x="-1000" width="2760" height="600" fill="url(#wall)"/>
+    <g stroke="#0c33262b" stroke-width="3"><path d="M-1000 -840h2760M-1000 -780h2760M-1000 -720h2760M-1000 -660h2760M-1000 -600h2760M-1000 -540h2760M-1000 -480h2760M-1000 -420h2760M-1000 -360h2760M-1000 -300h2760M-1000 -240h2760M-1000 -180h2760M-1000 -120h2760M-1000 -60h2760M-1000 0h2760M-1000 60h2760M-1000 120h2760M-1000 180h2760M-1000 240h2760M-1000 300h2760M-1000 360h2760M-1000 420h2760"/></g>
+    <rect x="128" y="34" width="504" height="444" rx="6" fill="#0c3326"/>
+    <rect x="140" y="46" width="480" height="432" fill="url(#sky)"/>
+    <circle cx="250" cy="396" r="34" fill="#fffbe6"/>
+    <path d="M140 418q60-14 130-6t150-4 200 4v24H140z" fill="#d98a78"/><path d="M140 426h480v52H140z" fill="#fff0de"/>
+    <path d="M140 118h480M140 190h480M140 262h480M140 334h480M140 406h480M260 46v432M380 46v432M500 46v432" stroke="#0c3326" stroke-width="7"/>
+    <rect x="-1000" y="478" width="2760" height="122" fill="url(#floor)"/><rect x="-1000" y="599" width="2760" height="900" fill="#e9d8bd"/><path d="M-1000 478h2760" stroke="#0c332666" stroke-width="5"/>
+    <ellipse cx="380" cy="524" rx="330" ry="22" fill="#5a45333d"/>
+    <g><rect x="292" y="414" width="172" height="102" rx="7" fill="url(#chest)"/><path d="M292 446h172M292 480h172" stroke="#6d1608" stroke-width="3"/><path d="M340 431h76M340 464h76M340 499h76" stroke="#ffe3c4" stroke-width="6" stroke-linecap="round"/><rect x="286" y="406" width="184" height="11" rx="4" fill="#26352e"/><circle cx="314" cy="524" r="9" fill="#141d19"/><circle cx="442" cy="524" r="9" fill="#141d19"/></g>
+    <g fill="#18231e"><rect x="522" y="496" width="92" height="28" rx="12"/><rect x="522" y="466" width="92" height="28" rx="12"/></g><g stroke="#46554d" stroke-width="3"><path d="M534 474v12M548 474v12M562 474v12M576 474v12M590 474v12M602 474v12M534 504v12M548 504v12M562 504v12M576 504v12M590 504v12M602 504v12"/></g>
+    <rect x="62" y="92" width="34" height="436" rx="5" fill="url(#steel)"/><rect x="664" y="92" width="34" height="436" rx="5" fill="url(#steel)"/>
+    <rect x="42" y="522" width="74" height="13" rx="4" fill="#8f5a12"/><rect x="644" y="522" width="74" height="13" rx="4" fill="#8f5a12"/>
+    <rect x="54" y="346" width="652" height="25" rx="5" fill="url(#beam)"/><rect x="54" y="367" width="652" height="7" fill="#7d4a0c"/>
+    <path d="M174 316h112M484 316h112" stroke="#1a120d" stroke-width="60"/>
+    <path d="M120 300c-8-30-2-62 10-78l46-74q10-14 30-16l186-2q22 0 38 12l70 62q90 8 132 34 18 14 18 52l-2 16q-2 8-14 8h-38a56 56 0 0 0-112 0H286a56 56 0 0 0-112 0h-40q-12-2-14-14z" fill="url(#body)"/>
+    <path d="M186 202l24-44q4-6 14-6l76-1v53l-108 2q-10 0-6-4zM314 151l74-1q14 0 24 8l56 48-154-2z" fill="url(#glass)" stroke="#5e2008" stroke-width="4"/>
+    <path d="M232 152l-24 50M356 151l-26 52M374 151l-26 52" stroke="#fff" stroke-width="7" opacity=".28"/>
+    <path d="M307 151v148M474 210q10 44-2 90M196 210q-4 40 6 52" fill="none" stroke="#7d2a08" stroke-width="3"/>
+    <path d="M124 246q250-22 520 6" fill="none" stroke="#ffc396" stroke-width="4" opacity=".75"/>
+    <path d="M264 226h26M420 226h26" stroke="#7d2a08" stroke-width="7" stroke-linecap="round"/>
+    <path d="M600 226q36 8 46 28l-34-4q-12-8-12-24z" fill="#fff6dc"/><path d="M124 236q4-10 10-16l14 2-4 32-23 2z" fill="#a51d0c"/>
+    <path d="M598 300h50M120 300h54" stroke="#33180b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M452 196l20-14q14-2 14 10v10h-28z" fill="#d44f14"/>
+    <use href="#wh" x="230" y="299"/><use href="#wh" x="540" y="299"/>
+  </svg>
+</section>
+
+<section class="services" id="services">
+  <h2>What JJJ fixes</h2>
+  <p class="lead">Not sure what your car needs? Look for the sign you’ve noticed.</p>
+  <dl>
+    <div><dt>Brakes</dt><dd>Squealing, grinding, or a soft pedal</dd></div>
+    <div><dt>Oil change</dt><dd>You’re near the date or distance on the sticker</dd></div>
+    <div><dt>Engine</dt><dd>Rough idle, weak power, or a check engine light</dd></div>
+    <div><dt>Heat and A/C</dt><dd>The heater blows cold, or the A/C blows warm</dd></div>
+    <div><dt>Cooling system</dt><dd>The temperature climbs, or there’s a puddle under the front</dd></div>
+    <div><dt>Steering and suspension</dt><dd>Clunks over bumps, or the car pulls to one side</dd></div>
+    <div><dt>Fuel system</dt><dd>Hard starts, stumbling, or a smell of gas</dd></div>
+    <div><dt>Lights and signals</dt><dd>A headlight is out, or a signal blinks too fast</dd></div>
+    <div><dt>Vehicle inspection</dt><dd>You’re buying a used car, or want yours checked over</dd></div>
+    <div><dt>Trucks</dt><dd>Your pickup needs any of these jobs</dd></div>
+  </dl>
+  <p class="makes">Toyota, Honda, Ford, BMW, Mercedes and other European makes.</p>
+</section>
+
+<section class="price" id="price">
+  <div>
+    <h2>Get a price by phone</h2>
+    <p class="lead">Have these three things ready and JJJ can tell you more in one call.</p>
+    <a class="btn sun" href="tel:+12049751482">Call (204) 975-1482</a>
+  </div>
+  <ul>
+    <li><b>Your vehicle</b>Year, make, model and engine size if you know it</li>
+    <li><b>What it’s doing</b>The noise, leak or light, and when it started</li>
+    <li><b>When you need it back</b>And whether it’s safe to drive in</li>
+  </ul>
+</section>
+
+<section class="lights" id="lights">
+  <div class="head">
+    <h2>Warning light on?</h2>
+    <p class="lead">Choose yours to see if you can keep driving.</p>
+  </div>
+  <div class="lamps" id="lamps" role="group" aria-label="Warning lights"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
 </section>
 
 <section class="rated">
-  <div class="odo" id="odo" aria-hidden="true"></div>
+  <p class="score"><b>4.9</b>307 Google reviews</p>
   <div>
-    <h2>Google reviews, and they average 4.9 out of 5.</h2>
     <blockquote>“They know what they are doing.”</blockquote>
-    <p>That reviewer has four vehicles and takes them all to JJJ. Others mention fair prices and friendly people.</p>
+    <p>That reviewer takes all four of their vehicles to JJJ. Others mention reasonable prices and friendly people.</p>
     <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=JJJ+Automotive+611+Lorette+Ave+Winnipeg" target="_blank" rel="noopener">Read the reviews on Google</a>
   </div>
-</section>
-
-<section class="jobs" id="jobs">
-  <div class="head">
-    <h2>What JJJ works on</h2>
-    <p>Pull a fuse to see when it’s time to call.</p>
-  </div>
-  <div class="box">
-    <div class="fuses" id="fuses"></div>
-    <p class="tell" id="tell" aria-live="polite"></p>
-  </div>
-  <p class="makes">Toyota, Honda, Ford, BMW, Mercedes and other European cars, plus trucks.</p>
 </section>
 
 <section class="visit" id="visit">
   <div>
     <h2>611 Lorette Ave</h2>
-    <p class="now" id="now"></p>
+    <p class="lead">Winnipeg, MB R3M 1T1</p>
     <div class="row">
-      <a class="btn sun" href="tel:+12049751482">Call (204) 975-1482</a>
+      <a class="btn sun" href="tel:+12049751482">Call to book</a>
       <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=JJJ+Automotive+611+Lorette+Ave+Winnipeg" target="_blank" rel="noopener">Get directions</a>
     </div>
   </div>
   <dl>
     <div><dt>Monday to Friday</dt><dd>8 am to 5 pm</dd></div>
     <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
-    <div><dt>Before you come</dt><dd>Call to book a time. Holiday hours can differ.</dd></div>
+    <div><dt>Holidays</dt><dd>Hours can differ, so call first</dd></div>
   </dl>
 </section>
 </main>
 <footer>This page is a design concept by Falcon Builds. It is not run by JJJ Automotive. Hours and services come from public listings, to be confirmed with the owner. The light meanings are general advice, so check your owner’s manual too.</footer>
-<script type="module" src="app.js"></script>
+<div class="bar"><a class="btn sun" href="tel:+12049751482">Call JJJ</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=JJJ+Automotive+611+Lorette+Ave+Winnipeg" target="_blank" rel="noopener">Directions</a></div>
+<script src="app.js"></script>
 </body>
 </html>
