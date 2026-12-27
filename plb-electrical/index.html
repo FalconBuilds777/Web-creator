@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-on="off">
+<html lang="en" data-on="light">
 <head>
 <meta charset="utf-8">
 <title>PLB Electrical Solutions concept</title>
-<meta name="description" content="Electrical, heating and cooling in Winnipeg, in English and French. Plug in what you need, then call Patrick Bérard at 204-955-4014.">
+<meta name="description" content="Electrical, heating and cooling in Winnipeg, in English and French. Call Patrick Bérard at 204-955-4014 or ask for a price.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3a0f1c">
+<meta name="theme-color" content="#ffb540">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23ffc53a'/%3E%3Cpath d='M21 17v15M43 17v15' stroke='%23340b18' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M27 52v-5a5 5 0 0 1 10 0v5z' fill='%23340b18'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <p class="tag" data-t="tag">Concept by Falcon Builds, not the official site</p>
@@ -17,44 +17,47 @@
 <section class="room" id="top">
   <canvas id="stage" aria-hidden="true"></canvas>
   <header>
-    <a class="name" href="#top">PLB Electrical<br>Solutions</a>
+    <a class="name" href="#top">PLB Electrical Solutions</a>
     <button type="button" id="lang" lang="fr">Français</button>
   </header>
-  <h1 id="h1">Plug in what you need.</h1>
+  <div class="intro">
+    <h1 data-t="h1">Electrical, heating and cooling in Winnipeg.</h1>
+    <p data-t="sub">Call Patrick Bérard, or tell him what’s wrong and ask for a price. English or French.</p>
+    <p class="acts"><a class="btn" href="tel:+12049554014" data-t="call">Call 204-955-4014</a><a class="btn line" href="#write" data-t="ask">Ask for a price</a></p>
+  </div>
   <button type="button" id="grab" tabindex="-1" aria-hidden="true"></button>
   <div id="sockets" role="group"></div>
-  <div class="say">
-    <div aria-live="polite"><h2 id="st"></h2><p id="sd"></p></div>
-    <p class="acts"><a class="btn" href="tel:+12049554014" data-t="call">Call Patrick</a><a class="lnk" href="#write" data-t="write">Write to him instead</a></p>
+  <div class="say"><p id="sd" aria-live="polite"></p><a class="lnk" id="go" href="#write"></a></div>
+</section>
+
+<section class="write" id="write">
+  <div class="in">
+    <div class="words"><h2 data-t="wh">Ask Patrick for a price.</h2><p data-t="wp">Tap what fits. The message opens in your own email, and you can add a photo before you send it.</p><p data-t="wc" class="or">Rather talk?</p><a class="lnk" href="tel:+12049554014">204-955-4014</a></div>
+    <form id="form">
+      <fieldset><legend data-t="f1">What is it about?</legend><div id="about" class="picks"></div></fieldset>
+      <fieldset><legend data-t="f2">What’s happening?</legend><div id="probs" class="picks"></div></fieldset>
+      <label><span data-t="f6">Anything else he should know?</span><textarea id="what" rows="2"></textarea></label>
+      <fieldset><legend data-t="f7">How soon?</legend><div id="soon" class="picks"></div></fieldset>
+      <div class="two"><label><span data-t="f3">Your name</span><input id="who" autocomplete="name"></label><label><span data-t="f4">Your phone</span><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+      <label><span data-t="f5">Where in Winnipeg?</span><input id="where" autocomplete="address-level3"></label>
+      <p class="acts"><button class="btn" type="submit" data-t="send">Open my email</button><button class="lnk" type="button" id="copy" data-t="copy">Copy the message</button></p>
+      <p id="note" role="status"></p>
+    </form>
   </div>
 </section>
 
 <section class="trip" id="trip">
   <div class="in">
     <div class="words">
-      <h2 data-t="th">Why does the breaker keep tripping?</h2>
-      <p data-t="tp">Often, too much is running at once. Switch things on and see how far one ordinary household circuit gets.</p>
+      <h2 data-t="th">Breaker keeps tripping? Check this first.</h2>
+      <p data-t="tp">Tap what was running when it tripped. You’ll see if it was simply too much for one 15 amp circuit, or worth a call.</p>
     </div>
     <div class="panel">
-      <button type="button" id="breaker" aria-describedby="load"><span class="slot"><span class="handle"><b>15</b></span></span></button>
-      <div class="read"><p id="load"><strong id="watts">0</strong> <span id="of"></span></p><div class="bar"><i id="fill"></i></div><p id="verdict" aria-live="polite"></p></div>
+      <span id="breaker" aria-hidden="true"><span class="slot"><span class="handle"><b>15</b></span></span></span>
+      <div class="read"><p id="load"><strong id="watts">0</strong> <span id="of"></span></p><div class="bar"><i id="fill"></i></div><p id="verdict" aria-live="polite"></p><a class="lnk" id="tell" href="#write" hidden></a></div>
     </div>
     <div id="things" role="group"></div>
-    <div class="care"><h3 data-t="ch">When it isn’t just the kettle</h3><p data-t="cp">Trips with almost nothing on, a warm outlet, buzzing or flickering lights are worth a call. If you smell burning or see smoke, get out and call 911.</p><p class="src" data-t="src">Based on a 15 amp, 120 volt circuit and typical wattages. Yours are on the label.</p></div>
-  </div>
-</section>
-
-<section class="write" id="write">
-  <div class="in">
-    <div class="words"><h2 data-t="wh">Tell Patrick what’s wrong.</h2><p data-t="wp">Fill in what you know. It opens in your own email, ready to send.</p></div>
-    <form id="form">
-      <fieldset><legend data-t="f1">It’s about</legend><div id="about"></div></fieldset>
-      <label><span data-t="f2">What’s happening?</span><textarea id="what" rows="3"></textarea></label>
-      <div class="two"><label><span data-t="f3">Your name</span><input id="who" autocomplete="name"></label><label><span data-t="f4">Your phone</span><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></label></div>
-      <label><span data-t="f5">Where in Winnipeg?</span><input id="where" autocomplete="address-level3"></label>
-      <p class="acts"><button class="btn" type="submit" data-t="send">Open my email</button><button class="lnk" type="button" id="copy" data-t="copy">Copy the message</button></p>
-      <p id="note" role="status"></p>
-    </form>
+    <div class="care"><h3 data-t="ch">Don’t wait on these</h3><p data-t="cp">A warm outlet, buzzing, or lights that keep flickering are worth a call. If you smell burning or see smoke, get out and call 911.</p><p class="src" data-t="src">Typical wattages on a 15 amp, 120 volt circuit. Yours are on the label.</p></div>
   </div>
 </section>
 
@@ -64,10 +67,10 @@
     <a class="big" href="tel:+12049554014">204-955-4014</a>
     <a class="mail" href="mailto:plbelectricalsolutions@yahoo.ca">plbelectricalsolutions<wbr>@yahoo.ca</a>
     <p data-t="does">Electrical, heating and air conditioning. Service in English and French.</p>
-    <footer data-t="foot">Website concept by Falcon Builds. Business details come from a public Manitoba directory. Everything in the room is drawn in code, not photos of the company’s work.</footer>
+    <footer data-t="foot">Website concept by Falcon Builds. Business details come from a public Manitoba directory. The pictures are drawn in code, not photos of the company’s work.</footer>
   </div>
 </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
