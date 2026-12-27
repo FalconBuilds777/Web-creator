@@ -1,54 +1,23 @@
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* ---------- the wet slab ---------- */
+const $=i=>document.getElementById(i);
+/* One email that collects the size and the finish. */
+const Quote={job:'',lines:[],finish:'',mark:false,write(){
+ const t=['Hello,','','I would like a price for this job.','',this.job,...this.lines,...(this.finish?['Finish: '+this.finish]:[]),...(this.mark?['I would like a name or date in the concrete.']:[]),'','Address:','My phone number:',''].join('\n');
+ document.querySelectorAll('[data-mail]').forEach(a=>a.href='mailto:kjs@mymts.net?subject='+encodeURIComponent('Price for: '+this.job.toLowerCase())+'&body='+encodeURIComponent(t))}};
+const onWidth=f=>{let w=innerWidth,t;addEventListener('resize',()=>{if(innerWidth==w)return;w=innerWidth;clearTimeout(t);t=setTimeout(f,120)})};
+const near=(el,f)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();document.fonts.ready.then(f)}},{rootMargin:'500px'});o.observe(el)};
+
+/* ---------- headline pressed into the concrete ---------- */
 (async function(){
- const hero=$('top'),pad=$('pad'),say=$('say'),set=$('set'),tools=[...document.querySelectorAll('.tools button')];
- const s=Slab($('slab'));
- if(!s){$('slab').remove();document.querySelector('.bench').style.display='none';pad.remove();return}
- document.documentElement.classList.add('gl');
+ const s=Slab($('slab'));if(!s){$('slab').remove();return}
  try{await document.fonts.load('40px Bowl')}catch(e){}
- const M={};for(const k in Shapes)M[k]=s.mask(Shapes[k]());
- let words,mark,tool='finger',state='wet',busy=0,vis=true,t0=performance.now(),jobs=[],dirty=true;
- const later=(n,f)=>{if(still)f(1);else jobs.push({i:0,n,f})};
- // The headline and the contractor's stamp are pressed as one mask the size of the slab.
- const letter=()=>{const c=document.createElement('canvas');c.width=s.W;c.height=s.H;const x=c.getContext('2d');x.scale(s.S,s.S);
-  const H=hero.getBoundingClientRect(),p=pad.getBoundingClientRect(),small=s.w<=900,g=small?18:Math.min(56,s.w*.04);
-  const top=small?p.top-H.top:document.querySelector('.intro').getBoundingClientRect().bottom-H.top+20,bot=small?p.bottom-H.top:document.querySelector('.bench').getBoundingClientRect().top-H.top-24;
-  const L=small?['Go on.','Write','in it.']:['Go on.','Write in it.'];
-  x.font='100px Bowl';const widest=Math.max(...L.map(t=>x.measureText(t).width));
-  const f=Math.min((s.w-2*g)*(small?.94:.84)/widest*100,(bot-top)/(L.length*.98+.1));
-  x.font=f+'px Bowl';x.textBaseline='alphabetic';let y=top+f*.84;for(const t of L){x.fillText(t,g-f*.03,y);y+=f*.98}
-  mark=null;const k=small?.62:1.25,sw=214*k,sh=78*k,sx=s.w-g-sw,sy=small?top+f*.12:bot-sh-6;
-  if(!small||s.w-2*g-(x.measureText(L[0]).width)>sw+8)mark=[sx,sy,sw,sh];
-  words=s.mask(c);s.bev=Math.max(2.2,f*.018);
-  // The company stamp is its own finer mask so the small letters stay sharp.
-  if(mark){const K=6;mark.unshift(0);const c2=document.createElement('canvas');c2.width=214*K;c2.height=78*K;const m=c2.getContext('2d');m.scale(K,K);m.lineWidth=3;m.strokeRect(3,3,208,72);m.textAlign='center';m.font='32px Bowl';m.fillText('SCHLAMP',107,38,186);m.font='17px Bowl';m.fillText('CONSTRUCTION LTD',107,62,186);mark[0]=s.mask(c2)}};
- const press=()=>later(34,q=>{s.stamp(words,s.w/2,s.h/2,s.w,s.h,0,.25+.6*q*q*(3-2*q),s.bev);if(mark)s.stamp(mark[0],mark[1]+mark[3]/2,mark[2]+mark[4]/2,mark[3],mark[4],0,.42*q,s.w<900?.55:.9)});
- letter();press();
- const SAY={finger:'It’s still wet. Drag to write.',hand:'Tap to press your hand in.',boot:'Tap to step in it.',trowel:'Drag to smooth it over.',broom:'Drag to brush in some grip.'};
- const pick=t=>{tool=t;say.textContent=SAY[t];tools.forEach(b=>b.dataset.t!='dog'&&b.setAttribute('aria-pressed',b.dataset.t==t))};
- const dog=()=>{const p=pad.getBoundingClientRect(),H=hero.getBoundingClientRect(),y0=p.top-H.top+p.height*(s.w<900?.8:.66),sz=s.w<900?34:50,n=Math.ceil((s.w+80)/(sz*.95));
-  say.textContent='Hey! Get off there!';
-  for(let i=0;i<n;i++)setTimeout(()=>{if(state!='wet')return;const x=-20+i*sz*.95,y=y0-Math.sin(x/s.w*3)*p.height*.35,a=Math.atan2(-Math.cos(x/s.w*3)*3*p.height*.35,s.w);
-   s.stamp(M.paw,x+(i%2)*6,y+(i%2?-1:1)*sz*.48,sz,sz*1.08,a+Math.PI/2,.55,2.2);dirty=true;if(i==n-1)say.textContent='Good dog. Now trowel it.'},still?0:i*95)};
- tools.forEach(b=>b.onclick=()=>b.dataset.t=='dog'?dog():pick(b.dataset.t));
- set.onclick=()=>{if(busy)return;busy=1;
-  if(state=='wet'){state='set';tools.forEach(b=>b.disabled=true);say.textContent='Setting…';s.front=-1e5;
-   later(130,q=>{s.dry=q;if(q==1){busy=0;say.textContent='Set hard. That’s staying.';set.textContent='Pour a new one'}})}
-  else{say.textContent='Here it comes.';const end=s.w+440;
-   later(100,q=>{if(still)s.clear();else s.wipe(q*end);s.front=q*end;if(q==1){s.dry=0;state='wet';busy=0;press();tools.forEach(b=>b.disabled=false);set.textContent='Let it set';pick('finger')}})}};
- let last=null;const at=e=>{const r=$('slab').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- const R={finger:[s.w<900?9:11,0],trowel:[s.w<900?38:58,1],broom:[s.w<900?34:50,2]};
- const line=(a,b)=>{const q=R[tool];s.stroke(a[0],a[1],b[0],b[1],q[0],q[1]);dirty=true};
- pad.addEventListener('pointerdown',e=>{if(state!='wet'){say.textContent=busy?say.textContent:'Too late, it’s hard now.';return}const p=at(e);try{pad.setPointerCapture(e.pointerId)}catch(_){}
-  if(tool=='hand'||tool=='boot'){const w=s.w<900?1:1.35,a=(Math.random()-.5)*.5,b=tool=='boot';later(9,q=>s.stamp(b?M.boot:M.hand,p[0],p[1],...(b?[62*w,146*w]:[120*w,144*w]),a,.72*q,2.6));return}
-  last=p;if(tool!='broom')line(p,p)});
- pad.addEventListener('pointermove',e=>{if(!last||state!='wet')return;for(const v of(e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])){const p=at(v);if(Math.hypot(p[0]-last[0],p[1]-last[1])<2)continue;line(last,p);last=p}});
- for(const k of['pointerup','pointercancel'])pad.addEventListener(k,()=>last=null);
- new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
- let f=0;const loop=n=>{requestAnimationFrame(loop);if(!vis)return;const run=jobs;jobs=[];for(const j of run){j.i++;j.f(j.i/j.n);if(j.i<j.n)jobs.push(j);dirty=true}
-  // Leaf shadows only need a slow refresh; drawing gets every frame.
-  if(dirty||(!still&&++f%2==0)){dirty=false;s.show(still?3:(n-t0)/1000)}};requestAnimationFrame(loop);
- let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth==w0)return;w0=innerWidth;jobs=[];busy=0;s.size();s.dry=0;state='wet';tools.forEach(b=>b.disabled=false);set.textContent='Let it set';pick('finger');letter();press();dirty=true});
+ const h=$('h1');let old;
+ // Read where the browser broke the lines, then press the same words in the same place.
+ const lay=()=>{s.size();const c=document.createElement('canvas');c.width=s.W;c.height=s.H;const x=c.getContext('2d'),o=$('slab').getBoundingClientRect(),cs=getComputedStyle(h),f=parseFloat(cs.fontSize),n=h.firstChild,rg=document.createRange();
+  x.scale(s.S,s.S);x.font=f+'px Bowl';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing=cs.letterSpacing;
+  const m=x.measureText('H'),lines=[];for(const w of n.data.matchAll(/\S+/g)){rg.setStart(n,w.index);rg.setEnd(n,w.index+w[0].length);const r=rg.getBoundingClientRect(),l=lines.at(-1);if(l&&Math.abs(l.y-r.top)<4)l.t+=' '+w[0];else lines.push({t:w[0],x:r.left,y:r.top,h:r.height})}
+  for(const l of lines)x.fillText(l.t,l.x-o.left,l.y-o.top+(l.h+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2);
+  s.stamp(old=s.mask(c),s.w/2,s.h/2,s.w,s.h,0,.42,Math.max(1.8,f*.018));s.show(3);document.documentElement.classList.add('gl')};
+ lay();onWidth(lay);
 })();
 
 /* ---------- sizing a job ---------- */
@@ -78,15 +47,11 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
   const[p,q]=P(a,B,cur=='foundation'?8:c/12);
   o+=`<g class="grab" id="grab" transform="translate(${p} ${q})"><circle r="34" fill="transparent"/><circle r="17" fill="#1d4ed0" stroke="#fff" stroke-width="4"/><path d="M-7-4 0-8l7 4M-7 4l7 4 7-4" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   svg.innerHTML=o};
- const BW=34;
- const nums=()=>{const j=J[cur],f=vol(),y=f/27,n=Math.max(1,Math.round(f/6)),lb=Math.round(f*150/100)*100;
-  $('yards').textContent=y<10?y.toFixed(1):Math.round(y);$('also').textContent=`About ${n} full wheelbarrow${n==1?'':'s'}, weighing ${lb.toLocaleString('en-CA')} lb.`;
+ const nums=()=>{const j=J[cur],[a,b]=j.v,f=vol(),y=f/27,yd=(y<10?y.toFixed(1):Math.round(y))+' cubic yards';
+  // Floors and slabs are priced by area, so lead with it; steps and walls lead with volume.
+  const flat=cur!='steps'&&cur!='foundation';$('yards').textContent=flat?Math.round(a*b).toLocaleString('en-CA')+' sq ft':yd;$('also').textContent=flat?`About ${yd} of concrete`:'of concrete, roughly';
   ['a','b','c'].forEach((k,i)=>{const d=j[k],t=d[5](j.v[i]);$('o'+k).textContent=t;$('r'+k).value=j.v[i];$('r'+k).setAttribute('aria-valuetext',t)});
-  const det=['a','b','c'].map((k,i)=>`${j[k][0]}: ${j[k][5](j.v[i])}`).join('\n');
-  $('mail').href='mailto:kjs@mymts.net?subject='+encodeURIComponent('Concrete quote: '+j.n.toLowerCase())+'&body='+encodeURIComponent(`Hello,\n\nI would like a quote for this job.\n\n${j.n}\n${det}\n(about ${$('yards').textContent} cubic yards)\n\nAddress:\nMy phone number:\n`);
-  const w=$('barrows').clientWidth||800,per=Math.floor(w/BW),rows=Math.ceil(n/per);let o='';for(let i=0;i<n;i++)o+=`<use href="#wb" x="${i%per*BW}" y="${(i/per|0)*26}"/>`;
-  $('barrows').setAttribute('viewBox',`0 0 ${w} ${rows*26}`);$('barrows').style.height=rows*26+'px';
-  $('barrows').innerHTML='<defs><g id="wb"><path d="M3 5h19l-4 9H8z" fill="#18233f"/><path d="M5 5q8-7 15 0z" fill="#8d8981"/><path d="M18 12 30 7M9 14l3 7" stroke="#18233f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="6" cy="18" r="3.500" fill="none" stroke="#18233f" stroke-width="2"/></g></defs>'+o};
+  Quote.job=j.n;Quote.lines=['a','b','c'].map((k,i)=>`${j[k][0]}: ${j[k][5](j.v[i])}`).concat(`Roughly ${yd}`);Quote.write()};
  const all=()=>{draw();nums()};
  const go=k=>{cur=k;const j=J[k];[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
   ['a','b','c'].forEach((q,i)=>{const d=j[q],r=$('r'+q);$('l'+q).textContent=d[0];r.min=d[1];r.max=d[2];r.step=d[3];r.value=j.v[i];r.oninput=()=>{j.v[i]=+r.value;all()}});frame();all()};
@@ -98,18 +63,31 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
   [[(X+Y)/2,j.a,1],[(Y-X)/2,j.b,j.k||1]].forEach(([d,q,k],i)=>{j.v[i]=Math.min(q[2],Math.max(q[1],Math.round((g.v[i]+d/k)/q[3])*q[3]))});all()});
  for(const k of['pointerup','pointercancel'])addEventListener(k,()=>g=null);
  svg.addEventListener('touchstart',e=>{if(e.target.closest('.grab'))e.preventDefault()},{passive:false});
- addEventListener('resize',nums);go('driveway');
+ go('driveway');
+})();
+
+/* ---------- finish sample ---------- */
+(function(){
+ const cv=$('sample'),opts=[...document.querySelectorAll('.opts button')],clear=$('clear');let s,last=null,ask=0;Quote.finish='Brushed';Quote.write();
+ const show=()=>{if(!ask)ask=requestAnimationFrame(()=>{ask=0;s.show(3)})};
+ const lay=()=>{if(!s)return;s.clear();if(Quote.finish=='Brushed')for(let i=0;i<3;i++)s.stroke(-50,s.h/2,s.w+50,s.h/2,s.h,2);Quote.mark=false;clear.hidden=true;Quote.write();show()};
+ opts.forEach(b=>b.onclick=()=>{Quote.finish=b.dataset.f;opts.forEach(o=>o.setAttribute('aria-pressed',o==b));Quote.write();lay()});
+ clear.onclick=lay;
+ near(cv,()=>{s=Slab(cv);if(!s){document.querySelector('.sample').remove();$('note').remove();return}s.leaf=0;s.dry=.35;lay();onWidth(()=>{s.size();lay()});
+  const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},line=(a,b)=>{s.stroke(...a,...b,s.w<500?7:9,0);show()};
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}last=at(e);line(last,last);Quote.mark=true;clear.hidden=false;Quote.write()});
+  cv.addEventListener('pointermove',e=>{if(!last)return;const c=e.getCoalescedEvents?.()||[];for(const v of c.length?c:[e]){const p=at(v);if(Math.hypot(p[0]-last[0],p[1]-last[1])<2)continue;line(last,p);last=p}});
+  for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>last=null)});
 })();
 
 /* ---------- four hands ---------- */
 (function(){
- const box=$('family'),cv=$('hands');let s,M,t;
- const lay=()=>{s.size();s.leaf=1;const small=s.w<=900,top=document.querySelector('.ftext').getBoundingClientRect().bottom-box.getBoundingClientRect().top;
-  const room=s.h-top-30,sz=small?Math.min(s.w*.4,room*.4):Math.min(s.w*.19,room*.8,250),H=sz*1.2;
-  const at=small?[[.27,top+30+H*.5],[.73,top+38+H*.5],[.28,top+44+H*1.55],[.72,top+40+H*1.55]]:[[.15,top+room*.54],[.38,top+room*.5],[.62,top+room*.55],[.85,top+room*.5]];
-  const k=[1,.9,.95,.84],a=[-.12,.1,-.06,.14];at.forEach((p,i)=>s.stamp(i%2?M.r:M.l,p[0]*s.w,p[1],sz*k[i],H*k[i],a[i],.78,3));s.dry=.85;s.front=-1e5;s.show(3);box.dataset.sz=sz};
- const init=()=>{s=Slab(cv);if(!s){cv.remove();return}const h=Shapes.hand(),f=document.createElement('canvas');f.width=h.width;f.height=h.height;const x=f.getContext('2d');x.translate(h.width,0);x.scale(-1,1);x.drawImage(h,0,0);M={l:s.mask(h),r:s.mask(f)};lay();
-  $('press').onclick=e=>{const r=cv.getBoundingClientRect(),z=box.dataset.sz*.72,a=(Math.random()-.5)*.7;let i=0;const go=()=>{i++;s.stamp(M.r,e.clientX-r.left,e.clientY-r.top,z,z*1.2,a,.78*i/9,2.6);s.show(3);if(i<9)requestAnimationFrame(go)};go()};
-  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth==w)return;w=innerWidth;clearTimeout(t);t=setTimeout(lay,120)})};
- const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();document.fonts.ready.then(init)}},{rootMargin:'500px'});io.observe(box);
+ const box=$('family'),cv=$('hands');
+ near(box,()=>{const s=Slab(cv);if(!s){cv.remove();return}
+  const h=Shapes.hand(),f=document.createElement('canvas');f.width=h.width;f.height=h.height;const x=f.getContext('2d');x.translate(h.width,0);x.scale(-1,1);x.drawImage(h,0,0);const M=[s.mask(h),s.mask(f)];s.dry=.85;
+  const lay=()=>{s.size();const small=s.w<=900,top=document.querySelector('.ftext').getBoundingClientRect().bottom-box.getBoundingClientRect().top,room=s.h-top-30;
+   const sz=small?Math.min(s.w*.38,room*.38):Math.min(s.w*.19,room*.72,230),H=sz*1.2;
+   const at=small?[[.27,top+26+H*.5],[.73,top+34+H*.5],[.28,top+40+H*1.55],[.72,top+36+H*1.55]]:[[.15,top+room*.54],[.38,top+room*.5],[.62,top+room*.55],[.85,top+room*.5]];
+   const k=[1,.9,.95,.84],a=[-.12,.1,-.06,.14];at.forEach((p,i)=>s.stamp(M[i%2],p[0]*s.w,p[1],sz*k[i],H*k[i],a[i],.78,3));s.show(3)};
+  lay();onWidth(lay)});
 })();
