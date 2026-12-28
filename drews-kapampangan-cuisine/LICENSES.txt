@@ -1,0 +1,2 @@
+Fonts: Bevan (Copyright The Bevan Project Authors) and Commissioner (Copyright The Commissioner Project Authors), both under the SIL Open Font License 1.1, https://openfontlicense.org. Files here are subsets.
+Food picture: drawn by computer (Blender) by Falcon Builds. It isn't a photo of the restaurant's food.
