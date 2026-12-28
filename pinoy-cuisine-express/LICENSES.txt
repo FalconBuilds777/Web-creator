@@ -1,0 +1,5 @@
+Fonts, both under the SIL Open Font License 1.1 (https://openfontlicense.org):
+Alfa Slab One, Copyright 2016 The Alfa Slab One Project Authors
+Libre Franklin, Copyright 2020 The Libre Franklin Project Authors
+
+The lechon belly picture was made in Blender by Falcon Builds for this concept.
