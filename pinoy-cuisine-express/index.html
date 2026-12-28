@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pinoy Cuisine Express concept</title>
+<meta name="description" content="Filipino takeout at 1514 Regent Avenue West, Winnipeg. Lechon belly by the pound, all-day silog, dumplings and bread. Order ahead or call 204-306-1015.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f7a7f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23a53c0e'/%3E%3Cpath d='M32 33c3-5 11-1 9 6-3 9-19 9-22-2-3-14 13-24 25-16 14 10 9 32-10 34' fill='none' stroke='%23ffe9c9' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="name" href="#top">Pinoy Cuisine Express</a>
+    <nav><a href="#menu">Menu</a><a href="#order">Order ahead</a><a href="#visit">Hours</a></nav>
+    <a class="btn white" href="tel:+12043061015"><span class="long">204-306-1015</span><span class="short">Call</span></a>
+  </div>
+  <div class="words">
+    <h1>Crispy lechon belly by the pound</h1>
+    <p>Filipino takeout in Transcona. Silog all day, dumplings, bread and hot dishes that change daily.</p>
+    <div class="row"><a class="btn peach" href="#menu">Order for pickup</a><a class="btn ring" href="#visit">Find the shop</a></div>
+    <p class="open" id="status">Behind Smitty’s, 1514 Regent Ave W</p>
+  </div>
+  <picture>
+    <source media="(min-width:900px)" srcset="roll-wide.webp" width="2200" height="1240">
+    <img src="roll-tall.webp" width="1100" height="1080" alt="Rolled lechon pork belly tied with string on a wooden board, with two slices cut">
+  </picture>
+</header>
+
+<main>
+<section class="menu" id="menu">
+  <div class="in">
+    <div class="head">
+      <h2>Menu</h2>
+      <p>Add what you want, then send the list or read it out when you call.</p>
+    </div>
+    <nav class="jump" id="jump" aria-label="Menu sections"></nav>
+    <div id="dishes"></div>
+    <p class="note">Prices are from the shop’s Uber Eats, DoorDash and SkipTheDishes pages on December 27, 2026, before tax. Prices at the counter may be different. Kare-kare is usually made with peanuts, so ask about any allergy.</p>
+  </div>
+</section>
+
+<section class="ulam">
+  <div class="in">
+    <div>
+      <h2>Ulam of the day</h2>
+      <p>The kitchen cooks different dishes each day, and they can sell out. Call before you drive over.</p>
+      <a class="btn peach" href="tel:+12043061015">Ask what’s ready today</a>
+    </div>
+    <ul>
+      <li>Lechon sisig</li><li>Lechon paksiw</li><li>Menudo</li><li>Laing</li><li>Tortang talong</li><li>Sinigang na hipon</li><li>Daing na bangus</li><li>Pritong galunggong</li>
+    </ul>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <form class="in" id="form">
+    <div>
+      <h2>Your pickup order</h2>
+      <p id="none">Nothing added yet. <a href="#menu">Choose from the menu</a>, or write what you need in the note.</p>
+      <ul id="list"></ul>
+      <p class="sum" id="sum" hidden><span>About, before tax</span><b id="total"></b></p>
+    </div>
+    <div class="fields">
+      <label>Pickup day<input id="day" type="date"></label>
+      <label>Time<select id="time"></select></label>
+      <label class="all">Party tray or anything else<textarea id="extra" rows="3" placeholder="Pancit tray for 20 people"></textarea></label>
+      <label>Your name<input id="who" type="text" autocomplete="name"></label>
+      <label>Your phone number<input id="phone" type="tel" autocomplete="tel"></label>
+      <div class="all row"><a class="btn teal" id="mail">Email this order</a><a class="btn line" href="tel:+12043061015">Call it in</a></div>
+      <p class="all small">Email opens with your order written out. It isn’t confirmed until the shop replies. For pickup today, call instead.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="visit" id="visit">
+  <div class="in">
+    <div>
+      <h2>Behind Smitty’s on Regent</h2>
+      <p>Unit 1, 1514 Regent Avenue West<br>Winnipeg, Manitoba R2C 3B4</p>
+      <div class="row"><a class="btn peach" href="https://www.google.com/maps/search/?api=1&amp;query=Pinoy+Cuisine+Express+1514+Regent+Ave+W+Winnipeg" target="_blank" rel="noopener">Get directions</a><a class="btn ring" href="tel:+12043061015">Call 204-306-1015</a></div>
+    </div>
+    <div>
+      <dl>
+        <div><dt>Monday to Saturday</dt><dd>10:30 am to 7 pm</dd></div>
+        <div><dt>Sunday</dt><dd>11 am to 6 pm</dd></div>
+      </dl>
+      <p>Holiday hours may be different, so call first.</p>
+      <p>The shop also sells Filipino groceries and frozen food, and offers remittances.</p>
+      <p>Want delivery? Order on <a href="https://www.ubereats.com/ca/store/pinoy-cuisine-express/rxr6jogOXHWmwgwWHUuzLw" target="_blank" rel="noopener">Uber Eats</a>, <a href="https://www.doordash.com/store/pinoy-cuisine-express-winnipeg-31563927/" target="_blank" rel="noopener">DoorDash</a> or <a href="https://www.skipthedishes.com/pinoy-cuisine-express" target="_blank" rel="noopener">SkipTheDishes</a>.</p>
+      <p>Rated 4.7 out of 5 from more than 210 ratings on Uber Eats, December 2026. <a href="https://www.facebook.com/PinoyCuisineExpress/" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/pinoycuisineexpress/" target="_blank" rel="noopener">Instagram</a> have the daily posts.</p>
+    </div>
+  </div>
+  <p class="fine">Website idea by Falcon Builds, made from public listings. The shop hasn’t confirmed the menu, prices or hours yet. The lechon picture is drawn by computer.</p>
+</footer>
+<a class="cart" id="cart" href="#order" hidden><span id="count"></span><b>Review order</b></a>
+<script src="app.js"></script>
+</body>
+</html>
