@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>J&amp;S Carpentry &amp; Renovations concept</title>
+<meta name="description" content="Carpentry and renovations in Hafford, Saskatchewan and the surrounding area. Decks, siding, wood ceilings, walls, countertops and garages. Text Jason for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17423d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 34 32 8l28 26v24H4z' fill='%2317423d'/%3E%3Cpath d='M32 8l28 26h-9L32 17 13 34H4z' fill='%23e0a062'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/solway.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="sky" id="top">
+<header>
+  <a class="name" href="#top">J&amp;S Carpentry <span>&amp; Renovations</span></a>
+  <nav><a class="hide" href="#jobs">Services</a><a class="hide" href="#about">About</a><a class="btn dark" href="sms:+13062816530">Text Jason</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Carpentry and renovations around Hafford</h1>
+  <div class="side">
+    <p>Jason Hermanson has 23 years of carpentry experience. Call on J&amp;S for one wall, a new deck or a whole upstairs.</p>
+    <div class="row"><a class="btn dark" href="#jobs">Get a price</a><a class="btn line" href="tel:+13062816530">Call 306-281-6530</a></div>
+  </div>
+  <picture>
+    <source media="(max-width:760px)" srcset="house-tall.webp" width="1300" height="1090">
+    <img src="house.webp" width="2400" height="1130" alt="A house cut open to show a deck, blue siding, a kitchen with a cedar ceiling, open rafters upstairs and a garage with white panel walls" fetchpriority="high">
+  </picture>
+</section>
+</main>
+</div>
+
+<form id="form">
+<section class="jobs" id="jobs">
+  <h2>What would you like done?</h2>
+  <p>Pick one job or a few, then send them to Jason in one message.</p>
+  <div class="grid" role="group" aria-label="Jobs">
+    <label><input type="checkbox" value="framing"><img src="framing.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Framing and vaulted roofs</b><i>Rafters, beams and walls for an addition or a second floor.</i></span></label>
+    <label><input type="checkbox" value="ceiling"><img src="ceiling.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Wood ceilings</b><i>Cedar boards on their own, or set between stained joists.</i></span></label>
+    <label><input type="checkbox" value="wall"><img src="wall.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Taking out a wall</b><i>One in Hafford was gone within a week of the phone call.</i></span></label>
+    <label><input type="checkbox" value="counter"><img src="counter.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Live edge countertops</b><i>Cut and fitted by hand to your kitchen.</i></span></label>
+    <label><input type="checkbox" value="deck"><img src="deck.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Decks</b><i>A place to sit outside, with steps and railing.</i></span></label>
+    <label><input type="checkbox" value="siding"><img src="siding.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Vinyl siding</b><i>New siding for one wall or the whole house.</i></span></label>
+    <label><input type="checkbox" value="drywall"><img src="drywall.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Drywall, mud and tape</b><i>Boarded, taped and ready for paint.</i></span></label>
+    <label><input type="checkbox" value="garage"><img src="garage.webp" width="1000" height="800" alt="" loading="lazy"><span><b>Garage and shop walls</b><i>Smooth Delpro panels you can mop or power wash.</i></span></label>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="in">
+  <div class="ask">
+    <h2>Get a price</h2>
+    <p id="none">Pick a job above, or just describe it here.</p>
+    <div id="qs"></div>
+    <fieldset><legend>When would you like it done?</legend><div class="o"><label><input type="radio" name="when" value="As soon as possible"><em>As soon as possible</em></label><label><input type="radio" name="when" value="In the next few months"><em>In the next few months</em></label><label><input type="radio" name="when" value="Just planning for now"><em>Just planning</em></label></div></fieldset>
+    <label class="f" for="more">Tell Jason about the job</label>
+    <textarea id="more" rows="3" maxlength="500"></textarea>
+    <div class="two"><div><label class="f" for="who">Your name</label><input id="who" maxlength="60" autocomplete="name"></div>
+    <div><label class="f" for="area">Your town or RM</label><input id="area" maxlength="60" autocomplete="address-level2"></div></div>
+  </div>
+  <div class="msg">
+    <h3>Your message to Jason</h3>
+    <p id="out" aria-live="polite"></p>
+    <a class="btn dark big" id="sms" href="sms:+13062816530">Text it to Jason</a>
+    <div class="row"><a class="btn line" id="mail" href="mailto:jasonhermanson@hotmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Your phone opens with the message already written. Add a few photos, then press send.</p>
+  </div>
+  </div>
+</section>
+</form>
+
+<section class="about" id="about">
+  <div class="us">
+    <h2>Jason and Shannon</h2>
+    <p>They do the same work on their own house. This December they finished the kitchen ceiling, with cedar boards set between joists that Shannon had stained in the summer. Upstairs, they put in the rafters and beam for a vaulted second floor, and now they are taping the drywall.</p>
+    <p><a href="https://www.facebook.com/profile.php?id=61553266522356">See their photos on Facebook</a></p>
+  </div>
+  <figure>
+    <blockquote>“Extremely happy with the communication, timeliness and the care taken to clean up”</blockquote>
+    <figcaption>Diane, who had a deck and vinyl siding done. Facebook, October 2026.</figcaption>
+  </figure>
+</section>
+
+<section class="end">
+  <h2>Text or call Jason</h2>
+  <a class="num" href="tel:+13062816530">306-281-6530</a>
+  <p><a href="mailto:jasonhermanson@hotmail.com">jasonhermanson@hotmail.com</a></p>
+  <p>Hafford, Saskatchewan and the surrounding area</p>
+</section>
+<footer><p>J&amp;S Carpentry &amp; Renovations</p><p>This page is a website concept made by Falcon Builds. It is not the official site of J&amp;S Carpentry &amp; Renovations. The pictures are computer drawings, not photos of their work.</p></footer>
+<a class="btn dark" id="bar" href="#price" hidden></a>
+<script src="app.js"></script>
+</body>
+</html>
