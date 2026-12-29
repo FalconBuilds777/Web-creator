@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JC Excavating concept</title>
+<meta name="description" content="Excavating in Milverton, Ontario. Pick the job, set the size, see how much dirt comes out and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c4fd6'/%3E%3Cpath d='M26 14v24c0 7-4 11-10 11-2 0-4 0-5-1M53 20c-2-4-5-6-9-6-7 0-11 7-11 18s4 18 11 18c4 0 7-2 9-6' fill='none' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <picture>
+    <source media="(max-width:820px)" srcset="hero-phone.webp" width="1100" height="1700">
+    <img src="hero.webp" width="2400" height="1350" alt="Looking straight down on a farm field where a blue excavator is digging out a house basement and a white dump truck waits on a gravel lane" fetchpriority="high">
+  </picture>
+  <header>
+    <a class="name" href="#top">JC Excavating</a>
+    <nav><a class="hide" href="#jobs">Jobs</a><a class="hide" href="#dirt">Dirt calculator</a><a class="btn white" href="tel:+15196160761"><span class="hide">519-616-0761</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Excavating in Milverton, Ontario</h1>
+    <p>Pick the job, set the size and send it to Jesse for a price.</p>
+    <div class="row"><a class="btn blue" href="#jobs">Get a price</a><a class="btn clear" href="tel:+15196160761">Call 519-616-0761</a></div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <h2>What do you need dug?</h2>
+  <div class="tiles" id="tiles" role="radiogroup" aria-label="Type of job"></div>
+</section>
+
+<section class="dirt" id="dirt">
+  <div class="set">
+    <h2>How much dirt will come out?</h2>
+    <p id="lead"></p>
+    <div id="sizes"></div>
+  </div>
+  <figure>
+    <svg id="plan" viewBox="0 0 800 560" role="img" aria-labelledby="sum"></svg>
+    <figcaption><strong id="sum" aria-live="polite"></strong> <span id="note"></span></figcaption>
+  </figure>
+</section>
+
+<form class="price" id="price">
+  <div class="ask">
+    <h2>Ask for a price</h2>
+    <fieldset><legend>What should happen to the dirt?</legend><div class="opts" id="soil"></div></fieldset>
+    <fieldset><legend>How does a machine get to the spot?</legend><div class="opts" id="access"></div></fieldset>
+    <div class="two">
+      <label>Where is the job?<input id="where" maxlength="80" placeholder="Town or road" autocomplete="off"></label>
+      <label>When do you need it?<input id="when" maxlength="80" placeholder="For example, May" autocomplete="off"></label>
+    </div>
+    <label>Your name and phone<input id="who" maxlength="80" autocomplete="off"></label>
+    <label>Anything else?<textarea id="more" rows="3" maxlength="500" placeholder="Wet ground, trees, old concrete, buried lines"></textarea></label>
+  </div>
+  <div class="send">
+    <h3>Your message to Jesse</h3>
+    <p id="msg"></p>
+    <a class="btn blue" id="mail" href="#">Open it in your email</a>
+    <button class="btn line" id="copy" type="button">Copy the message</button>
+    <p class="hint">Nothing is sent until you press send in your email. Add a photo of the spot if you have one.</p>
+  </div>
+</form>
+
+<section class="law">
+  <h2>Before anyone digs</h2>
+  <div>
+    <p>Ontario law says buried public lines, such as gas and hydro, have to be located first. It’s free. Put the request in at least five business days ahead.</p>
+    <p>Private lines, such as power to a shed or a septic system, are not covered, so tell us about any you know of.</p>
+    <a class="btn clear" href="https://ontariodigauthority.ca/" target="_blank" rel="noopener">Request a locate</a>
+  </div>
+</section>
+</main>
+<footer>
+  <a class="num" href="tel:+15196160761">519-616-0761</a>
+  <p>JC Excavating, Milverton, Ontario</p>
+  <p><a href="mailto:jesse@jc-excavating.com">jesse@jc-excavating.com</a> <a href="https://www.facebook.com/p/JC-Excavating-61557852612922/" target="_blank" rel="noopener">Facebook</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
