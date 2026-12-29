@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browne’s Excavation &amp; Landscaping concept</title>
+<meta name="description" content="Land clearing, grading, foundation prep, trenching, driveways and landscaping in Killaloe, Ontario. See what each job looks like and ask for a free estimate.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8141c'/%3E%3Cpath d='M14 14h22c8 0 13 4 13 10 0 4-2 6-5 7 5 1 8 4 8 9 0 7-5 10-14 10H14zm12 9v6h8c3 0 4-1 4-3s-1-3-4-3zm0 13v6h9c3 0 5-1 5-3s-2-3-5-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top"><b>Browne’s</b> <span>Excavation &amp; Landscaping</span></a>
+    <nav><a class="hide" href="#lot">Services</a><a class="hide" href="#jobs">Recent jobs</a><a class="btn ink" href="tel:+16134019321"><span class="hide">613-401-9321</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Land cleared, dug and graded in Killaloe.</h1>
+    <div>
+      <p>From an overgrown lot to a finished driveway and lawn. Big or small jobs, with free estimates.</p>
+      <div class="row"><a class="btn red" href="#estimate">Get a free estimate</a><a class="btn line only-s" href="tel:+16134019321">Call 613-401-9321</a></div>
+    </div>
+  </div>
+  <picture>
+    <source media="(max-width:760px)" srcset="hero-phone.webp" width="1000" height="1500">
+    <img src="hero.webp" width="2200" height="1300" alt="A red Browne’s excavator digging beside a pile of earth, with spruce and birch bush behind it" fetchpriority="high">
+  </picture>
+</section>
+
+<section class="lot" id="lot">
+  <h2>What does your land need?</h2>
+  <div class="stage" id="stage"></div>
+  <div class="tabs" role="tablist" aria-label="Services" id="tabs"></div>
+  <div class="about" id="panel" role="tabpanel" tabindex="0">
+    <p id="desc"></p>
+    <button class="btn line" type="button" id="add" aria-pressed="false"></button>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <h2>Two jobs from last summer</h2>
+  <article>
+    <h3>Pembroke</h3>
+    <p>An area the owners couldn’t use was cleared and made ready to use again. Then the ground was graded so rain runs away from the house and garage.</p>
+    <a href="https://www.instagram.com/brownes_excavation/p/Dah4oNaDXb0/" target="_blank" rel="noopener">See the Pembroke photos</a>
+  </article>
+  <article>
+    <h3>Killaloe</h3>
+    <p>An old homestead had disappeared under brush. The growth came out, the foundation and the old well were cleared around, and the site is easy to reach again.</p>
+    <a href="https://www.instagram.com/brownes_excavation/p/DZnW8URFYpE/" target="_blank" rel="noopener">See the Killaloe photos</a>
+  </article>
+  <blockquote>
+    <p>“Very reliable, punctual, and got the job done!”</p>
+    <footer>Kelsey H., Facebook review, July 2026</footer>
+  </blockquote>
+</section>
+
+<form class="estimate" id="estimate">
+  <div class="ask">
+    <h2>Get a free estimate</h2>
+    <fieldset><legend>Work you need</legend><div class="opts" id="need"></div></fieldset>
+    <fieldset><legend>Size of the area</legend><div class="opts">
+      <label><input type="radio" name="size" value="part of a yard"><span>Part of a yard</span></label>
+      <label><input type="radio" name="size" value="up to one acre"><span>Up to 1 acre</span></label>
+      <label><input type="radio" name="size" value="more than one acre"><span>Over 1 acre</span></label>
+      <label><input type="radio" name="size" value="not sure"><span>Not sure</span></label>
+    </div></fieldset>
+    <div class="two">
+      <label>Where is it?<input id="where" maxlength="80" placeholder="Town or road"></label>
+      <label>When do you want it done?<input id="when" maxlength="80" placeholder="For example, this spring"></label>
+    </div>
+    <label>Anything else?<textarea id="more" rows="3" maxlength="400" placeholder="Rocks, wet spots, tight access, old buildings"></textarea></label>
+  </div>
+  <div class="send">
+    <h3>Your message</h3>
+    <p id="msg" aria-live="polite"></p>
+    <a class="btn white" id="sms" href="#">Send as a text</a>
+    <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <a class="btn ghost" id="mail" href="#">Send by email</a>
+    <p class="hint">It opens ready to send, so you can add photos of the site first.</p>
+  </div>
+</form>
+</main>
+<footer class="end">
+  <a class="big" href="tel:+16134019321">613-401-9321</a>
+  <p>Browne’s Excavation &amp; Landscaping<br>Killaloe, Ontario</p>
+  <p><a href="mailto:brownes.excavation@gmail.com">brownes.excavation@gmail.com</a><br><a href="https://www.facebook.com/BrownesExcavation" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/brownes_excavation" target="_blank" rel="noopener">Instagram</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
