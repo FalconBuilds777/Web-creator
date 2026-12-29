@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archaic Masonry concept</title>
+<meta name="description" content="Brick and stone work in Greater Sudbury, Ontario. Pick what needs work and ask for a price by text or email.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3331">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23123c3a'/%3E%3Cpath d='M12 54V32a20 20 0 0 1 40 0v22H40V32a8 8 0 0 0-16 0v22z' fill='%23f3b62e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inknut.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Archaic Masonry</a>
+    <nav><a class="hide" href="#signs">Signs of damage</a><a class="hide" href="#price">Get a price</a><a class="btn pale" href="tel:+17058222205"><span class="hide">705-822-2205</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="stage">
+    <div class="words">
+      <h1>Brick and stone work in Greater&nbsp;Sudbury</h1>
+      <div class="sub">
+        <p>All 8 people who reviewed us on Facebook recommend&nbsp;us.</p>
+        <div class="row"><a class="btn yellow" href="#price">Get a price</a><a class="btn ghost" href="tel:+17058222205">Call us</a></div>
+      </div>
+    </div>
+    <div class="house">
+      <picture>
+        <source media="(max-width:999px)" srcset="house-phone.webp" width="1200" height="1110">
+        <img src="house.webp" width="2400" height="1440" alt="A small brick house with a tall stone chimney, a stone arch around a yellow door, stone steps and a low stone wall" fetchpriority="high">
+      </picture>
+      <a class="pin chimney" href="#price" data-job="chimney">Chimney</a>
+      <a class="pin brick" href="#price" data-job="brick">Brick wall</a>
+      <a class="pin arch" href="#price" data-job="stone">Stonework</a>
+      <a class="pin steps" href="#price" data-job="steps">Steps</a>
+      <a class="pin wall" href="#price" data-job="garden">Garden wall</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="signs" id="signs">
+  <div class="top"><h2>Does your brick look like&nbsp;this?</h2><p>Water gets into brick and mortar, then freezes and pushes them apart. These are the signs to look for.</p></div>
+  <ul>
+    <li><img src="joints.webp" width="1000" height="800" loading="lazy" alt="Brick wall with dark, empty joints where the mortar has worn away"><h3>Missing mortar</h3><p>The joints have worn back and bricks can come loose. The old mortar is cleaned out and replaced, which is called repointing.</p><a href="#price" data-sign="Missing mortar">Ask about missing mortar</a></li>
+    <li><img src="spall.webp" width="1000" height="800" loading="lazy" alt="Brick wall where the faces of several bricks have broken off"><h3>Flaking brick</h3><p>Water froze inside the brick and broke its face off. Bricks this far gone usually need to be replaced.</p><a href="#price" data-sign="Flaking brick">Ask about flaking brick</a></li>
+    <li><img src="white.webp" width="1000" height="800" loading="lazy" alt="Brick wall with white, chalky staining along the bottom"><h3>White stains</h3><p>Salt left behind by water moving through the wall. Cleaning helps, but it comes back until the water is stopped.</p><a href="#price" data-sign="White stains">Ask about white stains</a></li>
+    <li><img src="crack.webp" width="1000" height="800" loading="lazy" alt="Brick wall with an open crack climbing through the joints like stairs"><h3>Stair-step crack</h3><p>Part of the wall has moved. Find out why before anyone fills it, because the cause can be in the ground below.</p><a href="#price" data-sign="Stair-step crack">Ask about a crack</a></li>
+  </ul>
+</section>
+
+<section class="price" id="price">
+  <form id="ask">
+    <h2>Get a price</h2>
+    <fieldset class="seg" id="jobs"><legend>What needs work?</legend>
+      <label><input type="checkbox" value="chimney"><span>Chimney</span></label><label><input type="checkbox" value="brick"><span>Brick wall</span></label><label><input type="checkbox" value="stone"><span>Stonework</span></label><label><input type="checkbox" value="steps"><span>Steps</span></label><label><input type="checkbox" value="garden"><span>Garden wall</span></label><label><input type="checkbox" value="other"><span>Something else</span></label></fieldset>
+    <fieldset class="seg" id="signsF"><legend>What have you noticed?</legend>
+      <label><input type="checkbox" value="Missing mortar"><span>Missing mortar</span></label><label><input type="checkbox" value="Flaking brick"><span>Flaking brick</span></label><label><input type="checkbox" value="White stains"><span>White stains</span></label><label><input type="checkbox" value="Stair-step crack"><span>Stair-step crack</span></label><label><input type="checkbox" value="Nothing wrong, I want something new built"><span>Nothing, I want it built new</span></label></fieldset>
+    <div class="two"><label class="f" for="area">Where is it?<input id="area" maxlength="80" autocomplete="off" placeholder="Street or community"></label>
+    <label class="f" for="more">Anything else?<textarea id="more" rows="1" maxlength="400" placeholder="Size, age, how to reach it"></textarea></label></div>
+  </form>
+  <div class="msg">
+    <h3>Your message</h3>
+    <p id="out"></p>
+    <a class="btn green big" id="sms" href="sms:+17058222205">Text it to us</a>
+    <div class="row"><a class="btn line" id="mail" href="mailto:archaic.masonry@gmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Your phone opens with this already written. Add a photo of the brick or stone, then press send.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="reach"><a class="num" href="tel:+17058222205">705-822-2205</a><p><a href="mailto:archaic.masonry@gmail.com">archaic.masonry@gmail.com</a><a href="https://www.facebook.com/p/Archaic-Masonry-61571885883319/">Facebook</a></p></div>
+  <p class="fine">Archaic Masonry, Greater Sudbury, Ontario. This page is a website concept made by Falcon Builds. It is not the official site. The pictures are drawings, not photos of real jobs, and the list of work is still to be confirmed with the owner.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
