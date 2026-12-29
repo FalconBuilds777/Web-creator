@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M&amp;A Masonry concept</title>
+<meta name="description" content="Brick, block and stone work in Welland, Ontario. See brick and mortar colours together, then ask for a price by text or email.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2560b0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232560b0'/%3E%3Cpath d='M8 40h30v14H8zM41 40h15v14H41zM8 23h14v14H8zM25 23h31v14H25z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="hero" id="top">
+  <header>
+    <a class="name" href="#top">M&amp;A Masonry</a>
+    <nav><a class="hide" href="#work">What we build</a><a class="hide" href="#look">Brick colours</a><a class="hide" href="#match">Matching old brick</a><a class="btn white" href="tel:+12895013773"><span class="hide">289-501-3773</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="say">
+    <h1>Brick, block and stone work in Welland</h1>
+    <p>Send us the rough size and a photo to ask for a price.</p>
+    <div class="row"><a class="btn white" href="#price">Get a price</a><a class="btn ghost" href="#look">See brick colours</a></div>
+  </div>
+  <picture>
+    <source media="(max-width:800px)" srcset="hero-phone.webp" width="1200" height="940">
+    <img src="hero.webp" width="2400" height="1300" alt="A wall being built: a stone base, grey block behind and red brick going up in front, with a pallet of brick and a tub of mortar" fetchpriority="high">
+  </picture>
+</div>
+
+<main>
+<section class="work" id="work">
+  <h2>What we build</h2>
+  <div class="tiles">
+    <article class="t1"><img src="brick.webp" width="1200" height="720" loading="lazy" alt="Red brick wall with its end stepped back, ready for more brick"><div><h3>Brick</h3><p>House fronts, chimneys, garden walls and repairs to brick that is already there.</p><a href="#price" data-job="brick">Price brick work</a></div></article>
+    <article class="t2"><img src="block.webp" width="1100" height="660" loading="lazy" alt="Grey concrete block wall, stepped at the end"><div><h3>Block</h3><p>Foundation walls, garages and shops.</p><a href="#price" data-job="block">Price block work</a></div></article>
+    <article class="t3"><img src="stone.webp" width="1200" height="720" loading="lazy" alt="Wall of grey and tan stone cut in mixed sizes"><div><h3>Stone</h3><p>Stone fronts, steps and fireplaces.</p><a href="#price" data-job="stone">Price stone work</a></div></article>
+  </div>
+</section>
+
+<section class="look" id="look">
+  <div class="view"><img id="wall" src="wall/red-light.webp" width="1400" height="1000" loading="lazy" alt="Red brick with light mortar around a white window"></div>
+  <form class="pick" id="pick">
+    <h2>See your brick and mortar together</h2>
+    <p>The same brick looks different with another mortar. Try them here before you order.</p>
+    <fieldset><legend>Brick</legend><div class="sw">
+      <label><input type="radio" name="b" value="red" checked><i class="b-red"></i><span>Red</span></label><label><input type="radio" name="b" value="brown"><i class="b-brown"></i><span>Brown</span></label><label><input type="radio" name="b" value="buff"><i class="b-buff"></i><span>Buff</span></label><label><input type="radio" name="b" value="grey"><i class="b-grey"></i><span>Grey</span></label></div></fieldset>
+    <fieldset><legend>Mortar</legend><div class="sw">
+      <label><input type="radio" name="m" value="light" checked><i class="m-light"></i><span>Light</span></label><label><input type="radio" name="m" value="grey"><i class="m-grey"></i><span>Grey</span></label><label><input type="radio" name="m" value="dark"><i class="m-dark"></i><span>Dark</span></label></div></fieldset>
+    <a class="btn ink" id="use" href="#price">Ask about red brick, light mortar</a>
+    <p class="note">Colours on a screen are only a guide. Look at real samples before you choose.</p>
+  </form>
+</section>
+
+<section class="match" id="match">
+  <div class="intro"><h2>Adding to brick you already have?</h2><p>Three measurements and a daylight photo help us look for a brick that matches.</p></div>
+  <div class="ruler">
+    <img src="match.webp" width="1600" height="1000" loading="lazy" alt="Close view of red brick marked with three measurements: 1 the length of a brick, 2 its height, 3 the joint between two bricks">
+    <svg viewBox="0 0 1600 1000" aria-hidden="true"><g id="dims"><path d="M663 367H1056M663 340v54M1056 340v54"/><circle cx="860" cy="367" r="38"/><text x="860" y="383">1</text>
+      <path d="M950 445V563M923 445h54M923 563h54"/><circle cx="1050" cy="504" r="38"/><text x="1050" y="520">2</text>
+      <path d="M300 779H436M414 757l22 22-22 22M600 779H458M480 757l-22 22 22 22"/><circle cx="262" cy="779" r="38"/><text x="262" y="795">3</text></g></svg>
+  </div>
+  <form class="meas" id="meas">
+    <label><b>1</b><span>Length of one brick</span><input id="d1" maxlength="16" autocomplete="off" placeholder="8 1/2 in"></label>
+    <label><b>2</b><span>Height of one brick</span><input id="d2" maxlength="16" autocomplete="off" placeholder="2 5/8 in"></label>
+    <label><b>3</b><span>Thickness of the joint</span><input id="d3" maxlength="16" autocomplete="off" placeholder="3/8 in"></label>
+    <p>Old house? Ask about the mortar too. Old brick is often soft, and a mortar that is too hard can break it.</p>
+    <a class="btn ink" href="#price" data-job="match">Ask about a match</a>
+  </form>
+</section>
+
+<section class="price" id="price">
+  <form id="form">
+    <h2>Get a price</h2>
+    <p>Rough sizes are fine. The page writes the message, and you send it.</p>
+    <fieldset><legend>What do you need?</legend><div class="o">
+      <label><input type="radio" name="job" value="brick" checked><span>Brick</span></label><label><input type="radio" name="job" value="block"><span>Block</span></label><label><input type="radio" name="job" value="stone"><span>Stone</span></label><label><input type="radio" name="job" value="chimney"><span>Chimney</span></label><label><input type="radio" name="job" value="match"><span>Match old brick</span></label><label><input type="radio" name="job" value="repair"><span>Repair</span></label><label><input type="radio" name="job" value="other"><span>Something else</span></label></div></fieldset>
+    <div class="two"><label class="f">Length, in feet<input id="len" inputmode="decimal" maxlength="6" placeholder="e.g. 30"></label><label class="f">Height, in feet<input id="hgt" inputmode="decimal" maxlength="6" placeholder="e.g. 8"></label></div>
+    <p class="area" id="area" aria-live="polite" hidden></p>
+    <div class="two"><label class="f">Your name<input id="who" maxlength="60" autocomplete="name"></label><label class="f">Street or town<input id="where" maxlength="80"></label></div>
+    <label class="f">Anything else?<textarea id="more" rows="3" maxlength="500"></textarea></label>
+  </form>
+  <div class="msg">
+    <h3>Your message</h3>
+    <p id="out" aria-live="polite"></p>
+    <button class="drop" type="button" id="drop" hidden>Take the colours out</button>
+    <a class="btn ink big" id="sms" href="sms:+12895013773">Text it</a>
+    <div class="row"><a class="btn line" id="mail" href="mailto:m.a.masonry2023@gmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Add a photo of the wall or the spot before you press send.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <a class="num" href="tel:+12895013773">289-501-3773</a>
+  <p class="reach"><a href="mailto:m.a.masonry2023@gmail.com">m.a.masonry2023@gmail.com</a><a href="https://www.facebook.com/profile.php?id=100093172460340">M&amp;A Masonry on Facebook</a></p>
+  <p class="fine">M&amp;A Masonry, Welland, Ontario. This page is a website concept made by Falcon Builds. It is not the official site. The pictures are computer drawings, not photos of real jobs, and the list of work is still to be confirmed with the owner.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
