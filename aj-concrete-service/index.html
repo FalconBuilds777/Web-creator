@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AJ Concrete Service concept</title>
+<meta name="description" content="Driveways, patios, garage pads, walkways, curbs and stamped concrete in Saskatoon. Pick the work, see the finish and ask for a free estimate.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1833">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232b1833'/%3E%3Cpath d='M8 50L20 14h8l12 36h-8l-2-8H18l-2 8zm12-15h8l-4-13zM46 14h8v26c0 7-4 10-10 10h-4v-7h3c2 0 3-1 3-3z' fill='%23d9ee3a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">AJ Concrete Service</a>
+    <nav><a href="#work">Services</a><a href="#finish">Finishes</a><a href="#estimate">Estimate</a><a class="btn ink" href="tel:+13062413736">Call<span>&nbsp;306-241-3736</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Driveways, patios and garage pads in Saskatoon</h1>
+    <div>
+      <p>Concrete poured and finished for homes and businesses, in every season. Estimates are free.</p>
+      <a class="btn lime" href="#estimate">Get a free estimate</a>
+    </div>
+  </div>
+  <picture>
+    <source media="(max-width:760px)" srcset="hero-phone.webp" width="1000" height="1300">
+    <img src="hero.webp" width="1800" height="1224" alt="A new concrete driveway in front of a house at sunset, with the words AJ Concrete, Saskatoon pressed into one slab" fetchpriority="high">
+  </picture>
+</section>
+
+<section class="work" id="work">
+  <div class="top">
+    <h2>Where do you need concrete?</h2>
+    <p>Tap everything you want priced. It goes straight into your estimate request.</p>
+  </div>
+  <div class="yard" id="yard">
+    <picture>
+      <source media="(max-width:760px)" srcset="yard-phone.webp" width="1100" height="1155">
+      <img src="yard.webp" width="1700" height="1224" loading="lazy" alt="A house and yard from above, with concrete at the driveway, curb, sidewalk, walkway, patio, garage pad and retaining wall">
+    </picture>
+  </div>
+  <div class="more"><p>Not in the picture:</p><div id="extra"></div></div>
+  <div class="bar"><p id="count" aria-live="polite"></p><a class="btn lime" href="#estimate">Go to my estimate</a></div>
+</section>
+
+<section class="finish" id="finish">
+  <div class="view" id="view"></div>
+  <div class="side">
+    <h2>One driveway, three finishes</h2>
+    <div role="group" aria-label="Finish" id="opts"></div>
+    <button class="btn ink" type="button" id="use" aria-pressed="false"></button>
+  </div>
+</section>
+
+<form class="estimate" id="estimate">
+  <div class="ask">
+    <h2>Get a free estimate</h2>
+    <fieldset><legend>Work you need</legend><div class="chips" id="need"></div></fieldset>
+    <fieldset><legend>Rough size in feet</legend>
+      <div class="size">
+        <label>Length<input id="len" type="number" inputmode="decimal" min="1" max="999" placeholder="24"></label>
+        <label>Width<input id="wid" type="number" inputmode="decimal" min="1" max="999" placeholder="20"></label>
+        <label>Thickness<select id="thk"><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option></select></label>
+      </div>
+      <p class="sum" id="sum" aria-live="polite"></p>
+    </fieldset>
+    <div class="two">
+      <label>Where is it?<input id="where" maxlength="80" placeholder="Neighbourhood or town"></label>
+      <label>When do you want it done?<input id="when" maxlength="80" placeholder="For example, this spring"></label>
+    </div>
+    <label>Anything else?<textarea id="more" rows="3" maxlength="400" placeholder="Old concrete to remove, a slope, tight access"></textarea></label>
+  </div>
+  <div class="send">
+    <h3>Your message to AJ Concrete</h3>
+    <p id="msg" aria-live="polite"></p>
+    <a class="btn lime" id="sms" href="#">Send as a text</a>
+    <a class="btn ghost" id="mail" href="#">Send by email</a>
+    <p class="hint">It opens ready to send. Add a photo of the spot if you have one.</p>
+  </div>
+</form>
+
+<section class="facts">
+  <p><b>10+ years</b>of concrete work</p>
+  <p><b>5.0 stars</b>from 16 reviews, as listed on <a href="https://thehomework.ca/concrete/saskatoon/" target="_blank" rel="noopener">The Homework</a></p>
+  <p><b>6 am to 9 pm</b>every day, Sundays too</p>
+</section>
+</main>
+<footer>
+  <a class="big" href="tel:+13062413736">306-241-3736</a>
+  <p>AJ Concrete Service<br>Saskatoon and surrounding areas</p>
+  <p><a href="mailto:ajconcreteservice.yxe@gmail.com">ajconcreteservice.yxe@gmail.com</a><br><a href="https://www.facebook.com/AJConcreteService" target="_blank" rel="noopener">Facebook</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
