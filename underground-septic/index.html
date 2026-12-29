@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Underground Septic &amp; Excavation concept</title>
+<meta name="description" content="Septic systems and excavation in Bracebridge, Ontario. See what size septic your home or cottage needs, how the permit works, and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3a40">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2356321d'/%3E%3Crect width='64' height='22' rx='10' fill='%239fd0cf'/%3E%3Crect y='14' width='64' height='8' fill='%235c9a35'/%3E%3Crect x='14' y='31' width='36' height='21' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <picture>
+    <source media="(max-width:820px)" srcset="ground-phone.webp" width="1100" height="2100">
+    <img src="ground.webp" width="2600" height="1650" alt="A log cottage by a lake in fall, with the ground cut away to show its septic tank, pipes and leaching bed, and an excavator digging beside it" fetchpriority="high">
+  </picture>
+  <header>
+    <a class="name" href="#top">Underground <span>Septic &amp; Excavation</span></a>
+    <nav><a class="hide" href="#size">Septic size</a><a class="hide" href="#permit">Permits</a><a class="btn deep" href="tel:+17052059926"><span class="hide">705-205-9926</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Septic systems and excavation in Bracebridge</h1>
+    <div>
+      <p>See what size your home or cottage needs, then ask us for a price.</p>
+      <div class="row"><a class="btn orange" href="#quote">Get a price</a><a class="btn clear" href="tel:+17052059926">Call 705-205-9926</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="size" id="size">
+  <div class="set">
+    <h2>What size septic do you need?</h2>
+    <fieldset><legend>Bedrooms</legend><div class="opts five" id="beds"></div></fieldset>
+    <fieldset><legend>Finished floor area, without the basement</legend><div class="opts" id="area"></div></fieldset>
+    <fieldset><legend>Water supply</legend><div class="opts" id="well"></div></fieldset>
+    <fieldset><legend>Is it on the water?</legend><div class="opts" id="shore"></div></fieldset>
+  </div>
+  <div class="out">
+    <dl aria-live="polite">
+      <div><dt>Tank, at least</dt><dd id="tank"></dd></div>
+      <div><dt>Filter bed, about</dt><dd id="bed"></dd></div>
+    </dl>
+    <figure>
+      <svg id="lot" viewBox="0 0 72 50" role="img" aria-labelledby="cap"></svg>
+      <figcaption id="cap"></figcaption>
+    </figure>
+    <p class="small">This uses the minimums in Ontario’s building code. Your soil test, the design and the Town’s review set the real size and place.</p>
+  </div>
+</section>
+
+<section class="permit" id="permit">
+  <h2>How a septic permit works in Bracebridge</h2>
+  <ol>
+    <li><h3>Test the soil and draw the plan</h3><p>The Town needs a site plan, a drawing of the system and the soil test results.</p></li>
+    <li><h3>Apply to the Town online</h3><p>The fee is $450 for a new system, or $200 to replace only the tank.</p></li>
+    <li><h3>Wait for the review</h3><p>It usually takes 10 to 20 business days once everything is in.</p></li>
+    <li><h3>Dig, install and inspect</h3><p>Buried lines are located first. The Town inspects at set stages and needs 48 hours’ notice.</p></li>
+  </ol>
+  <p class="src">Fees and times are from the Town of Bracebridge, checked in December 2026. <a href="https://www.bracebridge.ca/town-services/building-services/septic-systems/septic-system-permits/" target="_blank" rel="noopener">See the Town’s permit page</a></p>
+</section>
+
+<section class="letter" id="letter">
+  <img src="tank.webp" width="1620" height="1080" loading="lazy" alt="A buried septic tank shown cut open, with its two green lids uncovered in the lawn above">
+  <div>
+    <h2>Did the Town flag your septic?</h2>
+    <p>Bracebridge checks septic systems from May to August. Being over 30 years old, or having no permit on file, can put yours in the high-risk group.</p>
+    <p>If that happens, you hire a licensed inspector, and the tank lids have to be dug out so they can look inside.</p>
+    <a class="btn deep" href="#quote" id="flag">Ask about digging out the lids</a>
+  </div>
+</section>
+
+<form class="quote" id="quote">
+  <div class="ask">
+    <h2>Ask for a price</h2>
+    <fieldset><legend>What do you need?</legend><div class="opts" id="need"></div></fieldset>
+    <fieldset><legend>How do we get to the property?</legend><div class="opts" id="way"></div></fieldset>
+    <div class="two">
+      <label>Where is it?<input id="where" maxlength="80" placeholder="Town, lake or road" autocomplete="off"></label>
+      <label>When do you need it?<input id="when" maxlength="80" placeholder="For example, May" autocomplete="off"></label>
+    </div>
+    <label>Your name and phone<input id="who" maxlength="80" autocomplete="off"></label>
+    <label>Anything else?<textarea id="more" rows="3" maxlength="500" placeholder="Rock near the surface, wet spots, trees, age of the old system"></textarea></label>
+  </div>
+  <div class="send">
+    <h3>Your message</h3>
+    <p id="msg"></p>
+    <a class="btn orange" id="mail" href="#">Open it in your email</a>
+    <button class="btn line" id="copy" type="button">Copy the message</button>
+    <p class="small">Nothing is sent until you press send in your email. A photo of the spot helps.</p>
+  </div>
+</form>
+</main>
+<footer>
+  <a class="num" href="tel:+17052059926">705-205-9926</a>
+  <p>Underground Septic &amp; Excavation, Bracebridge, Ontario</p>
+  <p><a href="mailto:undergroundseptics@gmail.com">undergroundseptics@gmail.com</a> <a href="https://www.facebook.com/profile.php?id=61573825081968" target="_blank" rel="noopener">Facebook</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
