@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>J&amp;J Miller Excavating concept</title>
+<meta name="description" content="Family-owned excavating in Petrolia, serving Lambton County. Tile, ponds, driveways, grading, demolition, brush clearing and manure handling. Free estimates: 519-328-4197.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cbe6f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b93a05'/%3E%3Cpath d='M12 48V18l20 20 20-20v30' fill='none' stroke='%23fff' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" id="top">
+  <p class="tag">Concept by Falcon Builds, not the official site</p>
+  <header>
+    <a class="name" href="#top">J&amp;J Miller <span>Excavating</span></a>
+    <nav><a class="hide" href="#jobs">What we do</a><a class="hide" href="#know">Before you start</a><a class="btn line" href="tel:+15193284197"><span class="hide">519-328-4197</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Excavating for Lambton County farms and&nbsp;homes</h1>
+    <div>
+      <p>J&amp;J Miller is a family business in Petrolia with over 10 years in construction and farming. Estimates are&nbsp;free.</p>
+      <div class="row"><a class="btn hot" href="#estimate">Get a free estimate</a><a class="btn line only" href="tel:+15193284197">519-328-4197</a></div>
+    </div>
+  </div>
+  <div class="farm">
+    <picture><source media="(max-width:760px)" srcset="farm-phone.webp" width="1200" height="960"><img src="farm.webp" width="2400" height="1150" alt="Drawing of one farm with seven jobs under way: a truck spreading gravel on the driveway, a bulldozer levelling a pad, a new pond, a barn coming down, drainage pipe going into a field, a manure tanker and a machine clearing brush." fetchpriority="high"></picture>
+    <nav class="pins" aria-label="Jobs in the picture">
+      <a href="#drive" style="--x:20.6%;--y:55%">Gravel driveways</a>
+      <a href="#grade" style="--x:44%;--y:65%">Grading</a>
+      <a href="#pond" style="--x:70.8%;--y:74.5%">Ponds</a>
+      <a href="#demo" style="--x:56%;--y:42%">Demolition</a>
+      <a href="#tile" style="--x:75.6%;--y:39.5%">Tile installation</a>
+      <a href="#manure" style="--x:46.6%;--y:32.5%">Manure handling</a>
+      <a href="#brush" style="--x:93%;--y:57.5%">Brush clearing</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<section class="jobs" id="jobs">
+  <h2>What do you need&nbsp;done?</h2>
+  <p class="lead">Add the jobs you want priced. You can ask about several at&nbsp;once.</p>
+  <div class="grid">
+    <article id="tile" class="w3"><img src="tile.webp" width="1008" height="756" loading="lazy" alt="Black drainage pipe in a trench along the edge of a field"><div><h3>Tile installation</h3><p>Drainage pipe under the field, so wet ground dries out and you can plant&nbsp;sooner.</p><button type="button" data-job="tile">Add to estimate</button></div></article>
+    <article id="manure" class="w3"><img src="manure.webp" width="1008" height="756" loading="lazy" alt="A tractor pulling a manure tanker across a field"><div><h3>Manure handling</h3><p>Manure moved from your storage and out to your&nbsp;fields.</p><button type="button" data-job="manure">Add to estimate</button></div></article>
+    <article id="drive"><img src="drive.webp" width="1008" height="756" loading="lazy" alt="A dump truck tipping gravel on a long driveway"><div><h3>Gravel driveways</h3><p>A new lane, or fresh gravel on the one you&nbsp;have.</p><button type="button" data-job="drive">Add to estimate</button></div></article>
+    <article id="pond"><img src="pond.webp" width="1008" height="756" loading="lazy" alt="A newly dug pond with sloped banks"><div><h3>Ponds</h3><p>Dug to the size and depth your land&nbsp;allows.</p><button type="button" data-job="pond">Add to estimate</button></div></article>
+    <article id="grade"><img src="grade.webp" width="1008" height="756" loading="lazy" alt="A small bulldozer levelling bare ground"><div><h3>Grading</h3><p>Ground levelled for a building or sloped so water runs&nbsp;off.</p><button type="button" data-job="grade">Add to estimate</button></div></article>
+    <article id="demo" class="w3"><img src="demo.webp" width="1008" height="756" loading="lazy" alt="An excavator taking down an old red barn"><div><h3>Demolition</h3><p>Old barns, sheds and other buildings taken&nbsp;down.</p><button type="button" data-job="demo">Add to estimate</button></div></article>
+    <article id="brush" class="w3"><img src="brush.webp" width="1008" height="756" loading="lazy" alt="A tracked machine grinding brush into wood chips"><div><h3>Brush clearing and mulching</h3><p>Overgrown fence lines and corners opened up&nbsp;again.</p><button type="button" data-job="brush">Add to estimate</button></div></article>
+  </div>
+  <p class="more">Something else to dig or move? <a href="tel:+15193284197">Call 519-328-4197</a> and&nbsp;ask.</p>
+</section>
+
+<section class="est" id="estimate">
+  <div class="side"><h2>Get a free estimate</h2><p>Planning a spring project? The best time to ask is before the ground dries&nbsp;out.</p></div>
+  <form id="f">
+    <fieldset><legend>Jobs</legend><div class="chips" id="chips"></div></fieldset>
+    <fieldset id="sizes" hidden><legend>Rough sizes</legend><div class="cells" id="fields"></div><p class="tip">A guess is fine. Skip what you don’t&nbsp;know.</p></fieldset>
+    <fieldset><legend>About you</legend><div class="cells">
+      <label>Road and town<input id="where" maxlength="80" autocomplete="off"></label>
+      <label>When<select id="when"><option value="">Pick one</option><option>This spring</option><option>This summer</option><option>This fall or later</option><option>As soon as you can</option></select></label>
+      <label>Your name<input id="who" maxlength="60" autocomplete="name"></label>
+      <label>Your phone<input id="tel" type="tel" maxlength="30" autocomplete="tel"></label>
+    </div></fieldset>
+    <div class="row"><a class="btn hot" id="mail" href="mailto:jjmillerexcavating@gmail.com">Open it in my email</a><button class="btn line" type="button" id="copy">Copy the message</button></div>
+    <p class="tip">Add a photo there if you have one, then press send. Nothing is sent from this&nbsp;page.</p>
+  </form>
+</section>
+
+<section class="know" id="know">
+  <h2>Before you&nbsp;start</h2>
+  <div><h3>Tiling a field? Ask about a loan first</h3><p>Ontario’s Tile Loan Program can lend farm owners up to 75% of the cost, paid back over 10 years. Council has to approve it before the work starts, so call your municipality&nbsp;early.</p><a href="https://www.ontario.ca/page/tile-loan-program" target="_blank" rel="noopener">Read the loan rules</a></div>
+  <div><h3>Find the buried lines</h3><p>Gas, hydro and phone lines have to be marked before anyone digs. If you’ve put in your own lines, such as a pipe out to the barn, tell us where they&nbsp;run.</p><a href="https://ontariodigauthority.ca/" target="_blank" rel="noopener">How marking works</a></div>
+</section>
+
+<section class="end" id="contact">
+  <h2>Rather just call?</h2>
+  <a class="num" href="tel:+15193284197">519-328-4197</a>
+  <p><a href="mailto:jjmillerexcavating@gmail.com">jjmillerexcavating<wbr>@gmail.com</a><a href="https://www.facebook.com/people/JJ-Miller-Excavating/100063649054978/" target="_blank" rel="noopener">J&amp;J Miller on Facebook</a><span>3131 Shiloh Line, Petrolia, Ontario</span></p>
+</section>
+</main>
+<a class="bar" id="bar" href="#estimate" hidden></a>
+<footer><p>This page is a website concept made by Falcon Builds. It is not the official site of J&amp;J Miller Excavating. The pictures are computer drawings, not photos of real&nbsp;jobs.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
