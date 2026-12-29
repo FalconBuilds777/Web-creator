@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom Cut Carpentry concept</title>
+<meta name="description" content="Fences, gates, decks and pool decks in Brandon, Manitoba. Booking the 2027 season. Send your measurements and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2e1d14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237fdde0'/%3E%3Cpath d='M10 20l6-7 6 7v34H10zM26 20l6-7 6 7v34H26zM42 20l6-7 6 7v34H42z' fill='%232e1d14'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="top" id="top">
+<header>
+  <a class="name" href="#top">Custom Cut Carpentry</a>
+  <nav><a class="hide" href="#work">What we build</a><a class="hide" href="#decking">Decking</a><a class="btn ink" href="tel:+12047208136"><span class="hide">Call </span>204-720-8136</a></nav>
+</header>
+<main class="hero">
+  <picture>
+    <source media="(max-width:900px)" srcset="hero-phone.webp" width="1200" height="1080">
+    <img src="hero.webp" width="2400" height="1240" alt="A brown privacy fence with a pergola over an open gate, and a pool deck, hot tub and house behind it" fetchpriority="high">
+  </picture>
+  <div class="say">
+    <h1>Fences and decks in Brandon</h1>
+    <p>Privacy fences, gates, pool decks and hot tub decks. Now booking the 2027 season.</p>
+    <div class="row"><a class="btn pool" href="#price">Get a price</a><a class="btn line" href="#work">See what we build</a></div>
+  </div>
+</main>
+</div>
+
+<section class="work" id="work">
+  <h2>What we build</h2>
+  <div class="set">
+    <article><img src="gate.webp" width="1100" height="880" alt="Brown fence with a pergola over the gate" loading="lazy">
+      <div><h3>Fences and entry gates</h3><p>Pressure-treated privacy fences, with a walk-through gate and a pergola overhead if you want one.</p><a href="#price" data-job="fence">Price a fence</a></div></article>
+    <article><img src="pool.webp" width="1100" height="880" alt="Two-colour deck around a pool, stepping up to the house" loading="lazy">
+      <div><h3>Pool decks and pool fences</h3><p>A deck around the pool that steps down from the one you already have, and a fence to close it off.</p><a href="#price" data-job="pool">Price a pool deck</a></div></article>
+    <article><img src="tub.webp" width="1100" height="880" alt="Grey deck with a black border under a gazebo, with a hot tub" loading="lazy">
+      <div><h3>Hot tub and backyard decks</h3><p>A 12 by 12 foot deck has room for a hot tub and a gazebo. Stairs, railings and privacy walls too.</p><a href="#price" data-job="deck">Price a deck</a></div></article>
+    <article><img src="double.webp" width="1100" height="880" alt="Double swinging gate across a gravel drive" loading="lazy">
+      <div><h3>Double swinging gates</h3><p>Two gates that swing open for a wide way into the yard, built to match the rest of the fence.</p><a href="#price" data-job="gate">Price a gate</a></div></article>
+  </div>
+</section>
+
+<section class="decking" id="decking">
+  <div class="pic"><img id="dimg" src="deck-two.webp" width="1400" height="1000" alt="Brown composite deck with a black border" loading="lazy"></div>
+  <div class="pick">
+    <h2>Which decking suits you?</h2>
+    <div class="tabs" role="radiogroup" aria-label="Decking">
+      <label><input type="radio" name="d" value="pt"><span>Pressure-treated wood</span></label>
+      <label><input type="radio" name="d" value="one"><span>Composite, one colour</span></label>
+      <label><input type="radio" name="d" value="two" checked><span>Composite, two colours</span></label>
+    </div>
+    <p id="dtext" aria-live="polite">No staining. The border is a second colour, like a picture frame. One pool deck customer switched to this in 2026 because they were tired of staining.</p>
+    <a class="btn pool" href="#price" id="duse">Use this in my price</a>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <form id="form">
+    <h2>Get a price</h2>
+    <p>Rough measurements are fine. The page writes the message for you to send.</p>
+    <fieldset><legend>What do you need?</legend><div class="o">
+      <label><input type="checkbox" name="job" value="fence" checked><em>Fence</em></label><label><input type="checkbox" name="job" value="gate"><em>Gate</em></label><label><input type="checkbox" name="job" value="deck"><em>Deck</em></label><label><input type="checkbox" name="job" value="pool"><em>Pool deck</em></label><label><input type="checkbox" name="job" value="pergola"><em>Pergola</em></label></div></fieldset>
+    <div class="m" data-for="fence"><label for="len">Fence length, in feet</label><input id="len" inputmode="numeric" maxlength="5" placeholder="120">
+      <label for="old">Is there an old fence to take down?</label><select id="old"><option value="">Choose</option><option value="There is an old fence to take down.">Yes</option><option value="No old fence to take down.">No</option></select></div>
+    <div class="m" data-for="gate"><label for="gt">Which gate?</label><select id="gt"><option value="">Choose</option><option>Walk-through gate</option><option>Double swinging gate</option><option>One of each</option></select></div>
+    <div class="m" data-for="deck pool"><label for="dw">Deck size, in feet</label><div class="by"><input id="dw" inputmode="numeric" maxlength="4" placeholder="12" aria-label="Deck width in feet"><b>by</b><input id="dl" inputmode="numeric" maxlength="4" placeholder="12" aria-label="Deck length in feet"></div>
+      <label for="dk">Decking</label><select id="dk"><option value="">Not sure yet</option><option value="pt">Pressure-treated wood</option><option value="one">Composite, one colour</option><option value="two">Composite, two colours</option></select></div>
+    <div class="m two"><div><label for="who">Your name</label><input id="who" maxlength="60" autocomplete="name"></div><div><label for="town">Your town</label><input id="town" maxlength="60" autocomplete="address-level2" placeholder="Brandon"></div></div>
+    <div class="m"><label for="more">Anything else?</label><textarea id="more" rows="3" maxlength="500"></textarea></div>
+  </form>
+  <div class="msg">
+    <h3>Your message</h3>
+    <p id="out" aria-live="polite"></p>
+    <div class="row"><a class="btn ink" id="sms" href="sms:+12047208136">Text it</a><a class="btn ink" id="mail" href="mailto:hammerhead16.jm@gmail.com">Email it</a><button class="btn edge" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Add a photo of the yard before you press send.</p>
+  </div>
+</section>
+
+<section class="why">
+  <div><h2>Voted gold in Brandon</h2><p>The 2026 Community Votes Brandon awards gave Custom Cut gold for <a href="https://brandon.communityvotes.com/2026/07/home-builders-and-contractors/fences">fences</a> and for <a href="https://brandon.communityvotes.com/2026/07/home-builders-and-contractors/carpentry-woodworking">carpentry and woodworking</a>.</p></div>
+  <div><h2>Outside Brandon?</h2><p>We travel. One 2026 job was more than an hour away, so send your town with your measurements.</p></div>
+</section>
+
+<section class="end">
+  <h2>Call about your yard</h2>
+  <a class="num" href="tel:+12047208136">204-720-8136</a>
+  <p><a href="mailto:hammerhead16.jm@gmail.com">hammerhead16.jm@gmail.com</a><a href="https://www.facebook.com/p/Custom-Cut-Carpentry-Fence-Deck-Specialist-100083133702188/">Photos of our jobs on Facebook</a></p>
+</section>
+<footer><p>Custom Cut Carpentry, Fence &amp; Deck Specialist, Brandon, Manitoba</p><p>This page is a website concept made by Falcon Builds. It is not the official site of Custom Cut Carpentry. The pictures are computer drawings, not photos of their work.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
