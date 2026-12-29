@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breakout Construction concept</title>
+<meta name="description" content="Concrete in Winnipeg: structural floors, commercial pours, driveways, approaches and street repairs. Send your sizes and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142c42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23142c42'/%3E%3Cpath d='M10 36h22l-6 14H10z' fill='%23ff8a3d'/%3E%3Cpath d='M36 36h18v14H30z' fill='%23dfe7ea'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="top" id="top">
+<header>
+  <a class="name" href="#top">Breakout Construction</a>
+  <nav><a class="hide" href="#work">What we pour</a><a class="hide" href="#approach">Approaches</a><a class="hide" href="#licence">Licences</a><a class="btn pale" href="tel:+12049185766"><span class="hide">Call </span>204-918-5766</a></nav>
+</header>
+<main class="hero">
+  <div class="say">
+    <h1>Concrete floors and driveways in Winnipeg</h1>
+    <p>From one driveway to a structural floor of 900 m³, poured start to finish in 22 hours.</p>
+    <div class="row"><a class="btn org" href="#price">Get a price</a><a class="btn line" href="#work">See what we pour</a></div>
+  </div>
+  <picture>
+    <source media="(max-width:800px)" srcset="hero-phone.webp" width="1200" height="1180">
+    <img src="hero.webp" width="2400" height="1420" alt="A concrete pump filling a building floor at dusk. Steel bars wait on the left, fresh concrete covers the right" fetchpriority="high">
+  </picture>
+</main>
+</div>
+
+<section class="work" id="work">
+  <h2>What we pour</h2>
+  <div class="set">
+    <article class="big"><img src="floor.webp" width="1200" height="900" alt="Fresh concrete spreading over a mat of steel bars" loading="lazy">
+      <div><h3>Structural floors and commercial pours</h3><p>In October 2026 we finished a structural floor: 900 m³ of concrete, start to finish in 22 hours. Send the drawings and we price from there.</p><a href="#price" data-job="floor">Price a floor or commercial pour</a></div></article>
+    <article class="big flip"><img src="drive.webp" width="1400" height="1000" alt="A new concrete driveway in front of a blue house" loading="lazy">
+      <div><h3>Driveways</h3><p>Old driveway out, new concrete in, with crisp lines and a smooth finish.</p><a href="#price" data-job="drive">Price a driveway</a></div></article>
+    <article class="big"><img src="patch.webp" width="1200" height="900" alt="A new concrete panel in a street, behind orange and white barricades" loading="lazy">
+      <div><h3>Street, sidewalk and curb repairs</h3><p>We hold the City’s Tier 4 restoration licence, which covers sidewalks, curbs and repairs on every Winnipeg street, including regional ones.</p><a href="#price" data-job="street">Price a repair</a></div></article>
+  </div>
+</section>
+
+<section class="app" id="approach">
+  <div class="intro">
+    <h2>New approach? It needs a licensed contractor</h2>
+    <p>The approach is the part of your driveway between the sidewalk and the street. In Winnipeg only a licensed contractor can build, widen or remove one, and most need a City permit first. We are licensed for homes and businesses.</p>
+  </div>
+  <img class="wide" src="approach.webp" width="1200" height="900" alt="The approach joining a driveway to the street, with grass on both sides" loading="lazy">
+  <div class="under">
+    <h3>How thick does it have to be?</h3>
+    <div class="cut"><img src="cut.webp" alt="Two blocks cut open: concrete on top, crushed stone under it, then soil. The business block is thicker" loading="lazy">
+    <table>
+      <thead><tr><td></td><th scope="col">Home</th><th scope="col">Business</th></tr></thead>
+      <tbody><tr><th scope="row">Concrete</th><td>150 mm<small>6 inches</small></td><td>200 mm<small>8 inches</small></td></tr>
+      <tr><th scope="row">Base under it</th><td>200 mm<small>8 inches</small></td><td>300 mm<small>12 inches</small></td></tr></tbody>
+    </table></div>
+    <p class="src">City minimums for concrete approaches, from the <a href="https://legacy.winnipeg.ca/publicworks/permitsApprovals/pdf/Private-Access-Manual.pdf">2026 Private Access Manual</a>.</p>
+    <a class="btn ink" href="#price" data-job="approach">Price an approach</a>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <form id="form">
+    <h2>Get a price</h2>
+    <p>Rough sizes are fine. The page writes the message, and you send it.</p>
+    <fieldset><legend>What do you need?</legend><div class="o">
+      <label><input type="radio" name="job" value="drive" checked><span>Driveway</span></label><label><input type="radio" name="job" value="approach"><span>Approach</span></label><label><input type="radio" name="job" value="floor"><span>Structural floor</span></label><label><input type="radio" name="job" value="comm"><span>Commercial pour</span></label><label><input type="radio" name="job" value="street"><span>Street, sidewalk or curb</span></label></div></fieldset>
+    <div class="m two"><div><label for="len">Length, in feet</label><input id="len" inputmode="decimal" maxlength="6" placeholder="40"></div><div><label for="wid">Width, in feet</label><input id="wid" inputmode="decimal" maxlength="6" placeholder="20"></div></div>
+    <div class="m"><label for="thk">Thickness</label><select id="thk"><option value="">Not sure</option><option value="4">4 inches</option><option value="5">5 inches</option><option value="6">6 inches</option><option value="8">8 inches</option><option value="10">10 inches</option><option value="12">12 inches</option></select></div>
+    <p class="vol" id="vol" aria-live="polite" hidden></p>
+    <div class="m" data-for="drive approach street"><label for="old">Is there old concrete or asphalt to take out?</label><select id="old"><option value="">Choose</option><option value="There is an old surface to take out.">Yes</option><option value="Nothing to take out.">No</option></select></div>
+    <div class="m" data-for="floor comm"><label for="plan">Do you have drawings?</label><select id="plan"><option value="">Choose</option><option value="I have drawings to send.">Yes</option><option value="No drawings yet.">Not yet</option></select></div>
+    <div class="m two"><div><label for="who">Your name</label><input id="who" maxlength="60" autocomplete="name"></div><div><label for="where">Street or neighbourhood</label><input id="where" maxlength="80"></div></div>
+    <div class="m"><label for="more">Anything else?</label><textarea id="more" rows="3" maxlength="500"></textarea></div>
+  </form>
+  <div class="msg">
+    <h3>Your message</h3>
+    <p id="out" aria-live="polite"></p>
+    <div class="row"><a class="btn org" id="sms" href="sms:+12049185766">Text it</a><a class="btn org" id="mail" href="mailto:breakoutconst@gmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Add a photo or your drawings before you press send.</p>
+  </div>
+</section>
+
+<section class="lic" id="licence">
+  <h2>Licensed by the City of Winnipeg</h2>
+  <div class="two2">
+    <div><h3>Restoration, Tier 4</h3><p>The highest of four tiers. It covers all street repairs, plus sidewalks and curbs, on regional and local streets.</p><a href="https://legacy.winnipeg.ca/publicworks/cutPermits/pdf/listLicensedCutRestorationContractors.pdf">Check the City’s restoration list</a></div>
+    <div><h3>Private access, Tier 2</h3><p>Approaches and private walks for homes and businesses. Listed for concrete, paving stones, asphalt, asphalt over concrete, and gravel with a culvert.</p><a href="https://legacy.winnipeg.ca/publicworks/permitsApprovals/pdf/approaches/list_lic_appr_contractors.pdf">Check the City’s approach list</a></div>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Talk to us about your pour</h2>
+  <a class="num" href="tel:+12049185766">204-918-5766</a>
+  <p><a href="mailto:breakoutconst@gmail.com">breakoutconst@gmail.com</a><a href="https://www.instagram.com/breakoutconstruction/">Recent pours on Instagram</a><a href="https://www.facebook.com/breakoutconstruction">Reviews on Facebook</a></p>
+</section>
+<footer><p>Breakout Construction Inc., Winnipeg, Manitoba</p><p>This page is a website concept made by Falcon Builds. It is not the official site of Breakout Construction. The pictures are computer drawings, not photos of their work.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
