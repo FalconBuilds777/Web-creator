@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KJE Concrete concept</title>
+<meta name="description" content="Concrete driveways, garage pads, patios and sidewalks in Fort Saskatchewan, Alberta. Set the size, see it drawn to scale, and ask for a price by text or email.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd91a'/%3E%3Cpath d='M12 24 38 12l14 24-28 16z' fill='%231d2115'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="hero" id="top">
+  <header>
+    <a class="name" href="#top">KJE Concrete</a>
+    <nav><a class="hide" href="#work">What we pour</a><a class="hide" href="#finish">Finishes</a><a class="hide" href="#permits">Permits</a><a class="btn ink" href="tel:+17809770983"><span class="hide">780-977-0983</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="say">
+    <h1>Driveways, garage pads and patios in Fort Saskatchewan</h1>
+    <p>Concrete poured new, or old concrete taken out and replaced.</p>
+    <div class="row"><a class="btn ink" href="#price">Get a price</a><a class="btn line" href="#finish">See the finishes</a></div>
+  </div>
+  <picture>
+    <source media="(max-width:800px)" srcset="hero-phone.webp" width="1200" height="1200">
+    <img src="hero.webp" width="2400" height="1350" alt="A yard beside a yellow canola field, seen from above: a long concrete driveway with a white pickup, a garage pad, and a walk to a small shed on its own pad" fetchpriority="high">
+  </picture>
+</div>
+
+<main>
+<section class="work" id="work">
+  <div class="lead">
+    <h2>What we pour</h2>
+    <ul><li>Over 15 years in business</li><li>Licensed and insured</li><li>Visits by appointment</li></ul>
+  </div>
+  <div class="jobs">
+    <a href="#price" data-job="driveway"><h3>Driveways</h3><p>New, or in place of a cracked one</p></a>
+    <a href="#price" data-job="garage"><h3>Garage pads and floors</h3><p>For a new garage or an old floor</p></a>
+    <a href="#price" data-job="patio"><h3>Patios</h3><p>Plain, exposed or patterned</p></a>
+    <a href="#price" data-job="walk"><h3>Sidewalks</h3><p>Front walks and paths around the house</p></a>
+    <a href="#price" data-job="shed"><h3>Shed pads</h3><p>A flat, dry base for a shed</p></a>
+  </div>
+</section>
+
+<section class="finish" id="finish">
+  <h2>Three finishes to choose from</h2>
+  <div class="three">
+    <article><img src="fin-broom.webp" width="1400" height="1050" loading="lazy" alt="Light grey concrete slab with fine brush lines across it"><h3>Broom</h3><p>Brushed while wet, so it has grip in rain and snow. The simple choice for driveways and pads.</p><a href="#price" data-finish="broom">Use broom finish</a></article>
+    <article><img src="fin-exposed.webp" width="1400" height="1050" loading="lazy" alt="Slab with small grey, tan and brown stones showing at the surface"><h3>Exposed</h3><p>The top layer is washed away to show the stones. Rough underfoot, and it hides small marks.</p><a href="#price" data-finish="exposed">Use exposed finish</a></article>
+    <article><img src="fin-stamped.webp" width="1400" height="1050" loading="lazy" alt="Tan slab pressed with a pattern of cut stone in mixed sizes"><h3>Patterned</h3><p>Pressed with a stone pattern and coloured. Used most on patios and front walks.</p><a href="#price" data-finish="stamped">Use patterned finish</a></article>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="top"><h2>Set the size, then send it for a price</h2><p>The drawing is to scale. A rough size is enough to start.</p></div>
+  <form id="form">
+    <fieldset class="kind"><legend>What do you need?</legend><div class="o">
+      <label><input type="radio" name="job" value="garage" checked><span>Garage pad</span></label><label><input type="radio" name="job" value="driveway"><span>Driveway</span></label><label><input type="radio" name="job" value="patio"><span>Patio</span></label><label><input type="radio" name="job" value="walk"><span>Sidewalk</span></label><label><input type="radio" name="job" value="shed"><span>Shed pad</span></label></div></fieldset>
+    <div class="stage"><svg id="plan" role="img" aria-label="Your slab drawn to scale"></svg><p id="fits" aria-live="polite"></p></div>
+    <div class="set">
+      <div class="sizes" id="sizes" role="group" aria-label="Common sizes"></div>
+      <div class="two">
+        <div class="step"><label for="w">Width, feet</label><div><button type="button" data-step="w" data-by="-1" aria-label="Narrower">−</button><input id="w" inputmode="numeric" maxlength="3" autocomplete="off"><button type="button" data-step="w" data-by="1" aria-label="Wider">+</button></div></div>
+        <div class="step"><label for="l">Length, feet</label><div><button type="button" data-step="l" data-by="-1" aria-label="Shorter">−</button><input id="l" inputmode="numeric" maxlength="3" autocomplete="off"><button type="button" data-step="l" data-by="1" aria-label="Longer">+</button></div></div>
+      </div>
+      <fieldset><legend>Finish</legend><div class="o">
+        <label><input type="radio" name="fin" value="broom" checked><span>Broom</span></label><label><input type="radio" name="fin" value="exposed"><span>Exposed</span></label><label><input type="radio" name="fin" value="stamped"><span>Patterned</span></label></div></fieldset>
+      <label class="check"><input type="checkbox" id="old"><span>There is old concrete to take out</span></label>
+      <p class="permit" id="permit" hidden></p>
+    </div>
+    <div class="who">
+      <label class="f">Your name<input id="who" maxlength="60" autocomplete="name"></label>
+      <label class="f">Street or town<input id="where" maxlength="80"></label>
+      <label class="f">Anything else?<textarea id="more" rows="3" maxlength="500"></textarea></label>
+    </div>
+    <div class="msg">
+      <h3>Your message</h3>
+      <p id="out"></p>
+      <a class="btn ink big" id="sms" href="sms:+17809770983">Text it to KJE</a>
+      <div class="row"><a class="btn line" id="mail" href="mailto:kjeconcrete@gmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+      <p class="tip">Your phone opens the message ready to send. Add a photo of the spot if you can.</p>
+    </div>
+  </form>
+</section>
+
+<section class="permits" id="permits">
+  <div>
+    <h2>Building a garage or shed in the city?</h2>
+    <p>Fort Saskatchewan has rules for the building that goes on the pad. Check them before you choose the spot.</p>
+    <dl>
+      <div><dt>107.6 sq ft</dt><dd>A building bigger than this (10 m²) needs a development permit and a building permit.</dd></div>
+      <div><dt>1.0 m</dt><dd>As close as it can go to your rear and side property lines in most neighbourhoods. On estate lots it is 2.0 m.</dd></div>
+      <div><dt>1.2 m</dt><dd>The least space between it and any other building on the property.</dd></div>
+    </dl>
+    <p class="src">From the <a href="https://www.fortsask.ca/city-hall/applications-licences-permits-and-inspections/building-and-renovating/garages-and-sheds/">City of Fort Saskatchewan</a>, read December 2026. Outside the city, ask your county.</p>
+  </div>
+  <svg class="lot" viewBox="0 0 640 700" role="img" aria-label="Plan of a lot: the garage sits at least 1.0 metre from the rear and side property lines and at least 1.2 metres from the shed">
+    <rect x="50" y="40" width="540" height="640" fill="#7f9e48"/>
+    <rect x="50" y="40" width="540" height="640" fill="none" stroke="#1d2115" stroke-width="4" stroke-dasharray="16 10"/>
+    <rect x="130" y="440" width="340" height="190" fill="#fff"/><path d="M130 440 215 535H385L470 440M130 630l85-95M470 630l-85-95" fill="none" stroke="#1d2115" stroke-width="2.5"/><rect x="130" y="440" width="340" height="190" fill="none" stroke="#1d2115" stroke-width="3"/>
+    <rect x="320" y="120" width="190" height="210" fill="#d9d6cd" stroke="#1d2115" stroke-width="3"/><path d="M415 120V330M320 225H510" stroke="#1d2115" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="124" y="150" width="100" height="110" fill="#d9d6cd" stroke="#1d2115" stroke-width="3"/>
+    <g stroke="#1d2115" stroke-width="3" fill="none"><path d="M465 44V116M455 44h20M455 116h20M514 270H586M514 260v20M586 260v20M228 205H316M228 195v20M316 195v20"/></g>
+    <g class="t"><text x="415" y="290" text-anchor="middle">Garage</text><text x="174" y="212" text-anchor="middle">Shed</text><text x="300" y="614" text-anchor="middle">House</text></g>
+    <g class="d"><rect x="370" y="62" width="82" height="38" rx="3"/><text x="411" y="90" text-anchor="middle">1.0 m</text><rect x="509" y="292" width="82" height="38" rx="3"/><text x="550" y="320" text-anchor="middle">1.0 m</text><rect x="231" y="150" width="82" height="38" rx="3"/><text x="272" y="178" text-anchor="middle">1.2 m</text></g>
+  </svg>
+</section>
+</main>
+<footer>
+  <h2>Ready to talk about your project?</h2>
+  <a class="num" href="tel:+17809770983">780-977-0983</a>
+  <p class="reach"><a href="mailto:kjeconcrete@gmail.com">kjeconcrete@gmail.com</a><a href="https://www.facebook.com/kjeconcrete">KJE Concrete on Facebook</a></p>
+  <p class="fine">KJE Concrete, Fort Saskatchewan, Alberta. This page is a website concept made by Falcon Builds. It is not the official site. The pictures are computer drawings, not photos of real jobs. The services, years in business, licence and insurance come from online listings and are still to be confirmed with the owner.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
