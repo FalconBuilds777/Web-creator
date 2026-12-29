@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Murphy’s Excavation concept</title>
+<meta name="description" content="Septic tanks, driveways, lot work, gravel, topsoil and fill in Port Elgin, New Brunswick. Work out how much you need and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#271511">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f0642a'/%3E%3Cpath d='M12 50V14h11l9 17 9-17h11v36H41V33l-9 16-9-16v17z' fill='%23271511'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag">Concept by Falcon Builds, not the official site</p>
+<div class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Murphy’s Excavation</a>
+    <nav><a class="hide" href="#work">Our work</a><a class="hide" href="#amount">Gravel and topsoil</a><a class="btn dark" href="tel:+15068660355"><span class="hide">506-866-0355</span><span class="only">Call</span></a></nav>
+  </header>
+  <div class="words">
+    <h1>Excavation, trucking and septic in Port&nbsp;Elgin</h1>
+    <div>
+      <p>New septic tanks, driveways, lot work, gravel, topsoil and&nbsp;fill.</p>
+      <div class="row"><a class="btn orange" href="#price">Get a price</a><a class="btn line" href="tel:+15068660355">Call 506-866-0355</a></div>
+    </div>
+  </div>
+  <picture>
+    <source media="(max-width:760px)" srcset="dig-tall.webp" width="1290" height="1232">
+    <img src="dig.webp" width="2600" height="1310" alt="An orange excavator lowering a concrete septic tank into red ground, with a cottage and its pipe on one side and a red dump truck on the other" fetchpriority="high">
+  </picture>
+</div>
+
+<main>
+<section class="work" id="work">
+  <h2>The work we do</h2>
+  <ul>
+    <li><h3>Septic tanks</h3><div><p>We dig the hole and set the new tank.</p><p class="job">In November 2026 we hit rock on a tank job. We had the ripper tooth with us, so we kept digging.</p><a href="#price" data-job="septic">Ask about a septic tank</a></div></li>
+    <li><h3>Driveways and parking</h3><div><p>New driveways, gravel, levelling and compacting.</p><p class="job">We’ve put a driveway through the woods, and gravelled a parking area for Quad&nbsp;NB.</p><a href="#price" data-job="drive">Ask about a driveway</a></div></li>
+    <li><h3>Lots and lawns</h3><div><p>Bush cutting, fill, and shaping the ground for a lawn.</p><p class="job">In August 2026 we finished filling and shaping a cottage lot by the water, ready for its topsoil.</p><a href="#price" data-job="lot">Ask about a lot</a></div></li>
+    <li><h3>Gravel, topsoil and fill</h3><div><p>Hauled in our own trucks. We screen topsoil ourselves.</p><a href="#amount">Work out how much you need</a></div></li>
+  </ul>
+  <figure><blockquote>“Prompt, experienced, competitive rates. Great guys.”</blockquote><figcaption>Jamie Newton, Facebook review</figcaption></figure>
+</section>
+
+<section class="amount" id="amount">
+  <div class="in">
+    <div class="calc">
+      <h2>How much do you&nbsp;need?</h2>
+      <p>Measure the area in feet and pick how deep it should be.</p>
+      <form id="calc">
+        <fieldset class="seg"><legend>Material</legend>
+          <label><input type="radio" name="mat" value="gravel" checked><span>Gravel</span></label><label><input type="radio" name="mat" value="topsoil"><span>Topsoil</span></label><label><input type="radio" name="mat" value="fill"><span>Fill</span></label></fieldset>
+        <div class="two">
+          <label class="f" for="len">Length in feet<input id="len" inputmode="decimal" value="60" maxlength="6" autocomplete="off"></label>
+          <label class="f" for="wid">Width in feet<input id="wid" inputmode="decimal" value="12" maxlength="6" autocomplete="off"></label>
+        </div>
+        <fieldset class="seg"><legend>Depth</legend>
+          <label><input type="radio" name="dep" value="2"><span>2 in</span></label><label><input type="radio" name="dep" value="4" checked><span>4 in</span></label><label><input type="radio" name="dep" value="6"><span>6 in</span></label><label><input type="radio" name="dep" value="12"><span>12 in</span></label></fieldset>
+      </form>
+    </div>
+    <div class="ans">
+      <img src="load.webp" width="1600" height="764" loading="lazy" alt="A red dump truck tipping a load of gravel">
+      <p id="res" aria-live="polite"></p>
+      <button class="btn orange" type="button" id="add">Ask for a price on this</button>
+      <p class="tip">This is a starting number. Gravel packs down, so you may need a little more.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <form class="ask" id="ask">
+    <h2>Get a price</h2>
+    <fieldset class="seg jobs"><legend>What’s the job?</legend>
+      <label><input type="checkbox" value="septic"><span>Septic tank</span></label><label><input type="checkbox" value="drive"><span>Driveway or parking</span></label><label><input type="checkbox" value="lot"><span>Lot or lawn</span></label><label><input type="checkbox" value="load"><span>Gravel, topsoil or fill</span></label><label><input type="checkbox" value="other"><span>Something else</span></label></fieldset>
+    <div id="qs"></div>
+    <label class="f" for="area">Where is it?<input id="area" maxlength="80" autocomplete="off" placeholder="Community or road"></label>
+    <label class="f" for="more">Anything we should know?<textarea id="more" rows="3" maxlength="400"></textarea></label>
+  </form>
+  <div class="msg">
+    <h3>Your message</h3>
+    <p id="out"></p>
+    <a class="btn orange big" id="sms" href="sms:+15068660355">Text it to us</a>
+    <div class="row"><a class="btn line" id="mail" href="mailto:josh.murphy83@hotmail.com">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div>
+    <p class="tip">Your phone opens with this already written. Add a photo of the spot if you can, then press send.</p>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Or just call</h2>
+  <a class="num" href="tel:+15068660355">506-866-0355</a>
+  <p>Email <a href="mailto:josh.murphy83@hotmail.com">josh.murphy83@hotmail.com</a> or find us on <a href="https://www.facebook.com/profile.php?id=100091536030866">Facebook</a>.</p>
+</section>
+</main>
+<footer><p>Murphy’s Excavation, Trucking &amp; Septic, Port Elgin, New Brunswick</p><p>This page is a website concept made by Falcon Builds. It is not the official site. The pictures are drawings, not photos of real jobs.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
