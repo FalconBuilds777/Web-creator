@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dan’s Excavating concept</title>
+<meta name="description" content="Excavating, demolition, driveways, gravel, sand, topsoil and snow removal in St. Georges, Manitoba. Work out how much you need and ask for a price.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1236">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffbe2e'/%3E%3Cpath d='M6 50 26 16l20 34z' fill='%232b1236'/%3E%3Cpath d='M32 50l12-20 14 20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="tag" data-fr="Concept de Falcon Builds, pas le site officiel">Concept by Falcon Builds, not the official site</p>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a class="name" href="#top">Dan’s Excavating</a>
+    <nav>
+      <a class="hide" href="#order" data-fr="Matériaux">Materials</a><a class="hide" href="#jobs" data-fr="Travaux">Jobs</a><a class="hide" href="#snow" data-fr="Neige">Snow</a>
+      <button class="lang" id="lang" type="button" lang="fr" aria-label="Voir le site en français">Français</button>
+      <a class="btn ink" href="tel:+12043405783"><span class="hide">204-340-5783</span><span class="only" data-fr="Appeler">Call</span></a>
+    </nav>
+  </header>
+  <div class="words">
+    <h1 data-fr="Excavation, gravier et déneigement à St-Georges">Excavating, gravel and snow removal in St. Georges</h1>
+    <div>
+      <p data-fr="Dan Courcelles défriche les terrains, démolit les vieux bâtiments, construit les entrées et livre les matériaux.">Dan Courcelles clears land, takes down old buildings, builds driveways and brings the material.</p>
+      <a class="btn gold" href="#quote" data-fr="Demander un prix">Get a price</a>
+    </div>
+  </div>
+  <div class="piles">
+    <picture><source media="(max-width:820px)" srcset="piles-phone.webp" width="1200" height="860"><img src="piles.webp" width="2600" height="880" alt="Drawing of three big piles, dark topsoil, golden sand and grey gravel, with an excavator and spruce trees behind" fetchpriority="high"></picture>
+    <div class="labels">
+      <a href="#order" data-mat="2"><b data-fr="Terre">Topsoil</b><span data-fr="Pelouses et jardins">Lawns and gardens</span></a>
+      <a href="#order" data-mat="1"><b data-fr="Sable">Sand</b><span data-fr="Sous les pavés et les dalles">Under pavers and slabs</span></a>
+      <a href="#order" data-mat="0"><b data-fr="Gravier">Gravel</b><span data-fr="Entrées et stationnements">Driveways and parking</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="set">
+    <h2 data-fr="Quelle quantité commander?">How much should you order?</h2>
+    <fieldset><legend data-fr="Matériau">Material</legend><div class="opts" id="mat"></div></fieldset>
+    <div class="dims">
+      <label><span data-fr="Longueur, pieds">Length, feet</span><input id="len" type="number" inputmode="decimal" min="1" max="5000" value="60"></label>
+      <label><span data-fr="Largeur, pieds">Width, feet</span><input id="wid" type="number" inputmode="decimal" min="1" max="5000" value="12"></label>
+    </div>
+    <fieldset><legend data-fr="Épaisseur">Depth</legend><div class="opts" id="dep"></div></fieldset>
+  </div>
+  <div class="out">
+    <p class="yd" aria-live="polite"><b id="yd"></b> <span data-fr="verges cubes">cubic yards</span></p>
+    <p id="tip"></p>
+    <a class="btn ink" href="#quote" id="use" data-fr="Ajouter à ma demande">Add it to my request</a>
+    <p class="small" data-fr="C’est le volume une fois étendu. Le gravier se tasse quand on le compacte, alors Dan peut en suggérer un peu plus.">This is the volume once it’s spread. Gravel settles when it’s packed, so Dan may suggest a bit more.</p>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <img src="demo.webp" width="1800" height="1060" loading="lazy" alt="Drawing of an excavator taking down an old wooden cabin with a red roof">
+  <div class="cap">
+    <h2 data-fr="Un vieux bâtiment à démolir?">Old building to take down?</h2>
+    <div>
+      <p data-fr="Dans la municipalité d’Alexander, toute démolition exige un permis de construction, peu importe la taille du bâtiment. Obtenez-le avant le début des travaux.">In the Municipality of Alexander, any demolition needs a building permit, whatever the size of the building. Get it before work starts.</p>
+      <p><a href="https://rmalexander.com/p/planning" target="_blank" rel="noopener" data-fr="Bureau des permis à St-Georges">Permit office in St. Georges</a> <a href="tel:+12043676160">204-367-6160</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <h2 data-fr="D’autres travaux sur votre terrain">More work on your land</h2>
+  <dl>
+    <div><dt data-fr="Défrichage">Lot clearing</dt><dd data-fr="Arbres, souches et broussailles enlevés, pour une maison, un chalet ou un garage.">Trees, stumps and brush out of the way for a house, cabin or garage.</dd></div>
+    <div><dt data-fr="Entrées">Driveways</dt><dd data-fr="Une nouvelle entrée construite de la route à la porte, avec le gravier.">A new driveway built from the road to the door, with the gravel.</dd></div>
+    <div><dt data-fr="Aménagement">Landscaping</dt><dd data-fr="Terrain nivelé, terre végétale étendue, prêt pour la pelouse.">Ground levelled and topsoil spread, ready for a lawn.</dd></div>
+    <div><dt data-fr="Installations septiques">Septic systems</dt><dd><span data-fr="Dan est sur la liste des installateurs certifiés du Manitoba, certificat 0785.">Dan is on Manitoba’s list of certified installers, certificate 0785.</span> <a href="https://www.gov.mb.ca/sd/pubs/environmental-approvals/owms/certified_installers.pdf" target="_blank" rel="noopener" data-fr="Voir la liste">See the list</a></dd></div>
+  </dl>
+</section>
+
+<section class="snow" id="snow">
+  <div class="cap">
+    <h2 data-fr="Votre entrée est enneigée?">Driveway full of snow?</h2>
+    <div>
+      <p data-fr="Dites à Dan où se trouve l’entrée et s’il faut la dégager une fois ou tout l’hiver.">Tell Dan where it is, and if you need it cleared once or all winter.</p>
+      <div class="row"><a class="btn gold" href="tel:+12043405783" data-fr="Appeler le 204-340-5783">Call 204-340-5783</a><a class="btn line" href="#quote" data-job="7" data-fr="Écrire plutôt">Write instead</a></div>
+    </div>
+  </div>
+  <img src="snow.webp" width="1440" height="960" loading="lazy" alt="Drawing of a red truck with a yellow plow clearing a snowy lane between spruce trees">
+</section>
+
+<form class="quote" id="quote">
+  <div class="ask">
+    <h2 data-fr="Demander un prix">Get a price</h2>
+    <fieldset><legend data-fr="Que faut-il faire? Choisissez tout ce qui s’applique.">What needs doing? Pick all that apply.</legend><div class="opts" id="job"></div></fieldset>
+    <div class="two">
+      <label><span data-fr="Où?">Where is it?</span><input id="where" maxlength="90" autocomplete="off"></label>
+      <label><span data-fr="Quand?">When?</span><input id="when" maxlength="90" autocomplete="off"></label>
+    </div>
+    <label><span data-fr="Votre nom et téléphone">Your name and phone</span><input id="who" maxlength="90" autocomplete="off"></label>
+    <label><span data-fr="Autre chose à savoir?">Anything Dan should know?</span><textarea id="more" rows="3" maxlength="500"></textarea></label>
+  </div>
+  <div class="send">
+    <h3 data-fr="Votre message">Your message</h3>
+    <p id="msg"></p>
+    <a class="btn gold" id="mail" href="#" data-fr="Ouvrir dans votre courriel">Open it in your email</a>
+    <button class="btn line" id="copy" type="button" data-fr="Copier le message">Copy the message</button>
+    <p class="small" data-fr="Rien n’est envoyé avant que vous appuyiez sur Envoyer dans votre courriel. Ajoutez une photo si possible.">Nothing is sent until you press send in your email. Add a photo if you can.</p>
+  </div>
+</form>
+</main>
+<footer>
+  <a class="num" href="tel:+12043405783">204-340-5783</a>
+  <p>Dan’s Excavating Ltd., 105043 Hwy 11, <span class="nw">St. Georges, MB</span> R0E 1V0</p>
+  <p><a href="mailto:dansexcavating@live.ca">dansexcavating@live.ca</a> <a href="https://www.facebook.com/people/Dans-Excavating-Ltd/100046590206641/" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="small" data-fr="Les images de cette page sont des dessins, pas des photos de chantiers.">The pictures on this page are drawings, not finished jobs.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
